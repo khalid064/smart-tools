@@ -521,3 +521,39 @@ footer{
     grid-template-columns:1fr;
   }
 }
+
+
+/* SCAN QR FROM GALLERY */
+.gallery-scan{
+  margin-top:6px;
+}
+.gallery-divider{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:22px 0 4px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+}
+.gallery-divider::before,
+.gallery-divider::after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:var(--border);
+}
+.gallery-button{
+  margin-top:14px;
+  background:#0f8b54;
+}
+.gallery-button:disabled{
+  opacity:.5;
+  cursor:wait;
+}
+.gallery-hint{
+  margin-top:10px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
