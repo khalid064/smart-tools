@@ -9,7 +9,7 @@
 <title>Smart Tools</title>
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>\n<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
 <style>
 .app-info {
@@ -110,7 +110,7 @@
 
 <h2 class="section-title">⚡ Quick Utilities</h2>
 <div class="grid">
-<div class="tool" onclick="comingSoon('QR code Scanner')"><div class="tool-icon">📷</div><h3>QR code Scanner</h3><p>Scan QR codes.</p></div>
+<div class="tool" onclick="openTool('qr-scanner')"><div class="tool-icon">📷</div><h3>QR code Scanner</h3><p>Scan QR codes with your camera.</p></div>
 <div class="tool" onclick="openTool('qr-generator')"><div class="tool-icon">🔳</div><h3>QR code Generator</h3><p>Create and download QR codes.</p></div>
 <div class="tool" onclick="comingSoon('Calculator')"><div class="tool-icon">🧮</div><h3>Calculator</h3><p>Quick calculations.</p></div>
 <div class="tool" onclick="comingSoon('Unit Converter')"><div class="tool-icon">📏</div><h3>Unit Converter</h3><p>Convert different units.</p></div>
@@ -169,7 +169,28 @@
 </div>
 </div>
 
-<!-- QR Generator panel -->
+
+<!-- QR Scanner panel -->
+<div class="panel" id="qr-scanner">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>QR Code Scanner</h2></div>
+<div class="tool-content">
+<div class="tool-heading"><h1>📷 QR Code Scanner</h1><p>Point your camera at a QR code. Keep the code inside the scanning frame.</p></div>
+<div class="select-box scanner-box">
+<div id="qr-reader"></div>
+<div class="scanner-actions">
+<button class="btn" id="startScanner" onclick="startQRScanner()">Start Camera</button>
+<button class="btn scanner-stop" id="stopScanner" onclick="stopQRScanner()" disabled>Stop Camera</button>
+</div>
+<div class="message" id="scannerMessage" role="status" aria-live="polite">Press Start Camera and allow camera access to begin.</div>
+<div class="scanner-result" id="scannerResult" hidden>
+<strong>Scanned Result</strong>
+<p id="scannerText"></p>
+<button class="btn" id="scanAgain" onclick="startQRScanner()">Scan Again</button>
+</div>
+</div>
+</div>
+</div>
+\n<!-- QR Generator panel -->
 
 <div class="panel" id="qr-generator">
 <div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>QR Code Generator</h2></div>
