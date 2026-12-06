@@ -114,7 +114,7 @@
 <div class="tool" onclick="openTool('qr-scanner')"><div class="tool-icon">📷</div><h3>QR code Scanner</h3><p>Scan QR codes with your camera.</p></div>
 <div class="tool" onclick="openTool('qr-generator')"><div class="tool-icon">🔳</div><h3>QR code Generator</h3><p>Create and download QR codes.</p></div>
 <div class="tool" onclick="openTool('calculator')"><div class="tool-icon">🧮</div><h3>Calculator</h3><p>Fast and easy calculations.</p></div>
-<div class="tool" onclick="comingSoon('Unit Converter')"><div class="tool-icon">📏</div><h3>Unit Converter</h3><p>Convert different units.</p></div>
+<div class="tool" onclick="openTool('unit-converter')"><div class="tool-icon">📏</div><h3>Unit Converter</h3><p>Convert length, weight, temperature and more.</p></div>
 <div class="tool" onclick="comingSoon('Stopwatch')"><div class="tool-icon">⏱️</div><h3>Stopwatch</h3><p>Track elapsed time.</p></div>
 </div>
 
@@ -131,11 +131,15 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v1.3</div>
+<div class="app-version-badge">v1.4</div>
 </div>
 
 <details>
-<summary>What's New in v1.3</summary>
+<summary>What's New in v1.4</summary>
+<div class="update-item">
+<h4>v1.4 — Unit Converter</h4>
+<p>Added instant conversions for length, weight, temperature, area, volume, speed, time and digital storage.</p>
+</div>
 <div class="update-item">
 <h4>v1.3 — Calculator</h4>
 <p>Added a clean, mobile-friendly calculator with basic arithmetic, percentage and editing controls.</p>
@@ -216,6 +220,54 @@
   </div>
   <p class="calculator-note">Your calculations stay on this device.</p>
 </div>
+</div>
+</div>
+
+
+<!-- UNIT CONVERTER PANEL -->
+<div class="panel" id="unit-converter">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>Unit Converter</h2></div>
+<div class="tool-content converter-content">
+  <div class="tool-heading"><h1>📏 Unit Converter</h1><p>Convert everyday measurements quickly and accurately.</p></div>
+  <div class="converter-card">
+    <label class="converter-label" for="converterCategory">Conversion category</label>
+    <select class="converter-select" id="converterCategory" onchange="updateConverterUnits()">
+      <option value="length">Length</option>
+      <option value="weight">Weight / Mass</option>
+      <option value="temperature">Temperature</option>
+      <option value="area">Area</option>
+      <option value="volume">Volume</option>
+      <option value="speed">Speed</option>
+      <option value="time">Time</option>
+      <option value="data">Digital Storage</option>
+    </select>
+
+    <div class="converter-field">
+      <label class="converter-label" for="converterInput">Amount</label>
+      <input class="converter-input" type="number" id="converterInput" inputmode="decimal" placeholder="Enter a value" value="1" oninput="convertUnits()">
+    </div>
+
+    <div class="converter-unit-row">
+      <div class="converter-unit">
+        <label class="converter-label" for="converterFrom">From</label>
+        <select class="converter-select" id="converterFrom" onchange="convertUnits()"></select>
+      </div>
+      <button class="converter-swap" type="button" onclick="swapConverterUnits()" aria-label="Swap units" title="Swap units">⇄</button>
+      <div class="converter-unit">
+        <label class="converter-label" for="converterTo">To</label>
+        <select class="converter-select" id="converterTo" onchange="convertUnits()"></select>
+      </div>
+    </div>
+
+    <div class="converter-result-card">
+      <span class="converter-result-label">Converted result</span>
+      <div class="converter-result-value" id="converterResult" aria-live="polite">1</div>
+      <div class="converter-result-detail" id="converterDetail">1 Meter = 1 Meter</div>
+      <button class="converter-copy" id="copyConverterResult" type="button" onclick="copyConverterResult()">Copy result</button>
+    </div>
+    <p class="converter-footnote">Results are calculated instantly on your device.</p>
+    <div class="message" id="converterMessage" role="status" aria-live="polite"></div>
+  </div>
 </div>
 </div>
 
