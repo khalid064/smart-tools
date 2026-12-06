@@ -535,3 +535,179 @@ function calculatorEquals(){
   calcAwaitingNext = true;
   calculatorRender();
 }
+
+
+// UNIT CONVERTER
+const converterUnits = {
+  length: {
+    label:"Length",
+    units:[
+      ["mm","Millimeter",0.001],["cm","Centimeter",0.01],["m","Meter",1],
+      ["km","Kilometer",1000],["in","Inch",0.0254],["ft","Foot",0.3048],
+      ["yd","Yard",0.9144],["mi","Mile",1609.344]
+    ]
+  },
+  weight: {
+    label:"Weight / Mass",
+    units:[
+      ["mg","Milligram",0.000001],["g","Gram",0.001],["kg","Kilogram",1],
+      ["tonne","Metric ton",1000],["oz","Ounce",0.028349523125],["lb","Pound",0.45359237]
+    ]
+  },
+  temperature: {
+    label:"Temperature",
+    units:[["c","Celsius"],["f","Fahrenheit"],["k","Kelvin"]]
+  },
+  area: {
+    label:"Area",
+    units:[
+      ["sqm","Square meter",1],["sqkm","Square kilometer",1000000],
+      ["sqft","Square foot",0.09290304],["sqyd","Square yard",0.83612736],
+      ["acre","Acre",4046.8564224],["hectare","Hectare",10000]
+    ]
+  },
+  volume: {
+    label:"Volume",
+    units:[
+      ["ml","Milliliter",0.001],["l","Liter",1],["m3","Cubic meter",1000],
+      ["tsp","Teaspoon (US)",0.00492892159375],["tbsp","Tablespoon (US)",0.01478676478125],
+      ["cup","Cup (US)",0.2365882365],["gal","Gallon (US)",3.785411784]
+    ]
+  },
+  speed: {
+    label:"Speed",
+    units:[
+      ["mps","Meters/second",1],["kph","Kilometers/hour",1/3.6],
+      ["mph","Miles/hour",0.44704],["knot","Knot",0.5144444444]
+    ]
+  },
+  time: {
+    label:"Time",
+    units:[
+      ["ms","Millisecond",0.001],["sec","Second",1],["min","Minute",60],
+      ["hr","Hour",3600],["day","Day",86400],["week","Week",604800],
+      ["year","Year (365 days)",31536000]
+    ]
+  },
+  data: {
+    label:"Digital Storage",
+    units:[
+      ["bit","Bit",1/8],["byte","Byte",1],["kb","Kilobyte (decimal)",1000],
+      ["mb","Megabyte (decimal)",1000000],["gb","Gigabyte (decimal)",1000000000],
+      ["tb","Terabyte (decimal)",1000000000000],
+      ["kib","Kibibyte",1024],["mib","Mebibyte",1048576],
+      ["gib","Gibibyte",1073741824],["tib","Tebibyte",1099511627776]
+    ]
+  }
+};
+
+function updateConverterUnits(){
+  const category=document.getElementById("converterCategory").value;
+  const from=document.getElementById("converterFrom");
+  const to=document.getElementById("converterTo");
+  const units=converterUnits[category].units;
+  from.innerHTML="";
+  to.innerHTML="";
+  units.forEach((unit,index)=>{
+    const optionFrom=document.createElement("option");
+    optionFrom.value=unit[0];
+    optionFrom.textContent=unit[1];
+    from.appendChild(optionFrom);
+    const optionTo=document.createElement("option");
+    optionTo.value=unit[0];
+    optionTo.textContent=unit[1];
+    to.appendChild(optionTo);
+    if(index===0) optionFrom.selected=true;
+    if(index===Math.min(1,units.length-1)) optionTo.selected=true;
+  });
+  convertUnits();
+}
+
+function converterTemperature(value,from,to){
+  let celsius;
+  if(from==="c") celsius=value;
+  else if(from==="f") celsius=(value-32)*5/9;
+  else celsius=value-273.15;
+
+  if(to==="c") return celsius;
+  if(to==="f") return celsius*9/5+32;
+  return celsius+273.15;
+}
+
+function converterFormat(value){
+  if(!Number.isFinite(value)) return "Not a valid result";
+  if(Object.is(value,-0)) value=0;
+  return new Intl.NumberFormat("en-US",{
+    maximumSignificantDigits:12,
+    useGrouping:true
+  }).format(value);
+}
+
+function convertUnits(){
+  const category=document.getElementById("converterCategory");
+  const input=document.getElementById("converterInput");
+  const from=document.getElementById("converterFrom");
+  const to=document.getElementById("converterTo");
+  const result=document.getElementById("converterResult");
+  const detail=document.getElementById("converterDetail");
+  const message=document.getElementById("converterMessage");
+  const raw=input.value.trim();
+
+  message.textContent="";
+  if(raw===""){
+    result.textContent="—";
+    detail.textContent="Enter an amount to convert.";
+    return;
+  }
+  const value=Number(raw);
+  if(!Number.isFinite(value)){
+    result.textContent="—";
+    detail.textContent="Please enter a valid number.";
+    return;
+  }
+
+  const categoryKey=category.value;
+  const units=converterUnits[categoryKey].units;
+  const fromUnit=units.find(unit=>unit[0]===from.value);
+  const toUnit=units.find(unit=>unit[0]===to.value);
+  if(!fromUnit || !toUnit) return;
+
+  let converted;
+  if(categoryKey==="temperature"){
+    converted=converterTemperature(value,from.value,to.value);
+  }else{
+    converted=value*fromUnit[2]/toUnit[2];
+  }
+
+  const formatted=converterFormat(converted);
+  result.textContent=formatted;
+  detail.textContent=converterFormat(value)+" "+fromUnit[1]+" = "+formatted+" "+toUnit[1];
+}
+
+function swapConverterUnits(){
+  const from=document.getElementById("converterFrom");
+  const to=document.getElementById("converterTo");
+  const current=from.value;
+  from.value=to.value;
+  to.value=current;
+  convertUnits();
+}
+
+async function copyConverterResult(){
+  const value=document.getElementById("converterResult").textContent;
+  const message=document.getElementById("converterMessage");
+  if(!value || value==="—" || value==="Not a valid result"){
+    message.textContent="There is no result to copy yet.";
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(value);
+    message.textContent="Result copied to clipboard.";
+  }catch(error){
+    message.textContent="Copy is unavailable in this browser. You can select the result manually.";
+  }
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  if(document.getElementById("converterCategory")) updateConverterUnits();
+});
