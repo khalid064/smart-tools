@@ -780,3 +780,200 @@ body.dark .converter-card{
   .converter-swap{width:40px;height:46px}
   .converter-select{padding:11px 8px;font-size:13px}
 }
+
+
+/* UNIT CONVERTER — PREMIUM UI REFINEMENT */
+.converter-content{
+  max-width:660px;
+  padding-top:30px;
+}
+.converter-content .tool-heading{
+  margin-bottom:26px;
+}
+.converter-content .tool-heading h1{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:clamp(25px,6vw,30px);
+  letter-spacing:-.7px;
+}
+.converter-content .tool-heading p{
+  max-width:440px;
+  font-size:14px;
+}
+.converter-card{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(20px,5vw,30px);
+  border-radius:26px;
+  box-shadow:0 14px 38px rgba(15,23,42,.065);
+}
+.converter-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:4px;
+  background:linear-gradient(90deg,#16a34a,#4ade80,#0d9488);
+}
+.converter-card > .converter-label:first-child{
+  margin-top:3px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  font-size:11px;
+  color:var(--muted);
+}
+.converter-select,
+.converter-input{
+  border-radius:13px;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.converter-select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23818b86' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+}
+.converter-input{
+  min-height:64px;
+  padding:15px 17px;
+  font-size:23px;
+  letter-spacing:-.4px;
+}
+.converter-unit-row{
+  gap:12px;
+}
+.converter-swap{
+  align-self:end;
+  margin-bottom:2px;
+  border-radius:15px;
+  box-shadow:0 4px 12px rgba(22,163,74,.08);
+}
+.converter-swap:hover{
+  background:rgba(22,163,74,.16);
+}
+.converter-result-card{
+  position:relative;
+  margin-top:30px;
+  padding:25px 20px 21px;
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(22,163,74,.13),rgba(13,148,136,.045));
+  border-color:rgba(22,163,74,.22);
+}
+.converter-result-label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.converter-result-label::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 4px rgba(22,163,74,.11);
+}
+.converter-result-value{
+  margin:14px 0 9px;
+  font-size:clamp(34px,9vw,48px);
+  letter-spacing:-1.3px;
+  font-variant-numeric:tabular-nums;
+}
+.converter-result-detail{
+  max-width:100%;
+  margin:0 auto;
+  font-size:13px;
+}
+.converter-copy{
+  min-width:145px;
+  min-height:43px;
+  margin-top:20px;
+  padding:11px 20px;
+  border-radius:13px;
+  box-shadow:0 4px 12px rgba(15,23,42,.045);
+  transition:background .18s ease,transform .18s ease,border-color .18s ease;
+}
+.converter-copy:hover{
+  background:rgba(22,163,74,.08);
+  border-color:rgba(22,163,74,.4);
+}
+.converter-copy:active{
+  transform:scale(.97);
+}
+.converter-footnote{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  margin-top:20px;
+  line-height:1.6;
+}
+.converter-footnote::before{
+  content:"✓";
+  display:inline-grid;
+  place-items:center;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  background:rgba(22,163,74,.12);
+  color:var(--accent);
+  font-weight:800;
+}
+body.dark .converter-card{
+  box-shadow:0 18px 42px rgba(0,0,0,.22);
+}
+body.dark .converter-result-card{
+  background:linear-gradient(145deg,rgba(22,163,74,.19),rgba(13,148,136,.07));
+}
+body.dark .converter-copy{
+  box-shadow:none;
+}
+@media(min-width:600px){
+  .converter-content{
+    padding-top:38px;
+  }
+  .converter-card{
+    padding:32px;
+  }
+  .converter-unit-row{
+    gap:16px;
+  }
+}
+@media(max-width:380px){
+  .converter-content{
+    padding-left:14px;
+    padding-right:14px;
+  }
+  .converter-card{
+    padding:17px 14px;
+    border-radius:21px;
+  }
+  .converter-unit-row{
+    grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);
+    gap:6px;
+  }
+  .converter-swap{
+    width:38px;
+    height:44px;
+    font-size:22px;
+  }
+  .converter-select{
+    padding-left:9px;
+    padding-right:28px;
+    background-position:right 8px center;
+    font-size:12px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .converter-select,
+  .converter-input,
+  .converter-copy,
+  .converter-swap{
+    transition:none;
+  }
+}
