@@ -1,9 +1,9 @@
-const CACHE_NAME = "smart-tools-v1";
+const CACHE_NAME = "smart-tools-v1.2";
 
 const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",\n  "./style.css",\n  "./script.js"
 ];
 
 self.addEventListener("install", event => {
