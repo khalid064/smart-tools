@@ -803,3 +803,75 @@ function recordStopwatchLap(){
   list.prepend(item);
   document.getElementById("stopwatchLapCount").textContent=stopwatchLaps.length+" LAPS";
 }
+
+
+// AGE CALCULATOR
+function ageDateFromInput(value){
+  const parts=value.split("-").map(Number);
+  if(parts.length!==3 || parts.some(part=>!Number.isFinite(part))) return null;
+  const date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+  if(date.getUTCFullYear()!==parts[0] || date.getUTCMonth()!==parts[1]-1 || date.getUTCDate()!==parts[2]) return null;
+  return date;
+}
+
+function ageDaysBetween(first,second){
+  return Math.round((second.getTime()-first.getTime())/86400000);
+}
+
+function calculateAge(){
+  const input=document.getElementById("birthDate");
+  const error=document.getElementById("ageError");
+  const results=document.getElementById("ageResults");
+  const value=input.value;
+  error.textContent="";
+  results.hidden=true;
+
+  if(!value){
+    error.textContent="Please select your date of birth.";
+    return;
+  }
+
+  const birth=ageDateFromInput(value);
+  const now=new Date();
+  const today=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+  if(!birth || birth>today){
+    error.textContent="Please enter a valid date that is not in the future.";
+    return;
+  }
+
+  let years=today.getUTCFullYear()-birth.getUTCFullYear();
+  let months=today.getUTCMonth()-birth.getUTCMonth();
+  let days=today.getUTCDate()-birth.getUTCDate();
+
+  if(days<0){
+    months--;
+    const daysInPreviousMonth=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth(),0)).getUTCDate();
+    days+=daysInPreviousMonth;
+  }
+  if(months<0){
+    years--;
+    months+=12;
+  }
+
+  const totalDays=ageDaysBetween(birth,today);
+  let nextBirthday=new Date(Date.UTC(today.getUTCFullYear(),birth.getUTCMonth(),birth.getUTCDate()));
+  if(nextBirthday<today) nextBirthday=new Date(Date.UTC(today.getUTCFullYear()+1,birth.getUTCMonth(),birth.getUTCDate()));
+  const daysToBirthday=ageDaysBetween(today,nextBirthday);
+
+  document.getElementById("ageYears").textContent=years+" "+(years===1?"year":"years");
+  document.getElementById("ageBreakdown").textContent=months+" "+(months===1?"month":"months")+" · "+days+" "+(days===1?"day":"days");
+  document.getElementById("ageTotalDays").textContent=new Intl.NumberFormat("en-US").format(totalDays);
+  document.getElementById("ageNextBirthday").textContent=daysToBirthday===0?"Today":new Intl.NumberFormat("en-US").format(daysToBirthday);
+  document.getElementById("ageBirthdayMessage").textContent=daysToBirthday===0
+    ?"🎉 Happy Birthday! Have a wonderful day."
+    :"Your next birthday is in "+daysToBirthday+" "+(daysToBirthday===1?"day":"days")+".";
+  results.hidden=false;
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const birthInput=document.getElementById("birthDate");
+  if(birthInput){
+    const now=new Date();
+    birthInput.max=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  }
+});
