@@ -448,7 +448,21 @@ function calculatorSign(){
 
 function calculatorPercent(){
   if(calcCurrent === "Error") return;
-  calcCurrent = String(Number(calcCurrent) / 100);
+
+  const current = Number(calcCurrent);
+
+  // In addition/subtraction, calculate a percentage of the first value.
+  // In multiplication/division (or standalone), convert the current value to a decimal.
+  if(calcOperator && calcPrevious !== null && !calcAwaitingNext){
+    if(calcOperator === "+" || calcOperator === "−"){
+      calcCurrent = String(calcPrevious * current / 100);
+    }else{
+      calcCurrent = String(current / 100);
+    }
+  }else{
+    calcCurrent = String(current / 100);
+  }
+
   calcAwaitingNext = false;
   calculatorRender();
 }
