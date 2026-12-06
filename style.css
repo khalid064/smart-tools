@@ -1052,3 +1052,57 @@ body.dark .stopwatch-card{box-shadow:0 18px 45px rgba(0,0,0,.2)}
  .stopwatch-btn span{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.stopwatch-btn{transition:none}}
+
+
+/* PROFESSIONAL AGE CALCULATOR */
+.age-content{max-width:620px}
+.age-card{
+  padding:clamp(19px,5vw,30px);
+  border:1px solid var(--border);border-radius:27px;
+  background:var(--card);box-shadow:0 18px 45px rgba(15,23,42,.07)
+}
+body.dark .age-card{box-shadow:0 18px 45px rgba(0,0,0,.2)}
+.age-label{display:block;margin-bottom:10px;font-size:13px;font-weight:750;color:var(--text)}
+.age-date-input{
+  width:100%;min-height:56px;padding:13px 14px;border:1px solid var(--border);
+  border-radius:14px;background:var(--bg);color:var(--text);font:inherit;font-size:16px;
+  outline:none;color-scheme:light
+}
+body.dark .age-date-input{color-scheme:dark}
+.age-date-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(22,163,74,.12)}
+.age-date-note{margin-top:10px;color:var(--muted);font-size:11px;line-height:1.5}
+.age-calculate-btn{
+  width:100%;min-height:52px;margin-top:22px;border:0;border-radius:14px;
+  background:linear-gradient(135deg,#16a34a,#087f5b);color:white;
+  font-size:15px;font-weight:750;cursor:pointer;box-shadow:0 7px 16px rgba(22,163,74,.17)
+}
+.age-calculate-btn:active{transform:scale(.985)}
+.age-error{min-height:0;margin-top:10px;color:#dc2626;font-size:13px;line-height:1.5}
+.age-results{margin-top:22px}
+.age-results[hidden]{display:none}
+.age-main-result{
+  padding:25px 16px 22px;border:1px solid rgba(22,163,74,.2);border-radius:20px;
+  background:linear-gradient(145deg,rgba(22,163,74,.13),rgba(13,148,136,.045));text-align:center
+}
+.age-result-caption{font-size:10px;font-weight:850;letter-spacing:1.3px;color:var(--muted)}
+.age-years{margin:12px 0 5px;color:var(--accent);font-size:clamp(35px,9vw,48px);font-weight:850;letter-spacing:-1.5px}
+.age-breakdown{font-size:14px;color:var(--muted);font-weight:600}
+.age-stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+.age-stat{
+  min-width:0;padding:17px 10px;border:1px solid var(--border);
+  border-radius:17px;background:var(--bg);text-align:center
+}
+.age-stat-icon{display:block;margin-bottom:8px;font-size:21px}
+.age-stat strong{display:block;color:var(--text);font-size:clamp(18px,5vw,23px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.age-stat small{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.4}
+.age-birthday-message{
+  margin-top:15px;padding:13px 12px;border-radius:13px;
+  background:rgba(22,163,74,.08);color:var(--accent);font-size:13px;
+  font-weight:650;text-align:center;line-height:1.5
+}
+.age-footnote{margin-top:18px;text-align:center;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:360px){
+ .age-card{padding:16px 13px;border-radius:22px}
+ .age-stats{gap:8px}
+ .age-stat{padding:14px 7px}
+}
