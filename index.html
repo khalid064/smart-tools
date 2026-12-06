@@ -113,7 +113,7 @@
 <div class="grid">
 <div class="tool" onclick="openTool('qr-scanner')"><div class="tool-icon">📷</div><h3>QR code Scanner</h3><p>Scan QR codes with your camera.</p></div>
 <div class="tool" onclick="openTool('qr-generator')"><div class="tool-icon">🔳</div><h3>QR code Generator</h3><p>Create and download QR codes.</p></div>
-<div class="tool" onclick="comingSoon('Calculator')"><div class="tool-icon">🧮</div><h3>Calculator</h3><p>Quick calculations.</p></div>
+<div class="tool" onclick="openTool('calculator')"><div class="tool-icon">🧮</div><h3>Calculator</h3><p>Fast and easy calculations.</p></div>
 <div class="tool" onclick="comingSoon('Unit Converter')"><div class="tool-icon">📏</div><h3>Unit Converter</h3><p>Convert different units.</p></div>
 <div class="tool" onclick="comingSoon('Stopwatch')"><div class="tool-icon">⏱️</div><h3>Stopwatch</h3><p>Track elapsed time.</p></div>
 </div>
@@ -131,11 +131,15 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v1.2</div>
+<div class="app-version-badge">v1.3</div>
 </div>
 
 <details>
-<summary>What's New in v1.2</summary>
+<summary>What's New in v1.3</summary>
+<div class="update-item">
+<h4>v1.3 — Calculator</h4>
+<p>Added a clean, mobile-friendly calculator with basic arithmetic, percentage and editing controls.</p>
+</div>
 
 <div class="update-item">
 <h4>v1.2 — QR Scanner</h4>
@@ -176,6 +180,44 @@
 </div>
 </div>
 
+
+
+<!-- CALCULATOR PANEL -->
+<div class="panel" id="calculator">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>Calculator</h2></div>
+<div class="tool-content calculator-content">
+<div class="tool-heading"><h1>🧮 Calculator</h1><p>A simple, accurate calculator for everyday use.</p></div>
+<div class="calculator" aria-label="Calculator">
+  <div class="calculator-display">
+    <div class="calculator-expression" id="calcExpression" aria-live="polite"></div>
+    <div class="calculator-value" id="calcDisplay" aria-live="polite">0</div>
+  </div>
+  <div class="calculator-keys">
+    <button class="calc-key calc-function" onclick="calculatorClear()">AC</button>
+    <button class="calc-key calc-function" onclick="calculatorSign()">+/−</button>
+    <button class="calc-key calc-function" onclick="calculatorPercent()">%</button>
+    <button class="calc-key calc-operator" onclick="calculatorOperator('÷')">÷</button>
+    <button class="calc-key" onclick="calculatorDigit('7')">7</button>
+    <button class="calc-key" onclick="calculatorDigit('8')">8</button>
+    <button class="calc-key" onclick="calculatorDigit('9')">9</button>
+    <button class="calc-key calc-operator" onclick="calculatorOperator('×')">×</button>
+    <button class="calc-key" onclick="calculatorDigit('4')">4</button>
+    <button class="calc-key" onclick="calculatorDigit('5')">5</button>
+    <button class="calc-key" onclick="calculatorDigit('6')">6</button>
+    <button class="calc-key calc-operator" onclick="calculatorOperator('−')">−</button>
+    <button class="calc-key" onclick="calculatorDigit('1')">1</button>
+    <button class="calc-key" onclick="calculatorDigit('2')">2</button>
+    <button class="calc-key" onclick="calculatorDigit('3')">3</button>
+    <button class="calc-key calc-operator" onclick="calculatorOperator('+')">+</button>
+    <button class="calc-key calc-function" onclick="calculatorBackspace()" aria-label="Backspace">⌫</button>
+    <button class="calc-key" onclick="calculatorDigit('0')">0</button>
+    <button class="calc-key" onclick="calculatorDecimal()">.</button>
+    <button class="calc-key calc-equals" onclick="calculatorEquals()">=</button>
+  </div>
+  <p class="calculator-note">Your calculations stay on this device.</p>
+</div>
+</div>
+</div>
 
 <!-- QR Scanner panel -->
 <div class="panel" id="qr-scanner">
