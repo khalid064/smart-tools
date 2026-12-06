@@ -466,3 +466,58 @@ footer{
 .theme-switch .sun{
   transform:translateX(-2px);
 }
+
+
+/* QR CODE SCANNER */
+.scanner-box{
+  text-align:center;
+}
+#qr-reader{
+  width:100%;
+  max-width:420px;
+  margin:0 auto;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+#qr-reader video{
+  border-radius:14px;
+}
+#qr-reader__dashboard_section_csr button,
+#qr-reader__dashboard_section_swaplink{
+  color:var(--accent)!important;
+}
+.scanner-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.scanner-actions .btn{
+  margin-top:18px;
+}
+.scanner-stop{
+  background:#64748b;
+}
+.scanner-result{
+  margin-top:22px;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--bg);
+  text-align:left;
+}
+.scanner-result strong{
+  display:block;
+  margin-bottom:10px;
+}
+.scanner-result p{
+  overflow-wrap:anywhere;
+  line-height:1.6;
+  font-size:14px;
+  color:var(--text);
+}
+@media(max-width:380px){
+  .scanner-actions{
+    grid-template-columns:1fr;
+  }
+}
