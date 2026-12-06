@@ -9,6 +9,7 @@ function openTool(id){
 }
 
 function closePanel(){
+  stopQRScanner(true);
   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
 }
 
@@ -262,4 +263,77 @@ function downloadQR(){
   link.href = imageData;
   link.click();
 
+}
+
+
+// QR CODE SCANNER
+let qrScanner = null;
+let scannerRunning = false;
+
+async function startQRScanner(){
+  const message = document.getElementById("scannerMessage");
+  const startButton = document.getElementById("startScanner");
+  const stopButton = document.getElementById("stopScanner");
+  const resultBox = document.getElementById("scannerResult");
+
+  if(typeof Html5Qrcode === "undefined"){
+    message.textContent = "Scanner library could not load. Please check your internet connection and try again.";
+    return;
+  }
+  if(scannerRunning) return;
+
+  startButton.disabled = true;
+  message.textContent = "Requesting camera access...";
+  resultBox.hidden = true;
+
+  try{
+    if(!qrScanner){
+      qrScanner = new Html5Qrcode("qr-reader");
+    }
+
+    await qrScanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 240, height: 240 }, aspectRatio: 1.0 },
+      async decodedText => {
+        if(!scannerRunning) return;
+        document.getElementById("scannerText").textContent = decodedText;
+        resultBox.hidden = false;
+        message.textContent = "QR code scanned successfully!";
+        await stopQRScanner(true);
+      },
+      () => {}
+    );
+
+    scannerRunning = true;
+    startButton.disabled = true;
+    stopButton.disabled = false;
+    message.textContent = "Camera is active. Point it at a QR code.";
+  }catch(error){
+    scannerRunning = false;
+    startButton.disabled = false;
+    stopButton.disabled = true;
+    const detail = (error && error.message) ? error.message : "";
+    message.textContent = detail.toLowerCase().includes("permission")
+      ? "Camera permission was denied. Allow camera access in your browser settings and try again."
+      : "Could not start the camera. Check camera permission and make sure no other app is using it.";
+  }
+}
+
+async function stopQRScanner(silent = false){
+  const startButton = document.getElementById("startScanner");
+  const stopButton = document.getElementById("stopScanner");
+  const message = document.getElementById("scannerMessage");
+
+  if(qrScanner && scannerRunning){
+    try{
+      await qrScanner.stop();
+      qrScanner.clear();
+    }catch(error){
+      console.warn("Could not stop QR scanner cleanly.", error);
+    }
+  }
+  scannerRunning = false;
+  if(startButton) startButton.disabled = false;
+  if(stopButton) stopButton.disabled = true;
+  if(!silent && message) message.textContent = "Camera stopped.";
 }
