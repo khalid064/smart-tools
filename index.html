@@ -130,11 +130,17 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v1.1</div>
+<div class="app-version-badge">v1.2</div>
 </div>
 
 <details>
-<summary>What's New in v1.1</summary>
+<summary>What's New in v1.2</summary>
+
+<div class="update-item">
+<h4>v1.2 — QR Scanner</h4>
+<p>Added camera-based QR Code Scanner and Gallery Image Scan.</p>
+<p>Scan QR codes directly from photos on your device.</p>
+</div>
 
 <div class="update-item">
 <h4>v1.1 — QR Generator</h4>
@@ -180,6 +186,12 @@
 <div class="scanner-actions">
 <button class="btn" id="startScanner" onclick="startQRScanner()">Start Camera</button>
 <button class="btn scanner-stop" id="stopScanner" onclick="stopQRScanner()" disabled>Stop Camera</button>
+</div>
+<div class="gallery-scan">
+<div class="gallery-divider"><span>OR</span></div>
+<input type="file" id="qrImageInput" accept="image/*" hidden onchange="scanQRFromImage(event)">
+<button class="btn gallery-button" id="chooseQRImage" onclick="document.getElementById('qrImageInput').click()">🖼️ Choose from Gallery</button>
+<p class="gallery-hint">Select a photo from your phone that contains a QR code.</p>
 </div>
 <div class="message" id="scannerMessage" role="status" aria-live="polite">Press Start Camera and allow camera access to begin.</div>
 <div class="scanner-result" id="scannerResult" hidden>
