@@ -395,12 +395,13 @@ let calcPrevious = null;
 let calcOperator = null;
 let calcAwaitingNext = false;
 let calcExpressionText = "";
+let calcPercentDisplay = null;
 
 function calculatorRender(){
   const display = document.getElementById("calcDisplay");
   const expression = document.getElementById("calcExpression");
   if(!display || !expression) return;
-  display.textContent = calcFormat(calcCurrent);
+  display.textContent = calcPercentDisplay || calcFormat(calcCurrent);
   expression.textContent = calcExpressionText;
 }
 
@@ -412,6 +413,7 @@ function calcFormat(value){
 }
 
 function calculatorDigit(digit){
+  calcPercentDisplay = null;
   if(calcCurrent === "Error" || calcAwaitingNext){
     calcCurrent = digit;
     calcAwaitingNext = false;
@@ -422,6 +424,7 @@ function calculatorDigit(digit){
 }
 
 function calculatorDecimal(){
+  calcPercentDisplay = null;
   if(calcCurrent === "Error" || calcAwaitingNext){
     calcCurrent = "0.";
     calcAwaitingNext = false;
@@ -432,6 +435,7 @@ function calculatorDecimal(){
 }
 
 function calculatorClear(){
+  calcPercentDisplay = null;
   calcCurrent = "0";
   calcPrevious = null;
   calcOperator = null;
@@ -441,19 +445,21 @@ function calculatorClear(){
 }
 
 function calculatorSign(){
+  calcPercentDisplay = null;
   if(calcCurrent === "0" || calcCurrent === "Error") return;
   calcCurrent = calcCurrent.startsWith("-") ? calcCurrent.slice(1) : "-" + calcCurrent;
   calculatorRender();
 }
 
 function calculatorPercent(){
-  if(calcCurrent === "Error") return;
+  if(calcCurrent === "Error" || calcAwaitingNext) return;
 
   const current = Number(calcCurrent);
+  const typedPercent = calcFormat(calcCurrent) + "%";
 
-  // In addition/subtraction, calculate a percentage of the first value.
-  // In multiplication/division (or standalone), convert the current value to a decimal.
-  if(calcOperator && calcPrevious !== null && !calcAwaitingNext){
+  // Match common calculator behavior: + / − use a percentage of the first value.
+  // × / ÷ convert the entered percentage to its decimal value.
+  if(calcOperator && calcPrevious !== null){
     if(calcOperator === "+" || calcOperator === "−"){
       calcCurrent = String(calcPrevious * current / 100);
     }else{
@@ -463,11 +469,13 @@ function calculatorPercent(){
     calcCurrent = String(current / 100);
   }
 
+  calcPercentDisplay = typedPercent;
   calcAwaitingNext = false;
   calculatorRender();
 }
 
 function calculatorBackspace(){
+  calcPercentDisplay = null;
   if(calcCurrent === "Error" || calcAwaitingNext){
     calcCurrent = "0";
     calcAwaitingNext = false;
@@ -514,7 +522,7 @@ function calculatorEquals(){
   const second = Number(calcCurrent);
   const operator = calcOperator;
   const result = calcCompute(first,second,operator);
-  calcExpressionText = calcFormat(String(first)) + " " + operator + " " + calcFormat(calcCurrent) + " =";
+  calcExpressionText = calcFormat(String(first)) + " " + operator + " " + (calcPercentDisplay || calcFormat(calcCurrent)) + " =";
   if(result === null || !Number.isFinite(result)){
     calcCurrent = "Error";
     calcExpressionText = "Cannot divide by zero";
@@ -523,6 +531,7 @@ function calculatorEquals(){
   }
   calcPrevious = null;
   calcOperator = null;
+  calcPercentDisplay = null;
   calcAwaitingNext = true;
   calculatorRender();
 }
