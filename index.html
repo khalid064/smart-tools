@@ -115,7 +115,7 @@
 <div class="tool" onclick="openTool('qr-generator')"><div class="tool-icon">🔳</div><h3>QR code Generator</h3><p>Create and download QR codes.</p></div>
 <div class="tool" onclick="openTool('calculator')"><div class="tool-icon">🧮</div><h3>Calculator</h3><p>Fast and easy calculations.</p></div>
 <div class="tool" onclick="openTool('unit-converter')"><div class="tool-icon">📏</div><h3>Unit Converter</h3><p>Convert length, weight, temperature and more.</p></div>
-<div class="tool" onclick="comingSoon('Stopwatch')"><div class="tool-icon">⏱️</div><h3>Stopwatch</h3><p>Track elapsed time.</p></div>
+<div class="tool" onclick="openTool('stopwatch')"><div class="tool-icon">⏱️</div><h3>Stopwatch</h3><p>Track time with laps and precision.</p></div>
 </div>
 
 </div>
@@ -131,11 +131,15 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v1.4</div>
+<div class="app-version-badge">v1.5</div>
 </div>
 
 <details>
-<summary>What's New in v1.4</summary>
+<summary>What's New in v1.5</summary>
+<div class="update-item">
+<h4>v1.5 — Stopwatch</h4>
+<p>Added a precision stopwatch with start, pause, reset and lap tracking.</p>
+</div>
 <div class="update-item">
 <h4>v1.4 — Unit Converter</h4>
 <p>Added instant conversions for length, weight, temperature, area, volume, speed, time and digital storage.</p>
@@ -268,6 +272,30 @@
     <p class="converter-footnote">Results are calculated instantly on your device.</p>
     <div class="message" id="converterMessage" role="status" aria-live="polite"></div>
   </div>
+</div>
+</div>
+
+<!-- STOPWATCH PANEL -->
+<div class="panel" id="stopwatch">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>Stopwatch</h2></div>
+<div class="tool-content stopwatch-content">
+  <div class="tool-heading"><h1>⏱️ Stopwatch</h1><p>Track every moment with a clean, precise timer.</p></div>
+  <div class="stopwatch-card">
+    <div class="stopwatch-status"><span class="stopwatch-status-dot" id="stopwatchStatusDot"></span><span id="stopwatchStatus">Ready</span></div>
+    <div class="stopwatch-display" id="stopwatchDisplay" role="timer" aria-live="off">00:00:00<span>.00</span></div>
+    <div class="stopwatch-unit-labels"><span>HOURS</span><span>MINUTES</span><span>SECONDS</span></div>
+    <div class="stopwatch-controls">
+      <button class="stopwatch-btn stopwatch-reset" id="stopwatchReset" onclick="resetStopwatch()" disabled>↺ <span>Reset</span></button>
+      <button class="stopwatch-btn stopwatch-start" id="stopwatchStart" onclick="startStopwatch()">▶ <span>Start</span></button>
+      <button class="stopwatch-btn stopwatch-lap" id="stopwatchLap" onclick="recordStopwatchLap()" disabled>⚑ <span>Lap</span></button>
+    </div>
+    <div class="stopwatch-laps-wrap">
+      <div class="stopwatch-laps-heading"><strong>Lap Times</strong><span id="stopwatchLapCount">0 LAPS</span></div>
+      <div class="stopwatch-empty" id="stopwatchEmpty">Your lap times will appear here.</div>
+      <ol class="stopwatch-laps" id="stopwatchLaps"></ol>
+    </div>
+  </div>
+  <p class="stopwatch-footnote">Precision timing • Runs locally on your device</p>
 </div>
 </div>
 
