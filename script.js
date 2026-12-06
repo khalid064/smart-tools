@@ -387,3 +387,128 @@ async function scanQRFromImage(event){
     input.value = "";
   }
 }
+
+
+// CALCULATOR
+let calcCurrent = "0";
+let calcPrevious = null;
+let calcOperator = null;
+let calcAwaitingNext = false;
+let calcExpressionText = "";
+
+function calculatorRender(){
+  const display = document.getElementById("calcDisplay");
+  const expression = document.getElementById("calcExpression");
+  if(!display || !expression) return;
+  display.textContent = calcFormat(calcCurrent);
+  expression.textContent = calcExpressionText;
+}
+
+function calcFormat(value){
+  if(value === "Error") return value;
+  const number = Number(value);
+  if(!Number.isFinite(number)) return "Error";
+  return new Intl.NumberFormat("en-US", {maximumFractionDigits:10}).format(number);
+}
+
+function calculatorDigit(digit){
+  if(calcCurrent === "Error" || calcAwaitingNext){
+    calcCurrent = digit;
+    calcAwaitingNext = false;
+  }else if(calcCurrent.replace("-","").replace(".","").length < 14){
+    calcCurrent = calcCurrent === "0" ? digit : calcCurrent + digit;
+  }
+  calculatorRender();
+}
+
+function calculatorDecimal(){
+  if(calcCurrent === "Error" || calcAwaitingNext){
+    calcCurrent = "0.";
+    calcAwaitingNext = false;
+  }else if(!calcCurrent.includes(".")){
+    calcCurrent += ".";
+  }
+  calculatorRender();
+}
+
+function calculatorClear(){
+  calcCurrent = "0";
+  calcPrevious = null;
+  calcOperator = null;
+  calcAwaitingNext = false;
+  calcExpressionText = "";
+  calculatorRender();
+}
+
+function calculatorSign(){
+  if(calcCurrent === "0" || calcCurrent === "Error") return;
+  calcCurrent = calcCurrent.startsWith("-") ? calcCurrent.slice(1) : "-" + calcCurrent;
+  calculatorRender();
+}
+
+function calculatorPercent(){
+  if(calcCurrent === "Error") return;
+  calcCurrent = String(Number(calcCurrent) / 100);
+  calcAwaitingNext = false;
+  calculatorRender();
+}
+
+function calculatorBackspace(){
+  if(calcCurrent === "Error" || calcAwaitingNext){
+    calcCurrent = "0";
+    calcAwaitingNext = false;
+  }else{
+    calcCurrent = calcCurrent.length <= 1 || (calcCurrent.length === 2 && calcCurrent.startsWith("-"))
+      ? "0" : calcCurrent.slice(0,-1);
+  }
+  calculatorRender();
+}
+
+function calcCompute(a,b,operator){
+  if(operator === "+") return a+b;
+  if(operator === "−") return a-b;
+  if(operator === "×") return a*b;
+  if(operator === "÷") return b === 0 ? null : a/b;
+  return b;
+}
+
+function calculatorOperator(operator){
+  if(calcCurrent === "Error") return;
+  const current = Number(calcCurrent);
+  if(calcOperator && !calcAwaitingNext){
+    const result = calcCompute(calcPrevious,current,calcOperator);
+    if(result === null || !Number.isFinite(result)){
+      calcCurrent = "Error";
+      calcPrevious = null;
+      calcOperator = null;
+      calcExpressionText = "Cannot divide by zero";
+      calculatorRender();
+      return;
+    }
+    calcCurrent = String(Number(result.toPrecision(12)));
+  }
+  calcPrevious = Number(calcCurrent);
+  calcOperator = operator;
+  calcAwaitingNext = true;
+  calcExpressionText = calcFormat(calcCurrent) + " " + operator;
+  calculatorRender();
+}
+
+function calculatorEquals(){
+  if(!calcOperator || calcPrevious === null || calcCurrent === "Error" || calcAwaitingNext) return;
+  const first = calcPrevious;
+  const second = Number(calcCurrent);
+  const operator = calcOperator;
+  const result = calcCompute(first,second,operator);
+  calcExpressionText = calcFormat(String(first)) + " " + operator + " " + calcFormat(calcCurrent) + " =";
+  if(result === null || !Number.isFinite(result)){
+    calcCurrent = "Error";
+    calcExpressionText = "Cannot divide by zero";
+  }else{
+    calcCurrent = String(Number(result.toPrecision(12)));
+  }
+  calcPrevious = null;
+  calcOperator = null;
+  calcAwaitingNext = true;
+  calculatorRender();
+}
