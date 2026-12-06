@@ -977,3 +977,78 @@ body.dark .converter-copy{
     transition:none;
   }
 }
+
+
+/* PROFESSIONAL STOPWATCH */
+.stopwatch-content{max-width:620px}
+.stopwatch-card{
+  padding:clamp(18px,5vw,30px);
+  border:1px solid var(--border);
+  border-radius:28px;
+  background:var(--card);
+  box-shadow:0 18px 45px rgba(15,23,42,.07);
+}
+body.dark .stopwatch-card{box-shadow:0 18px 45px rgba(0,0,0,.2)}
+.stopwatch-status{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  color:var(--muted);font-size:12px;font-weight:700;
+  letter-spacing:1.2px;text-transform:uppercase
+}
+.stopwatch-status-dot{
+  width:8px;height:8px;border-radius:50%;background:#9ca3af
+}
+.stopwatch-status-dot.is-running{
+  background:var(--accent);box-shadow:0 0 0 5px rgba(22,163,74,.12)
+}
+.stopwatch-display{
+  margin:30px -5px 8px;text-align:center;white-space:nowrap;
+  color:var(--text);font-size:clamp(38px,10.5vw,66px);
+  font-weight:750;letter-spacing:-2px;font-variant-numeric:tabular-nums;
+  line-height:1.15
+}
+.stopwatch-display span{color:var(--accent);font-size:.58em;letter-spacing:-1px}
+.stopwatch-unit-labels{
+  display:flex;justify-content:center;gap:clamp(20px,7vw,48px);
+  color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.2px
+}
+.stopwatch-controls{
+  display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:10px;margin-top:34px
+}
+.stopwatch-btn{
+  min-width:0;min-height:54px;padding:10px 8px;border:1px solid var(--border);
+  border-radius:15px;background:var(--bg);color:var(--text);
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:17px;font-weight:750;cursor:pointer;transition:transform .15s ease,opacity .15s ease
+}
+.stopwatch-btn span{font-size:13px}
+.stopwatch-btn:active{transform:scale(.96)}
+.stopwatch-btn:disabled{opacity:.38;cursor:not-allowed}
+.stopwatch-start{
+  color:white;background:linear-gradient(135deg,#16a34a,#087f5b);
+  border-color:transparent;box-shadow:0 7px 16px rgba(22,163,74,.2)
+}
+.stopwatch-start.is-running{background:#d97706;box-shadow:0 7px 16px rgba(217,119,6,.15)}
+.stopwatch-laps-wrap{margin-top:34px;border-top:1px solid var(--border);padding-top:22px}
+.stopwatch-laps-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stopwatch-laps-heading strong{font-size:15px}
+.stopwatch-laps-heading span{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+.stopwatch-empty{padding:27px 8px 12px;text-align:center;color:var(--muted);font-size:13px}
+.stopwatch-empty[hidden]{display:none}
+.stopwatch-laps{list-style:none;margin:12px 0 0;padding:0;max-height:260px;overflow-y:auto}
+.stopwatch-lap-item{
+  display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:8px;
+  align-items:center;padding:14px 4px;border-bottom:1px solid var(--border);
+  font-size:12px;font-variant-numeric:tabular-nums
+}
+.stopwatch-lap-number{color:var(--muted);font-weight:650}
+.stopwatch-lap-item strong{text-align:center;color:var(--text);font-size:13px}
+.stopwatch-lap-total{text-align:right;color:var(--muted)}
+.stopwatch-footnote{margin:18px 0 0;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:380px){
+ .stopwatch-card{padding:17px 13px;border-radius:22px}
+ .stopwatch-display{font-size:clamp(34px,10vw,42px);letter-spacing:-1.5px}
+ .stopwatch-controls{gap:7px}
+ .stopwatch-btn{min-height:50px;border-radius:13px}
+ .stopwatch-btn span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.stopwatch-btn{transition:none}}
