@@ -337,3 +337,53 @@ async function stopQRScanner(silent = false){
   if(stopButton) stopButton.disabled = true;
   if(!silent && message) message.textContent = "Camera stopped.";
 }
+
+
+// SCAN QR CODE FROM A GALLERY IMAGE
+async function scanQRFromImage(event){
+  const file = event.target.files && event.target.files[0];
+  const input = event.target;
+  const message = document.getElementById("scannerMessage");
+  const resultBox = document.getElementById("scannerResult");
+  const chooseButton = document.getElementById("chooseQRImage");
+
+  if(!file) return;
+
+  resultBox.hidden = true;
+
+  if(!file.type || !file.type.startsWith("image/")){
+    message.textContent = "Please choose a valid image file.";
+    input.value = "";
+    return;
+  }
+
+  if(typeof Html5Qrcode === "undefined"){
+    message.textContent = "Scanner library could not load. Check your internet connection.";
+    input.value = "";
+    return;
+  }
+
+  chooseButton.disabled = true;
+  message.textContent = "Scanning selected image...";
+
+  try{
+    if(scannerRunning){
+      await stopQRScanner(true);
+    }
+
+    if(!qrScanner){
+      qrScanner = new Html5Qrcode("qr-reader");
+    }
+
+    const decodedText = await qrScanner.scanFile(file, true);
+    document.getElementById("scannerText").textContent = decodedText;
+    resultBox.hidden = false;
+    message.textContent = "QR code found in the selected image!";
+  }catch(error){
+    console.warn("Gallery QR scan failed:", error);
+    message.textContent = "No readable QR code found in this image. Try another clear photo.";
+  }finally{
+    chooseButton.disabled = false;
+    input.value = "";
+  }
+}
