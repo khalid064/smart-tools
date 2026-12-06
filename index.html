@@ -116,6 +116,7 @@
 <div class="tool" onclick="openTool('calculator')"><div class="tool-icon">🧮</div><h3>Calculator</h3><p>Fast and easy calculations.</p></div>
 <div class="tool" onclick="openTool('unit-converter')"><div class="tool-icon">📏</div><h3>Unit Converter</h3><p>Convert length, weight, temperature and more.</p></div>
 <div class="tool" onclick="openTool('stopwatch')"><div class="tool-icon">⏱️</div><h3>Stopwatch</h3><p>Track time with laps and precision.</p></div>
+<div class="tool" onclick="openTool('age-calculator')"><div class="tool-icon">🎂</div><h3>Age Calculator</h3><p>Calculate your exact age and next birthday.</p></div>
 </div>
 
 </div>
@@ -131,11 +132,15 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v1.5</div>
+<div class="app-version-badge">v1.6</div>
 </div>
 
 <details>
-<summary>What's New in v1.5</summary>
+<summary>What's New in v1.6</summary>
+<div class="update-item">
+<h4>v1.6 — Age Calculator</h4>
+<p>Calculate exact age, total days lived and days remaining until your next birthday.</p>
+</div>
 <div class="update-item">
 <h4>v1.5 — Stopwatch</h4>
 <p>Added a precision stopwatch with start, pause, reset and lap tracking.</p>
@@ -272,6 +277,36 @@
     <p class="converter-footnote">Results are calculated instantly on your device.</p>
     <div class="message" id="converterMessage" role="status" aria-live="polite"></div>
   </div>
+</div>
+</div>
+
+<!-- AGE CALCULATOR PANEL -->
+<div class="panel" id="age-calculator">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>Age Calculator</h2></div>
+<div class="tool-content age-content">
+  <div class="tool-heading"><h1>🎂 Age Calculator</h1><p>Find your exact age and see the countdown to your next birthday.</p></div>
+  <div class="age-card">
+    <div class="age-date-field">
+      <label class="age-label" for="birthDate">Date of birth</label>
+      <input class="age-date-input" type="date" id="birthDate" autocomplete="bday" onchange="calculateAge()">
+    </div>
+    <div class="age-date-note">Your date stays on this device and is not uploaded.</div>
+    <button class="age-calculate-btn" type="button" onclick="calculateAge()">Calculate Age</button>
+    <div class="age-error" id="ageError" role="status" aria-live="polite"></div>
+    <div class="age-results" id="ageResults" hidden>
+      <div class="age-main-result">
+        <span class="age-result-caption">YOUR EXACT AGE</span>
+        <div class="age-years" id="ageYears">—</div>
+        <div class="age-breakdown" id="ageBreakdown">Years · Months · Days</div>
+      </div>
+      <div class="age-stats">
+        <div class="age-stat"><span class="age-stat-icon">📅</span><strong id="ageTotalDays">—</strong><small>Total days lived</small></div>
+        <div class="age-stat"><span class="age-stat-icon">🎈</span><strong id="ageNextBirthday">—</strong><small>Days until next birthday</small></div>
+      </div>
+      <p class="age-birthday-message" id="ageBirthdayMessage"></p>
+    </div>
+  </div>
+  <p class="age-footnote">Calculated using calendar dates • No data leaves your device</p>
 </div>
 </div>
 
