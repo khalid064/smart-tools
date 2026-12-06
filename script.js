@@ -711,3 +711,95 @@ async function copyConverterResult(){
 document.addEventListener("DOMContentLoaded",()=>{
   if(document.getElementById("converterCategory")) updateConverterUnits();
 });
+
+
+// STOPWATCH
+let stopwatchElapsed = 0;
+let stopwatchStartedAt = 0;
+let stopwatchInterval = null;
+let stopwatchLaps = [];
+let stopwatchLastLap = 0;
+
+function stopwatchCurrentTime(){
+  return stopwatchElapsed + (stopwatchInterval ? performance.now() - stopwatchStartedAt : 0);
+}
+
+function stopwatchFormat(milliseconds){
+  const totalCentiseconds = Math.floor(milliseconds / 10);
+  const centiseconds = totalCentiseconds % 100;
+  const totalSeconds = Math.floor(totalCentiseconds / 100);
+  const seconds = totalSeconds % 60;
+  const totalMinutes = Math.floor(totalSeconds / 60);
+  const minutes = totalMinutes % 60;
+  const hours = Math.floor(totalMinutes / 60);
+  return String(hours).padStart(2,"0")+":"+
+    String(minutes).padStart(2,"0")+":"+
+    String(seconds).padStart(2,"0")+"."+String(centiseconds).padStart(2,"0");
+}
+
+function renderStopwatch(){
+  const display=document.getElementById("stopwatchDisplay");
+  if(!display) return;
+  const formatted=stopwatchFormat(stopwatchCurrentTime());
+  const parts=formatted.split(".");
+  display.innerHTML=parts[0]+'<span>.'+parts[1]+'</span>';
+}
+
+function updateStopwatchControls(){
+  const running=!!stopwatchInterval;
+  document.getElementById("stopwatchStart").innerHTML=running?'Ⅱ <span>Pause</span>':'▶ <span>'+(stopwatchElapsed>0?'Resume':'Start')+'</span>';
+  document.getElementById("stopwatchStart").classList.toggle("is-running",running);
+  document.getElementById("stopwatchReset").disabled=running || stopwatchElapsed===0;
+  document.getElementById("stopwatchLap").disabled=!running;
+  document.getElementById("stopwatchStatus").textContent=running?"Running":stopwatchElapsed>0?"Paused":"Ready";
+  document.getElementById("stopwatchStatusDot").classList.toggle("is-running",running);
+}
+
+function startStopwatch(){
+  if(stopwatchInterval){
+    stopwatchElapsed += performance.now()-stopwatchStartedAt;
+    clearInterval(stopwatchInterval);
+    stopwatchInterval=null;
+    renderStopwatch();
+  }else{
+    stopwatchStartedAt=performance.now();
+    stopwatchInterval=setInterval(renderStopwatch,30);
+  }
+  updateStopwatchControls();
+}
+
+function resetStopwatch(){
+  if(stopwatchInterval) return;
+  stopwatchElapsed=0;
+  stopwatchLaps=[];
+  stopwatchLastLap=0;
+  document.getElementById("stopwatchLaps").innerHTML="";
+  document.getElementById("stopwatchEmpty").hidden=false;
+  document.getElementById("stopwatchLapCount").textContent="0 LAPS";
+  renderStopwatch();
+  updateStopwatchControls();
+}
+
+function recordStopwatchLap(){
+  if(!stopwatchInterval) return;
+  const current=stopwatchCurrentTime();
+  const lapTime=current-stopwatchLastLap;
+  stopwatchLastLap=current;
+  stopwatchLaps.unshift({total:current,lap:lapTime});
+  const list=document.getElementById("stopwatchLaps");
+  const empty=document.getElementById("stopwatchEmpty");
+  empty.hidden=true;
+  const item=document.createElement("li");
+  item.className="stopwatch-lap-item";
+  const number=document.createElement("span");
+  number.className="stopwatch-lap-number";
+  number.textContent="Lap "+stopwatchLaps.length;
+  const lap=document.createElement("strong");
+  lap.textContent=stopwatchFormat(lapTime);
+  const total=document.createElement("span");
+  total.className="stopwatch-lap-total";
+  total.textContent=stopwatchFormat(current);
+  item.append(number,lap,total);
+  list.prepend(item);
+  document.getElementById("stopwatchLapCount").textContent=stopwatchLaps.length+" LAPS";
+}
