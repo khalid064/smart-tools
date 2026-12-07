@@ -1966,3 +1966,21 @@ body.age-picker-open{overflow:hidden}
 .merge-action{margin-top:16px}
 .merge-privacy{text-align:center;color:var(--muted);font-size:11px;margin-top:15px}
 @media(max-width:390px){.merge-content{padding-left:15px;padding-right:15px}.merge-file-row{padding:9px}.merge-file-actions{gap:3px}.merge-file-actions button{width:28px}}
+
+
+/* SPLIT PDF — PAGE EXTRACTION WORKSPACE */
+.split-content{padding-bottom:34px}
+.split-upload-card{padding:18px;border:1px dashed rgba(22,163,74,.42);border-radius:22px;background:linear-gradient(145deg,rgba(22,163,74,.075),rgba(22,163,74,.018))}
+.split-upload-button{min-height:138px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:16px;cursor:pointer;text-align:center;color:var(--text)}
+.split-upload-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:rgba(22,163,74,.14);color:var(--accent);font-size:27px;font-weight:800;box-shadow:0 8px 24px rgba(22,163,74,.12)}
+.split-upload-button strong{font-size:16px;font-weight:800}
+.split-upload-button small,.split-range-box small,.split-name-box small{color:var(--muted);font-size:12px}
+.split-file-meta{padding-top:12px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.split-page-info{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding:16px 18px;border:1px solid rgba(22,163,74,.25);border-radius:17px;background:rgba(22,163,74,.075)}
+.split-page-info span{font-size:10px;letter-spacing:1.5px;font-weight:850;color:var(--muted)}
+.split-page-info strong{font-size:25px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.split-range-box,.split-name-box{margin-top:19px}
+.split-range-box input{font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.split-range-box input:disabled{opacity:.55}
+.split-action{margin-top:17px}
+.split-privacy{text-align:center;color:var(--muted);font-size:11px;margin-top:15px}
