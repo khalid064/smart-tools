@@ -1894,3 +1894,46 @@ body.dark .tool h3{color:#e9f6ef}
   .hero{min-height:130px;padding:21px;border-radius:21px}
   .hero h1{font-size:25px}
 }
+
+
+/* FUTURISTIC CUSTOM AGE PICKERS */
+.age-picker-trigger{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;text-align:left;cursor:pointer;
+}
+.age-picker-trigger>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.age-picker-trigger i{font-style:normal;color:var(--accent);font-size:23px;line-height:1;transition:transform .2s}
+.age-picker-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.age-native-select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important}
+.age-picker-layer[hidden]{display:none!important}
+.age-picker-layer{position:fixed;inset:0;z-index:9999}
+.age-picker-backdrop{position:absolute;inset:0;background:rgba(3,14,11,.58);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:ageFadeIn .18s ease}
+.age-picker-sheet{
+  position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:min(520px,calc(100% - 24px));max-height:min(76dvh,680px);display:flex;flex-direction:column;
+  overflow:hidden;border:1px solid rgba(91,220,174,.25);border-radius:27px;
+  background:linear-gradient(155deg,var(--card),var(--bg));color:var(--text);
+  box-shadow:0 24px 80px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.7);
+  animation:ageSheetUp .24s cubic-bezier(.2,.8,.2,1);
+}
+.age-picker-handle{width:42px;height:4px;border-radius:9px;background:var(--muted);opacity:.45;margin:11px auto 4px}
+.age-picker-head{display:flex;align-items:center;justify-content:space-between;padding:14px 19px 13px;border-bottom:1px solid var(--border)}
+.age-picker-head small{display:block;color:var(--accent);font-size:9px;font-weight:850;letter-spacing:2px;margin-bottom:5px}
+.age-picker-head h3{margin:0;font-size:19px;font-weight:850;letter-spacing:.4px}
+.age-picker-close{width:36px;height:36px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:25px;line-height:1;cursor:pointer}
+.age-picker-list{overflow:auto;padding:9px 12px 16px;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.age-picker-option{
+  min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:5px;
+  padding:0 12px;border:1px solid var(--border);border-radius:13px;
+  background:var(--surface);color:var(--text);font:700 14px Inter,system-ui,sans-serif;
+  cursor:pointer;transition:background .16s,border-color .16s,transform .16s;
+}
+.age-picker-option b{color:var(--accent);font-size:14px}
+.age-picker-option.is-selected{border-color:var(--accent);background:rgba(12,155,104,.14);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.age-picker-option:active{transform:scale(.96)}
+body.dark .age-picker-sheet{box-shadow:0 24px 80px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.05)}
+body.age-picker-open{overflow:hidden}
+@keyframes ageFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes ageSheetUp{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:390px){.age-picker-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}.age-picker-option{min-height:45px;padding:0 9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.age-picker-backdrop,.age-picker-sheet{animation:none}.age-picker-option,.age-picker-trigger i{transition:none}}
