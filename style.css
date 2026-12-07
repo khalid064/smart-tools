@@ -1984,3 +1984,25 @@ body.age-picker-open{overflow:hidden}
 .split-range-box input:disabled{opacity:.55}
 .split-action{margin-top:17px}
 .split-privacy{text-align:center;color:var(--muted);font-size:11px;margin-top:15px}
+
+
+/* RELIABLE MOBILE FILE PICKERS */
+.native-file-input{
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;
+  border:0!important;opacity:0!important;pointer-events:none!important;
+}
+button.select-button,button.merge-upload-button,button.split-upload-button{
+  appearance:none;-webkit-appearance:none;width:100%;font:inherit;
+  background:transparent;border:0;color:inherit;
+}
+button.select-button{border:1px dashed var(--border);cursor:pointer}
+button.merge-upload-button,button.split-upload-button{cursor:pointer}
+button.select-button:focus-visible,button.merge-upload-button:focus-visible,
+button.split-upload-button:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);
+  outline-offset:4px;
+}
+.split-range-box input:disabled{cursor:not-allowed}
+.split-range-box input:not(:disabled){border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
