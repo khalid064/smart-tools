@@ -812,7 +812,7 @@ function ageInitPicker(){
   const day=document.getElementById("birthDay"),year=document.getElementById("birthYear");
   if(!day||!year||year.dataset.ready==="1") return;
   for(let y=new Date().getFullYear();y>=1900;y--){const o=document.createElement("option");o.value=String(y);o.textContent=String(y);year.appendChild(o);}
-  ageUpdateDayOptions();year.dataset.ready="1";
+  ageUpdateDayOptions();year.dataset.ready="1";ageSyncPickerTriggers();
 }
 function ageUpdateDayOptions(){
   const day=document.getElementById("birthDay"),month=document.getElementById("birthMonth"),year=document.getElementById("birthYear");
@@ -822,8 +822,32 @@ function ageUpdateDayOptions(){
   for(let d=1;d<=count;d++){const o=document.createElement("option");o.value=String(d);o.textContent=String(d).padStart(2,"0");day.appendChild(o);}
   if(previous&&+previous<=count)day.value=previous;
 }
+function ageSyncPickerTriggers(){
+  ["birthDay","birthMonth","birthYear"].forEach(id=>{
+    const select=document.getElementById(id),value=document.getElementById(id+"Value");
+    if(select&&value)value.textContent=select.value?(select.options[select.selectedIndex]?.textContent||select.value):({birthDay:"DD",birthMonth:"MM",birthYear:"YYYY"}[id]);
+  });
+}
+function openAgePicker(id){
+  const select=document.getElementById(id),layer=document.getElementById("agePickerLayer");
+  if(!select||!layer)return;
+  const labels={birthDay:"SELECT DAY",birthMonth:"SELECT MONTH",birthYear:"SELECT YEAR"};
+  const options=Array.from(select.options).filter(o=>o.value!=="");
+  const rows=options.map(o=>'<button type="button" class="age-picker-option'+(o.value===select.value?' is-selected':'')+'" data-value="'+o.value+'"><span>'+o.textContent+'</span><b>'+(o.value===select.value?'✓':'')+'</b></button>').join("");
+  layer.innerHTML='<div class="age-picker-backdrop" onclick="closeAgePicker()"></div><section class="age-picker-sheet" role="dialog" aria-modal="true" aria-label="'+labels[id]+'"><div class="age-picker-handle"></div><div class="age-picker-head"><div><small>SMART TOOLS / AGE</small><h3>'+labels[id]+'</h3></div><button type="button" class="age-picker-close" onclick="closeAgePicker()" aria-label="Close">×</button></div><div class="age-picker-list">'+rows+'</div></section>';
+  layer.hidden=false;document.body.classList.add("age-picker-open");
+  layer.querySelectorAll(".age-picker-option").forEach(btn=>btn.addEventListener("click",()=>{
+    select.value=btn.dataset.value;
+    agePickerChanged();ageSyncPickerTriggers();closeAgePicker();
+  }));
+  const selected=layer.querySelector(".is-selected");if(selected)selected.scrollIntoView({block:"center"});
+}
+function closeAgePicker(){
+  const layer=document.getElementById("agePickerLayer");if(layer){layer.hidden=true;layer.innerHTML="";}
+  document.body.classList.remove("age-picker-open");
+}
 function agePickerChanged(){
-  ageUpdateDayOptions();
+  ageUpdateDayOptions();ageSyncPickerTriggers();
   const d=document.getElementById("birthDay"),m=document.getElementById("birthMonth"),y=document.getElementById("birthYear");
   document.getElementById("ageError").textContent="";document.getElementById("ageResults").hidden=true;
   if(d.value&&m.value&&y.value)calculateAge();
