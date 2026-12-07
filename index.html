@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
@@ -99,7 +100,7 @@
 <div class="tool" onclick="openTool('mergePDF')"><div class="tool-icon">📚</div><h3>Merge PDF</h3><p>Combine multiple PDF files.</p></div>
 <div class="tool" onclick="openTool('splitPDF')"><div class="tool-icon">✂️</div><h3>Split PDF</h3><p>Extract selected pages from a PDF.</p></div>
 <div class="tool" onclick="comingSoon('PDF to Images')"><div class="tool-icon">📄</div><h3>PDF to Images</h3><p>Convert PDF pages into images.</p></div>
-<div class="tool" onclick="comingSoon('Compress PDF')"><div class="tool-icon">🗜️</div><h3>Compress PDF</h3><p>Reduce PDF file size.</p></div>
+<div class="tool" onclick="openTool('compressPDF')"><div class="tool-icon">🗜️</div><h3>Compress PDF</h3><p>Reduce PDF file size.</p></div>
 <div class="tool" onclick="comingSoon('Rotate PDF')"><div class="tool-icon">🔄</div><h3>Rotate PDF</h3><p>Rotate PDF pages.</p></div>
 </div>
 
@@ -133,11 +134,12 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v1.8</div>
+<div class="app-version-badge">v1.9</div>
 </div>
 
 <details>
-<summary>What's New in v1.8</summary>
+<summary>What's New in v1.9</summary>
+<div class="update-item"><h4>v1.9 — PDF Compressor</h4><p>Added Low, Medium and High PDF compression with file size comparison and download.</p></div>
 <div class="update-item">
 <h4>v1.8 — Icon-First Dashboard</h4>
 <p>Refreshed the home screen with compact icon-and-title tool tiles and a cleaner category grid.</p>
@@ -205,6 +207,42 @@
 </div>
 
 
+
+
+<!-- PDF COMPRESSOR PANEL -->
+<div class="panel" id="compressPDF">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>PDF Compressor</h2></div>
+<div class="tool-content compress-content">
+  <div class="tool-heading"><h1>🗜️ PDF Compressor</h1><p>Reduce your PDF size and download a lighter file.</p></div>
+  <div class="compress-upload-card">
+    <button type="button" class="compress-upload-button" onclick="document.getElementById('compressPdfInput').click()">
+      <span class="compress-upload-icon">↑</span>
+      <strong>Select PDF document</strong>
+      <small>Choose one PDF file from your device</small>
+    </button>
+    <input class="native-file-input" type="file" id="compressPdfInput" accept="application/pdf,.pdf">
+    <div class="compress-file-meta" id="compressPdfMeta">No PDF selected</div>
+  </div>
+  <div class="compress-quality-card">
+    <div class="compress-quality-heading"><strong>Compression quality</strong><span>Choose your balance</span></div>
+    <div class="compress-quality-options">
+      <label class="compress-quality-option"><input type="radio" name="compressQuality" value="low"><span><b>Low</b><small>Smallest file</small></span></label>
+      <label class="compress-quality-option is-selected"><input type="radio" name="compressQuality" value="medium" checked><span><b>Medium</b><small>Recommended</small></span></label>
+      <label class="compress-quality-option"><input type="radio" name="compressQuality" value="high"><span><b>High</b><small>Clearer pages</small></span></label>
+    </div>
+  </div>
+  <div class="name-box compress-name-box"><label for="compressPdfName">📄 Output file name</label><input type="text" id="compressPdfName" value="Compressed PDF" maxlength="100" placeholder="Enter file name"></div>
+  <button class="btn compress-action" id="compressPdfButton" type="button" onclick="compressPDF()" disabled>Compress PDF</button>
+  <div class="compress-progress" id="compressProgress" hidden><div class="compress-progress-track"><span id="compressProgressBar"></span></div><small id="compressProgressText">Preparing PDF…</small></div>
+  <div class="compress-result" id="compressResult" hidden>
+    <div class="compress-result-title">Compression complete</div>
+    <div class="compress-stats"><div><small>Original size</small><strong id="compressOriginalSize">—</strong></div><div><small>New size</small><strong id="compressNewSize">—</strong></div><div><small>Size change</small><strong id="compressSaved">—</strong></div></div>
+    <button class="btn compress-download" id="compressDownloadButton" type="button" onclick="downloadCompressedPDF()">↓ Download PDF</button>
+  </div>
+  <div class="message" id="compressPdfMessage" role="status" aria-live="polite"></div>
+  <p class="compress-privacy">🔒 Your document is processed locally in your browser. The original file is not changed.</p>
+</div>
+</div>
 
 <!-- MERGE PDF PANEL -->
 <div class="panel" id="mergePDF">
