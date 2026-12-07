@@ -1093,10 +1093,11 @@ async function compressPDF(){
   if(!filename){message.textContent="Please enter a valid file name.";return;}
   if(!window.pdfjsLib||!window.jspdf){message.textContent="PDF engine could not load. Check your internet connection and try again.";return;}
   const quality=document.querySelector('input[name="compressQuality"]:checked')?.value||"medium";
+  // Keep text and fine details readable; these are compression strengths, not quality grades.
   const settings={
-    low:{scale:1.05,jpeg:0.42},
-    medium:{scale:1.45,jpeg:0.64},
-    high:{scale:1.9,jpeg:0.82}
+    low:{scale:2.4,jpeg:0.94},
+    medium:{scale:2.2,jpeg:0.92},
+    high:{scale:2.0,jpeg:0.90}
   }[quality];
   button.disabled=true;button.textContent="Compressing…";progress.hidden=false;
   bar.style.width="0%";progressText.textContent="Opening PDF…";
