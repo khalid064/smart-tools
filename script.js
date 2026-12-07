@@ -1089,7 +1089,7 @@ async function compressPDF(){
   message.textContent="";result.hidden=true;compressedPdfBlob=null;
   if(!file){message.textContent="Please select a PDF file first.";return;}
   if(!filename){message.textContent="Please enter an output file name.";return;}
-  filename=filename.replace(/[\\\\/:*?"<>|]/g,"-").replace(/\\.pdf$/i,"");
+  filename=filename.replace(/[\\/:*?"<>|]/g,"-").replace(/\.pdf$/i,"");
   if(!filename){message.textContent="Please enter a valid file name.";return;}
   if(!window.pdfjsLib||!window.jspdf){message.textContent="PDF engine could not load. Check your internet connection and try again.";return;}
   const quality=document.querySelector('input[name="compressQuality"]:checked')?.value||"medium";
