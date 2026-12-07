@@ -17,6 +17,101 @@ function comingSoon(name){
   alert(name+" is coming soon!");
 }
 
+// MERGE PDF
+let mergePdfFiles=[];
+const mergePdfInput=document.getElementById("mergePdfInput");
+if(mergePdfInput){
+  mergePdfInput.addEventListener("change",event=>{
+    const incoming=Array.from(event.target.files||[]);
+    const status=document.getElementById("mergePdfMessage");
+    status.textContent="";
+    incoming.forEach(file=>{
+      if(!file.name.toLowerCase().endsWith(".pdf") && file.type!=="application/pdf"){
+        status.textContent=file.name+" is not a PDF file.";
+        return;
+      }
+      if(mergePdfFiles.some(item=>item.name===file.name&&item.size===file.size&&item.lastModified===file.lastModified))return;
+      mergePdfFiles.push(file);
+    });
+    event.target.value="";
+    renderMergePdfList();
+  });
+}
+function renderMergePdfList(){
+  const list=document.getElementById("mergePdfList");
+  const total=document.getElementById("mergeFileTotal");
+  const meta=document.getElementById("mergeFileMeta");
+  const button=document.getElementById("mergePdfButton");
+  if(!list)return;
+  total.textContent=mergePdfFiles.length+" FILE"+(mergePdfFiles.length===1?"":"S");
+  meta.textContent=mergePdfFiles.length?mergePdfFiles.length+" PDF document(s) ready":"No files added yet";
+  button.disabled=mergePdfFiles.length<2;
+  if(!mergePdfFiles.length){list.innerHTML='<div class="merge-empty">Your selected PDF files will appear here.</div>';return;}
+  list.innerHTML="";
+  mergePdfFiles.forEach((file,index)=>{
+    const row=document.createElement("div");
+    row.className="merge-file-row";
+    const info=document.createElement("div");
+    info.className="merge-file-info";
+    const icon=document.createElement("span");
+    icon.className="merge-file-icon";icon.textContent="PDF";
+    const details=document.createElement("div");details.className="merge-file-details";
+    const name=document.createElement("strong");name.textContent=file.name;
+    const size=document.createElement("small");size.textContent=formatMergeFileSize(file.size);
+    details.append(name,size);info.append(icon,details);
+    const actions=document.createElement("div");actions.className="merge-file-actions";
+    const up=document.createElement("button");up.type="button";up.textContent="↑";up.title="Move up";up.disabled=index===0;up.onclick=()=>moveMergePdf(index,-1);
+    const down=document.createElement("button");down.type="button";down.textContent="↓";down.title="Move down";down.disabled=index===mergePdfFiles.length-1;down.onclick=()=>moveMergePdf(index,1);
+    const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.title="Remove file";remove.className="merge-remove";remove.onclick=()=>{mergePdfFiles.splice(index,1);renderMergePdfList();};
+    actions.append(up,down,remove);row.append(info,actions);list.appendChild(row);
+  });
+}
+function formatMergeFileSize(bytes){
+  if(bytes<1024)return bytes+" B";
+  if(bytes<1024*1024)return (bytes/1024).toFixed(1)+" KB";
+  return (bytes/(1024*1024)).toFixed(2)+" MB";
+}
+function moveMergePdf(index,direction){
+  const next=index+direction;
+  if(next<0||next>=mergePdfFiles.length)return;
+  [mergePdfFiles[index],mergePdfFiles[next]]=[mergePdfFiles[next],mergePdfFiles[index]];
+  renderMergePdfList();
+}
+async function mergePDFs(){
+  const message=document.getElementById("mergePdfMessage");
+  const button=document.getElementById("mergePdfButton");
+  let filename=document.getElementById("mergePdfName").value.trim();
+  message.textContent="";
+  if(mergePdfFiles.length<2){message.textContent="Please add at least two PDF files.";return;}
+  if(!filename){message.textContent="Please enter an output file name.";return;}
+  filename=filename.replace(/[\\/:*?"<>|]/g,"-").replace(/\.pdf$/i,"");
+  if(!filename){message.textContent="Please enter a valid file name.";return;}
+  if(!window.PDFLib){message.textContent="PDF engine could not load. Check your internet connection and try again.";return;}
+  button.disabled=true;button.textContent="Merging PDFs…";
+  try{
+    const merged=await PDFLib.PDFDocument.create();
+    for(let i=0;i<mergePdfFiles.length;i++){
+      message.textContent="Processing "+(i+1)+" of "+mergePdfFiles.length+": "+mergePdfFiles[i].name;
+      const bytes=await mergePdfFiles[i].arrayBuffer();
+      const source=await PDFLib.PDFDocument.load(bytes);
+      const pages=await merged.copyPages(source,source.getPageIndices());
+      pages.forEach(page=>merged.addPage(page));
+    }
+    const output=await merged.save();
+    const blob=new Blob([output],{type:"application/pdf"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;link.download=filename+".pdf";document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    message.textContent="✓ "+filename+".pdf downloaded successfully.";
+  }catch(error){
+    console.error("PDF merge failed:",error);
+    message.textContent="Could not merge these PDFs. A file may be damaged, encrypted, or unsupported.";
+  }finally{
+    button.disabled=mergePdfFiles.length<2;button.textContent="Merge & Download PDF";
+  }
+}
+
 // IMAGE TO PDF
 
 const input=document.getElementById("imageInput");
