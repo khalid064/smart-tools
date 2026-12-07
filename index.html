@@ -194,7 +194,7 @@
 <div class="tool-content">
 <div class="tool-heading"><h1>🖼️ Image to PDF</h1><p>Convert multiple images into a single PDF document.</p></div>
 <div class="select-box">
-<label class="select-button"><div class="select-icon">📁</div><strong>Select Images</strong><small>Choose JPG, PNG or WEBP images from your device.</small><input type="file" id="imageInput" accept="image/*" multiple></label>
+<button type="button" class="select-button" onclick="document.getElementById('imageInput').click()"><span class="select-icon">📁</span><strong>Select Images</strong><small>Choose JPG, PNG or WEBP images from your device.</small></button><input class="native-file-input" type="file" id="imageInput" accept="image/*" multiple>
 <div class="file-count" id="fileCount">No images selected</div>
 </div>
 <div id="preview"></div>
@@ -212,12 +212,12 @@
 <div class="tool-content merge-content">
   <div class="tool-heading"><h1>📚 Merge PDF</h1><p>Combine multiple PDF files into one document.</p></div>
   <div class="merge-upload-card">
-    <label class="merge-upload-button" for="mergePdfInput">
+    <button type="button" class="merge-upload-button" onclick="document.getElementById('mergePdfInput').click()">
       <span class="merge-upload-icon">＋</span>
       <strong>Add PDF files</strong>
       <small>Select two or more PDF documents</small>
-    </label>
-    <input type="file" id="mergePdfInput" accept="application/pdf,.pdf" multiple hidden>
+    </button>
+    <input class="native-file-input" type="file" id="mergePdfInput" accept="application/pdf,.pdf" multiple>
     <div class="merge-file-meta" id="mergeFileMeta">No files added yet</div>
   </div>
   <div class="merge-list-heading"><strong>Selected documents</strong><span id="mergeFileTotal">0 FILES</span></div>
@@ -237,18 +237,18 @@
 <div class="tool-content split-content">
   <div class="tool-heading"><h1>✂️ Split PDF</h1><p>Extract the pages you need into a new PDF file.</p></div>
   <div class="split-upload-card">
-    <label class="split-upload-button" for="splitPdfInput">
+    <button type="button" class="split-upload-button" onclick="document.getElementById('splitPdfInput').click()">
       <span class="split-upload-icon">↑</span>
       <strong>Select a PDF file</strong>
       <small>Choose one PDF document from your device</small>
-    </label>
-    <input type="file" id="splitPdfInput" accept="application/pdf,.pdf" hidden>
+    </button>
+    <input class="native-file-input" type="file" id="splitPdfInput" accept="application/pdf,.pdf">
     <div class="split-file-meta" id="splitPdfMeta">No PDF selected</div>
   </div>
   <div class="split-page-info" id="splitPageInfo" hidden><span>DOCUMENT PAGES</span><strong id="splitPageCount">0</strong></div>
   <div class="name-box split-range-box">
     <label for="splitPageRange">✂️ Pages to extract</label>
-    <input type="text" id="splitPageRange" placeholder="Example: 1-3, 5, 8-10" disabled>
+    <input type="text" id="splitPageRange" placeholder="Example: 1-3, 5, 8-10" inputmode="text" autocomplete="off" disabled>
     <small>Enter page numbers or ranges separated by commas. Example: 1-3, 5, 8-10</small>
   </div>
   <div class="name-box split-name-box"><label for="splitPdfName">📄 Output file name</label><input type="text" id="splitPdfName" value="Extracted Pages" maxlength="100" placeholder="Enter file name"><small>Only the selected pages will be included.</small></div>
