@@ -1152,3 +1152,137 @@ function downloadCompressedPDF(){
   document.body.appendChild(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+
+
+// PDF TO IMAGES
+let pdfImagesSourceFile=null,pdfImagesPageTotal=0,pdfImagesZipBlob=null,pdfImagesObjectUrls=[];
+const pdfImagesInput=document.getElementById("pdfImagesInput");
+if(pdfImagesInput){
+  pdfImagesInput.addEventListener("change",async()=>{
+    const file=pdfImagesInput.files&&pdfImagesInput.files[0];
+    const meta=document.getElementById("pdfImagesFileMeta");
+    const button=document.getElementById("pdfImagesButton");
+    const info=document.getElementById("pdfImagesPageInfo");
+    const range=document.getElementById("pdfImagesRange");
+    const message=document.getElementById("pdfImagesMessage");
+    clearPDFImagesResult();pdfImagesSourceFile=null;pdfImagesPageTotal=0;
+    button.disabled=true;range.disabled=true;info.hidden=true;message.textContent="";
+    if(!file){meta.textContent="No PDF selected";return;}
+    if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
+      meta.textContent="Please select a valid PDF file.";pdfImagesInput.value="";return;
+    }
+    meta.textContent=file.name+" · "+formatMergeFileSize(file.size);
+    message.textContent="Reading PDF pages…";
+    try{
+      if(!window.pdfjsLib)throw new Error("PDF engine could not load.");
+      pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+      pdfImagesPageTotal=doc.numPages;pdfImagesSourceFile=file;
+      document.getElementById("pdfImagesPageCount").textContent=String(doc.numPages);
+      info.hidden=false;range.disabled=false;button.disabled=false;
+      message.textContent="PDF ready. "+doc.numPages+" page"+(doc.numPages===1?"":"s")+" found.";
+      await doc.destroy();
+    }catch(error){
+      console.error("PDF page detection failed:",error);
+      message.textContent="Could not read this PDF. It may be encrypted or damaged.";
+      pdfImagesSourceFile=null;pdfImagesPageTotal=0;
+    }
+  });
+}
+function clearPDFImagesResult(){
+  pdfImagesObjectUrls.forEach(url=>URL.revokeObjectURL(url));
+  pdfImagesObjectUrls=[];pdfImagesZipBlob=null;
+  const result=document.getElementById("pdfImagesResult");
+  if(result)result.hidden=true;
+  const list=document.getElementById("pdfImagesDownloadList");
+  if(list)list.innerHTML="";
+}
+function parsePDFImagesRange(value,total){
+  if(!value.trim())return Array.from({length:total},(_,i)=>i+1);
+  const pages=new Set();
+  for(const part of value.split(",")){
+    const item=part.trim();
+    if(!item)throw new Error("Please check the page range.");
+    const match=item.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if(!match)throw new Error("Use a range like 1-3, 5, 8-10.");
+    const start=Number(match[1]),end=Number(match[2]||match[1]);
+    if(start<1||end<start||end>total)throw new Error("Page numbers must be between 1 and "+total+".");
+    for(let n=start;n<=end;n++)pages.add(n);
+  }
+  return Array.from(pages).sort((a,b)=>a-b);
+}
+function pdfImagesCanvasBlob(canvas,mime,quality){
+  return new Promise((resolve,reject)=>{
+    canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Could not create an image.")),mime,quality);
+  });
+}
+async function convertPDFToImages(){
+  const file=pdfImagesSourceFile;
+  const message=document.getElementById("pdfImagesMessage");
+  const button=document.getElementById("pdfImagesButton");
+  const progress=document.getElementById("pdfImagesProgress");
+  const bar=document.getElementById("pdfImagesProgressBar");
+  const progressText=document.getElementById("pdfImagesProgressText");
+  const result=document.getElementById("pdfImagesResult");
+  let baseName=document.getElementById("pdfImagesName").value.trim();
+  message.textContent="";result.hidden=true;clearPDFImagesResult();
+  if(!file){message.textContent="Please select a PDF file first.";return;}
+  if(!baseName){message.textContent="Please enter an output file name.";return;}
+  baseName=baseName.replace(/[\\/:*?"<>|]/g,"-").replace(/\.(jpg|jpeg|png|zip)$/i,"");
+  if(!baseName){message.textContent="Please enter a valid file name.";return;}
+  if(!window.pdfjsLib||!window.JSZip){message.textContent="Required conversion tools could not load. Check your internet connection.";return;}
+  let pages;
+  try{pages=parsePDFImagesRange(document.getElementById("pdfImagesRange").value,pdfImagesPageTotal);}
+  catch(error){message.textContent=error.message;return;}
+  const mime=document.getElementById("pdfImagesFormat").value;
+  const extension=mime==="image/png"?"png":"jpg";
+  const scale=Number(document.getElementById("pdfImagesQuality").value)||2;
+  const zip=new JSZip(),canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{alpha:false});
+  button.disabled=true;button.textContent="Converting…";progress.hidden=false;bar.style.width="0%";
+  try{
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const source=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+    const downloadItems=[];
+    for(let index=0;index<pages.length;index++){
+      const pageNumber=pages[index];
+      progressText.textContent="Converting page "+pageNumber+" ("+(index+1)+" of "+pages.length+")…";
+      const page=await source.getPage(pageNumber),viewport=page.getViewport({scale});
+      canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+      ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+      await page.render({canvasContext:ctx,viewport}).promise;
+      const blob=await pdfImagesCanvasBlob(canvas,mime,mime==="image/jpeg"?0.94:undefined);
+      const filename=baseName+"-page-"+String(pageNumber).padStart(3,"0")+"."+extension;
+      zip.file(filename,blob);downloadItems.push({filename,blob});page.cleanup();
+      bar.style.width=Math.round((index+1)/pages.length*85)+"%";
+    }
+    await source.destroy();
+    progressText.textContent="Preparing ZIP download…";
+    pdfImagesZipBlob=await zip.generateAsync({type:"blob",compression:"STORE"},meta=>{
+      bar.style.width=(85+Math.round(meta.percent*.15))+"%";
+    });
+    downloadItems.forEach(item=>{
+      const url=URL.createObjectURL(item.blob);pdfImagesObjectUrls.push(url);
+      const link=document.createElement("a");link.href=url;link.download=item.filename;
+      link.className="pdf-images-file-link";link.textContent="↓ "+item.filename;
+      document.getElementById("pdfImagesDownloadList").appendChild(link);
+    });
+    document.getElementById("pdfImagesResultMeta").textContent=downloadItems.length+" image"+(downloadItems.length===1?"":"s")+" created · "+extension.toUpperCase()+" · "+scale+"× resolution";
+    result.hidden=false;message.textContent="✓ Your images are ready to download.";
+    bar.style.width="100%";progressText.textContent="Finished";
+  }catch(error){
+    console.error("PDF to images failed:",error);
+    message.textContent="Could not convert this PDF. Try fewer pages or a lower image resolution.";
+    clearPDFImagesResult();
+  }finally{
+    button.disabled=!pdfImagesSourceFile;button.textContent="Convert to Images";
+    setTimeout(()=>{progress.hidden=true;},900);canvas.width=1;canvas.height=1;
+  }
+}
+function downloadPDFImagesZip(){
+  if(!pdfImagesZipBlob)return;
+  const name=(document.getElementById("pdfImagesName").value.trim()||"PDF Images").replace(/[\\/:*?"<>|]/g,"-").replace(/\.(jpg|jpeg|png|zip)$/i,"");
+  const url=URL.createObjectURL(pdfImagesZipBlob);
+  const link=document.createElement("a");link.href=url;link.download=name+".zip";
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2500);
+}
