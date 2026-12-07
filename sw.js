@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-tools-v1.9";
+const CACHE_NAME = "smart-tools-v2.0";
 
 const ASSETS = [
   "./",
