@@ -11,6 +11,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
@@ -99,7 +100,7 @@
 <div class="tool" onclick="openTool('imagePDF')"><div class="tool-icon">🖼️</div><h3>Image to PDF</h3><p>Convert multiple images into one PDF.</p></div>
 <div class="tool" onclick="openTool('mergePDF')"><div class="tool-icon">📚</div><h3>Merge PDF</h3><p>Combine multiple PDF files.</p></div>
 <div class="tool" onclick="openTool('splitPDF')"><div class="tool-icon">✂️</div><h3>Split PDF</h3><p>Extract selected pages from a PDF.</p></div>
-<div class="tool" onclick="comingSoon('PDF to Images')"><div class="tool-icon">📄</div><h3>PDF to Images</h3><p>Convert PDF pages into images.</p></div>
+<div class="tool" onclick="openTool('pdfToImages')"><div class="tool-icon">📄</div><h3>PDF to Images</h3><p>Convert PDF pages into images.</p></div>
 <div class="tool" onclick="openTool('compressPDF')"><div class="tool-icon">🗜️</div><h3>Compress PDF</h3><p>Reduce PDF file size.</p></div>
 <div class="tool" onclick="comingSoon('Rotate PDF')"><div class="tool-icon">🔄</div><h3>Rotate PDF</h3><p>Rotate PDF pages.</p></div>
 </div>
@@ -134,11 +135,12 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v1.9</div>
+<div class="app-version-badge">v2.0</div>
 </div>
 
 <details>
-<summary>What's New in v1.9</summary>
+<summary>What's New in v2.0</summary>
+<div class="update-item"><h4>v2.0 — PDF to Images</h4><p>Convert selected or all PDF pages into JPG or PNG, choose image quality and download pages individually or together as a ZIP.</p></div>
 <div class="update-item"><h4>v1.9 — PDF Compressor</h4><p>Added Low, Medium and High PDF compression with file size comparison and download.</p></div>
 <div class="update-item">
 <h4>v1.8 — Icon-First Dashboard</h4>
@@ -293,6 +295,41 @@
   <button class="btn split-action" id="splitPdfButton" type="button" onclick="splitPDF()" disabled>Extract & Download PDF</button>
   <div class="message" id="splitPdfMessage" role="status" aria-live="polite"></div>
   <p class="split-privacy">🔒 Your PDF is processed locally on this device.</p>
+</div>
+</div>
+
+<!-- PDF TO IMAGES PANEL -->
+<div class="panel" id="pdfToImages">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>PDF to Images</h2></div>
+<div class="tool-content pdf-images-content">
+  <div class="tool-heading"><h1>📄 PDF to Images</h1><p>Turn PDF pages into clear JPG or PNG images.</p></div>
+  <div class="pdf-images-upload-card">
+    <button type="button" class="pdf-images-upload-button" onclick="document.getElementById('pdfImagesInput').click()">
+      <span class="pdf-images-upload-icon">↑</span><strong>Select PDF document</strong><small>Choose one PDF file from your device</small>
+    </button>
+    <input class="native-file-input" type="file" id="pdfImagesInput" accept="application/pdf,.pdf">
+    <div class="pdf-images-file-meta" id="pdfImagesFileMeta">No PDF selected</div>
+  </div>
+  <div class="pdf-images-page-info" id="pdfImagesPageInfo" hidden><span>DOCUMENT PAGES</span><strong id="pdfImagesPageCount">0</strong></div>
+  <div class="name-box pdf-images-range-box">
+    <label for="pdfImagesRange">📑 Pages to convert</label>
+    <input type="text" id="pdfImagesRange" placeholder="Leave blank to convert all pages" inputmode="text" autocomplete="off" disabled>
+    <small>Optional: 1-3, 5, 8-10. Leave blank for every page.</small>
+  </div>
+  <div class="pdf-images-settings">
+    <div class="pdf-images-setting"><label for="pdfImagesFormat">Image format</label><select id="pdfImagesFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+    <div class="pdf-images-setting"><label for="pdfImagesQuality">Image quality</label><select id="pdfImagesQuality"><option value="1.5">Standard · 150%</option><option value="2" selected>High · 200%</option><option value="2.5">Ultra · 250%</option></select></div>
+  </div>
+  <div class="name-box pdf-images-name-box"><label for="pdfImagesName">📁 Output file name</label><input type="text" id="pdfImagesName" value="PDF Images" maxlength="100" placeholder="Enter file name"></div>
+  <button class="btn pdf-images-action" id="pdfImagesButton" type="button" onclick="convertPDFToImages()" disabled>Convert to Images</button>
+  <div class="pdf-images-progress" id="pdfImagesProgress" hidden><div class="pdf-images-progress-track"><span id="pdfImagesProgressBar"></span></div><small id="pdfImagesProgressText">Preparing PDF…</small></div>
+  <div class="pdf-images-result" id="pdfImagesResult" hidden>
+    <div class="pdf-images-result-title">✓ Images ready</div><p id="pdfImagesResultMeta"></p>
+    <button class="btn pdf-images-download" id="pdfImagesZipButton" type="button" onclick="downloadPDFImagesZip()">↓ Download all as ZIP</button>
+    <div class="pdf-images-download-list" id="pdfImagesDownloadList"></div>
+  </div>
+  <div class="message" id="pdfImagesMessage" role="status" aria-live="polite"></div>
+  <p class="pdf-images-privacy">🔒 Your PDF is converted locally in your browser. It is not uploaded to a server.</p>
 </div>
 </div>
 
