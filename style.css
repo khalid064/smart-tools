@@ -1118,3 +1118,12 @@ body.dark .age-date-input{color-scheme:dark}
 body.dark .age-date-select{color-scheme:dark}
 @media(max-width:380px){.age-date-selects{gap:7px}.age-date-select{height:54px;padding-left:9px;padding-right:27px;font-size:13px;background-position:right 8px center}}
 @media(prefers-reduced-motion:reduce){.age-date-select{transition:none}}
+
+
+/* REFINED AGE DATE DROPDOWN TYPOGRAPHY */
+.age-select-wrap>span{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:10px;font-weight:800;letter-spacing:1.7px;color:var(--muted);text-transform:uppercase}
+.age-date-select{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;font-weight:700;letter-spacing:.15px;font-variant-numeric:tabular-nums;text-overflow:ellipsis}
+.age-date-select option{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;font-weight:600;background:var(--card);color:var(--text)}
+.age-date-select option:first-child{color:var(--muted);font-weight:500}
+.age-date-select:valid{color:var(--text)}
+.age-date-select:focus-visible{outline:0}
