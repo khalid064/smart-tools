@@ -1732,3 +1732,165 @@ footer{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   SMART TOOLS — ICON-FIRST DASHBOARD (REFERENCE INSPIRED)
+   Compact icon + title tiles. Tool functionality untouched.
+   ========================================================= */
+.container{
+  width:min(100% - 30px,1050px);
+  padding:17px 0 34px;
+}
+.hero{
+  min-height:142px;
+  margin:3px 0 27px;
+  padding:25px 24px;
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 88% 20%,rgba(185,255,225,.25),transparent 24%),
+    linear-gradient(115deg,#075b4a 0%,#087c68 52%,#19a98a 100%);
+  box-shadow:0 13px 32px rgba(5,112,77,.15);
+}
+.hero h1{
+  max-width:520px;
+  margin:0;
+  font-size:clamp(25px,5vw,34px);
+  line-height:1.12;
+  letter-spacing:-1.1px;
+}
+.hero p{display:none}
+.hero::before{
+  width:190px;height:190px;
+  right:-65px;bottom:-115px;
+  border-color:rgba(255,255,255,.2);
+}
+.hero::after{
+  content:"✦";
+  right:12%;top:15%;
+  font-size:62px;
+  opacity:.7;
+}
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:25px 2px 13px;
+  font-size:13px;
+  line-height:1.3;
+  font-weight:850;
+  letter-spacing:.15px;
+  color:var(--text);
+}
+.section-title::after{
+  height:1px;
+  margin-left:4px;
+  background:var(--border);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+.tool{
+  min-width:0;
+  min-height:112px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 5px 11px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--card);
+  box-shadow:0 3px 12px rgba(16,55,39,.035);
+  text-align:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.tool::after{display:none}
+.tool-icon{
+  width:49px;height:49px;
+  flex:0 0 49px;
+  display:grid;
+  place-items:center;
+  margin:0;
+  border:1px solid rgba(8,145,105,.08);
+  border-radius:16px;
+  background:linear-gradient(145deg,#e0f8ee,#effbf5);
+  color:#087d5c;
+  font-size:23px;
+  line-height:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.tool h3{
+  width:100%;
+  margin:0;
+  color:var(--text);
+  font-size:11px;
+  line-height:1.28;
+  font-weight:800;
+  letter-spacing:-.12px;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.tool p{display:none}
+body.dark .tool{
+  background:linear-gradient(150deg,#172720,#14211c);
+  border-color:#2a4035;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+body.dark .tool-icon{
+  background:linear-gradient(145deg,#1d4939,#1a352a);
+  border-color:rgba(66,214,154,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+body.dark .tool h3{color:#e9f6ef}
+@media(hover:hover){
+  .tool:hover{
+    transform:translateY(-3px);
+    border-color:rgba(12,155,104,.34);
+    box-shadow:0 10px 22px rgba(16,90,61,.09);
+  }
+  .tool:hover .tool-icon{transform:translateY(-1px)}
+}
+.tool:active{transform:scale(.965);background:var(--accent-soft)}
+.tool-icon{transition:transform .18s ease}
+.app-info{
+  width:min(100% - 30px,1050px);
+  margin:0 auto 26px;
+}
+.app-info-card{
+  padding:19px;
+  border-radius:21px;
+}
+@media(min-width:520px){
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .tool{min-height:122px;padding:14px 7px}
+  .tool-icon{width:52px;height:52px;flex-basis:52px;font-size:24px}
+  .tool h3{font-size:11.5px}
+}
+@media(min-width:760px){
+  .container{width:min(100% - 48px,1050px);padding-top:23px}
+  .hero{min-height:158px;padding:30px 34px}
+  .section-title{margin-top:30px;font-size:14px}
+  .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .tool{min-height:132px;border-radius:20px;gap:10px}
+  .tool-icon{width:55px;height:55px;flex-basis:55px;border-radius:17px}
+  .tool h3{font-size:12px}
+}
+@media(max-width:370px){
+  .container{width:calc(100% - 22px)}
+  .grid{gap:7px}
+  .tool{min-height:103px;padding:10px 3px;border-radius:15px;gap:7px}
+  .tool-icon{width:43px;height:43px;flex-basis:43px;border-radius:14px;font-size:21px}
+  .tool h3{font-size:10px}
+  .section-title{margin-top:22px;font-size:12px}
+  .hero{min-height:130px;padding:21px;border-radius:21px}
+  .hero h1{font-size:25px}
+}
