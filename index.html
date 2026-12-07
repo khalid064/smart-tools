@@ -9,6 +9,7 @@
 <title>Smart Tools</title>
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
@@ -95,7 +96,7 @@
 <h2 class="section-title">📁 File & PDF Tools</h2>
 <div class="grid">
 <div class="tool" onclick="openTool('imagePDF')"><div class="tool-icon">🖼️</div><h3>Image to PDF</h3><p>Convert multiple images into one PDF.</p></div>
-<div class="tool" onclick="comingSoon('Merge PDF')"><div class="tool-icon">📚</div><h3>Merge PDF</h3><p>Combine multiple PDF files.</p></div>
+<div class="tool" onclick="openTool('mergePDF')"><div class="tool-icon">📚</div><h3>Merge PDF</h3><p>Combine multiple PDF files.</p></div>
 <div class="tool" onclick="comingSoon('Split PDF')"><div class="tool-icon">✂️</div><h3>Split PDF</h3><p>Separate pages from PDF files.</p></div>
 <div class="tool" onclick="comingSoon('PDF to Images')"><div class="tool-icon">📄</div><h3>PDF to Images</h3><p>Convert PDF pages into images.</p></div>
 <div class="tool" onclick="comingSoon('Compress PDF')"><div class="tool-icon">🗜️</div><h3>Compress PDF</h3><p>Reduce PDF file size.</p></div>
@@ -204,6 +205,31 @@
 </div>
 
 
+
+<!-- MERGE PDF PANEL -->
+<div class="panel" id="mergePDF">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>Merge PDF</h2></div>
+<div class="tool-content merge-content">
+  <div class="tool-heading"><h1>📚 Merge PDF</h1><p>Combine multiple PDF files into one document.</p></div>
+  <div class="merge-upload-card">
+    <label class="merge-upload-button" for="mergePdfInput">
+      <span class="merge-upload-icon">＋</span>
+      <strong>Add PDF files</strong>
+      <small>Select two or more PDF documents</small>
+    </label>
+    <input type="file" id="mergePdfInput" accept="application/pdf,.pdf" multiple hidden>
+    <div class="merge-file-meta" id="mergeFileMeta">No files added yet</div>
+  </div>
+  <div class="merge-list-heading"><strong>Selected documents</strong><span id="mergeFileTotal">0 FILES</span></div>
+  <div id="mergePdfList" class="merge-pdf-list">
+    <div class="merge-empty">Your selected PDF files will appear here.</div>
+  </div>
+  <div class="name-box merge-name-box"><label for="mergePdfName">📄 Output file name</label><input type="text" id="mergePdfName" value="Merged PDF" maxlength="100" placeholder="Enter file name"><small>Files will be combined in the order shown above.</small></div>
+  <button class="btn merge-action" id="mergePdfButton" type="button" onclick="mergePDFs()" disabled>Merge & Download PDF</button>
+  <div class="message" id="mergePdfMessage" role="status" aria-live="polite"></div>
+  <p class="merge-privacy">🔒 Your PDF files are processed locally on this device.</p>
+</div>
+</div>
 
 <!-- CALCULATOR PANEL -->
 <div class="panel" id="calculator">
