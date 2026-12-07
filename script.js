@@ -112,6 +112,82 @@ async function mergePDFs(){
   }
 }
 
+// SPLIT PDF — EXTRACT SELECTED PAGES
+let splitPdfFile=null,splitPdfPageCount=0;
+const splitPdfInput=document.getElementById("splitPdfInput");
+if(splitPdfInput){
+  splitPdfInput.addEventListener("change",async event=>{
+    const file=event.target.files&&event.target.files[0];
+    const meta=document.getElementById("splitPdfMeta");
+    const info=document.getElementById("splitPageInfo");
+    const range=document.getElementById("splitPageRange");
+    const button=document.getElementById("splitPdfButton");
+    const message=document.getElementById("splitPdfMessage");
+    splitPdfFile=null;splitPdfPageCount=0;range.value="";range.disabled=true;button.disabled=true;info.hidden=true;message.textContent="";
+    if(!file)return;
+    if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
+      meta.textContent="Please select a valid PDF file.";event.target.value="";return;
+    }
+    meta.textContent="Reading "+file.name+"…";
+    if(!window.PDFLib){meta.textContent="PDF engine unavailable. Check your internet connection.";return;}
+    try{
+      const doc=await PDFLib.PDFDocument.load(await file.arrayBuffer());
+      splitPdfPageCount=doc.getPageCount();splitPdfFile=file;
+      meta.textContent=file.name+" · "+formatMergeFileSize(file.size);
+      document.getElementById("splitPageCount").textContent=splitPdfPageCount;
+      info.hidden=false;range.disabled=false;range.placeholder="1-"+splitPdfPageCount;
+      button.disabled=false;
+    }catch(error){
+      console.error("PDF read failed:",error);
+      meta.textContent="Could not read this PDF. It may be damaged or password-protected.";
+    }
+  });
+}
+function parseSplitPageRanges(value,total){
+  const parts=value.split(",").map(part=>part.trim()).filter(Boolean);
+  if(!parts.length)throw new Error("Enter the page numbers you want to extract.");
+  const pages=new Set();
+  for(const part of parts){
+    const match=part.match(/^(\d+)\s*(?:-\s*(\d+))?$/);
+    if(!match)throw new Error("Use a format like 1-3, 5, 8-10.");
+    const start=Number(match[1]),end=match[2]?Number(match[2]):start;
+    if(start<1||end<start||end>total)throw new Error("Page range "+part+" is outside this document. It has "+total+" pages.");
+    for(let page=start;page<=end;page++)pages.add(page);
+  }
+  return Array.from(pages).sort((a,b)=>a-b);
+}
+async function splitPDF(){
+  const message=document.getElementById("splitPdfMessage");
+  const button=document.getElementById("splitPdfButton");
+  const range=document.getElementById("splitPageRange").value;
+  let filename=document.getElementById("splitPdfName").value.trim();
+  message.textContent="";
+  if(!splitPdfFile){message.textContent="Please select a PDF file first.";return;}
+  if(!filename){message.textContent="Please enter an output file name.";return;}
+  filename=filename.replace(/[\\/:*?"<>|]/g,"-").replace(/\.pdf$/i,"");
+  if(!filename){message.textContent="Please enter a valid file name.";return;}
+  let pages;
+  try{pages=parseSplitPageRanges(range,splitPdfPageCount);}
+  catch(error){message.textContent=error.message;return;}
+  if(!window.PDFLib){message.textContent="PDF engine could not load. Check your connection.";return;}
+  button.disabled=true;button.textContent="Extracting pages…";
+  try{
+    const source=await PDFLib.PDFDocument.load(await splitPdfFile.arrayBuffer());
+    const output=await PDFLib.PDFDocument.create();
+    const copied=await output.copyPages(source,pages.map(page=>page-1));
+    copied.forEach(page=>output.addPage(page));
+    const bytes=await output.save();
+    const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+    const link=document.createElement("a");link.href=url;link.download=filename+".pdf";
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    message.textContent="✓ Extracted "+pages.length+" page(s) successfully.";
+  }catch(error){
+    console.error("PDF split failed:",error);
+    message.textContent="Could not extract pages. This PDF may be encrypted or damaged.";
+  }finally{button.disabled=!splitPdfFile;button.textContent="Extract & Download PDF";}
+}
+
 // IMAGE TO PDF
 
 const input=document.getElementById("imageInput");
