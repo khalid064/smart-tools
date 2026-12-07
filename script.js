@@ -1046,3 +1046,108 @@ function calculateAge(){
   results.hidden=false;
 }
 document.addEventListener("DOMContentLoaded",ageInitPicker);
+
+
+// PDF COMPRESSOR
+let compressedPdfBlob=null,compressedPdfFilename="Compressed PDF.pdf",compressOriginalBytes=0;
+const compressPdfInput=document.getElementById("compressPdfInput");
+if(compressPdfInput){
+  compressPdfInput.addEventListener("change",()=>{
+    const file=compressPdfInput.files&&compressPdfInput.files[0];
+    const meta=document.getElementById("compressPdfMeta");
+    const button=document.getElementById("compressPdfButton");
+    const message=document.getElementById("compressPdfMessage");
+    const result=document.getElementById("compressResult");
+    compressedPdfBlob=null;button.disabled=true;result.hidden=true;message.textContent="";
+    if(!file){meta.textContent="No PDF selected";return;}
+    if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
+      meta.textContent="Please select a valid PDF file.";compressPdfInput.value="";return;
+    }
+    meta.textContent=file.name+" · "+formatMergeFileSize(file.size);
+    compressOriginalBytes=file.size;button.disabled=false;
+  });
+}
+document.querySelectorAll('input[name="compressQuality"]').forEach(input=>{
+  input.addEventListener("change",()=>{
+    document.querySelectorAll(".compress-quality-option").forEach(option=>option.classList.toggle("is-selected",option.querySelector("input").checked));
+  });
+});
+function compressFormatSize(bytes){
+  if(bytes<1024)return bytes+" B";
+  if(bytes<1024*1024)return (bytes/1024).toFixed(1)+" KB";
+  return (bytes/(1024*1024)).toFixed(2)+" MB";
+}
+async function compressPDF(){
+  const file=compressPdfInput&&compressPdfInput.files&&compressPdfInput.files[0];
+  const message=document.getElementById("compressPdfMessage");
+  const button=document.getElementById("compressPdfButton");
+  const progress=document.getElementById("compressProgress");
+  const bar=document.getElementById("compressProgressBar");
+  const progressText=document.getElementById("compressProgressText");
+  const result=document.getElementById("compressResult");
+  let filename=document.getElementById("compressPdfName").value.trim();
+  message.textContent="";result.hidden=true;compressedPdfBlob=null;
+  if(!file){message.textContent="Please select a PDF file first.";return;}
+  if(!filename){message.textContent="Please enter an output file name.";return;}
+  filename=filename.replace(/[\\\\/:*?"<>|]/g,"-").replace(/\\.pdf$/i,"");
+  if(!filename){message.textContent="Please enter a valid file name.";return;}
+  if(!window.pdfjsLib||!window.jspdf){message.textContent="PDF engine could not load. Check your internet connection and try again.";return;}
+  const quality=document.querySelector('input[name="compressQuality"]:checked')?.value||"medium";
+  const settings={
+    low:{scale:1.05,jpeg:0.42},
+    medium:{scale:1.45,jpeg:0.64},
+    high:{scale:1.9,jpeg:0.82}
+  }[quality];
+  button.disabled=true;button.textContent="Compressing…";progress.hidden=false;
+  bar.style.width="0%";progressText.textContent="Opening PDF…";
+  try{
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const source=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+    const {jsPDF}=window.jspdf;
+    let output=null;
+    const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{alpha:false});
+    for(let pageNumber=1;pageNumber<=source.numPages;pageNumber++){
+      progressText.textContent="Compressing page "+pageNumber+" of "+source.numPages+"…";
+      const page=await source.getPage(pageNumber);
+      const base=page.getViewport({scale:1});
+      const viewport=page.getViewport({scale:settings.scale});
+      canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+      ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+      await page.render({canvasContext:ctx,viewport}).promise;
+      const image=canvas.toDataURL("image/jpeg",settings.jpeg);
+      const widthMM=base.width*25.4/72,heightMM=base.height*25.4/72;
+      if(!output)output=new jsPDF({orientation:widthMM>heightMM?"landscape":"portrait",unit:"mm",format:[widthMM,heightMM],compress:true});
+      else output.addPage([widthMM,heightMM],widthMM>heightMM?"landscape":"portrait");
+      output.addImage(image,"JPEG",0,0,widthMM,heightMM,undefined,"FAST");
+      page.cleanup();
+      bar.style.width=Math.round(pageNumber/source.numPages*90)+"%";
+    }
+    const blob=output.output("blob");
+    if(blob.size>=file.size){
+      message.textContent="This PDF is already highly optimized. The new version is not smaller, so no download was created.";
+      result.hidden=true;
+    }else{
+      compressedPdfBlob=blob;compressedPdfFilename=filename+".pdf";
+      document.getElementById("compressOriginalSize").textContent=compressFormatSize(file.size);
+      document.getElementById("compressNewSize").textContent=compressFormatSize(blob.size);
+      const percent=((file.size-blob.size)/file.size*100);
+      document.getElementById("compressSaved").textContent=percent.toFixed(1)+"% smaller";
+      result.hidden=false;message.textContent="✓ Your compressed PDF is ready.";
+    }
+    bar.style.width="100%";progressText.textContent="Finished";
+    source.destroy();
+  }catch(error){
+    console.error("PDF compression failed:",error);
+    message.textContent="Could not compress this PDF. It may be encrypted, damaged, or too large for this device.";
+  }finally{
+    button.disabled=!compressPdfInput.files.length;button.textContent="Compress PDF";
+    setTimeout(()=>{progress.hidden=true;},900);
+  }
+}
+function downloadCompressedPDF(){
+  if(!compressedPdfBlob)return;
+  const url=URL.createObjectURL(compressedPdfBlob);
+  const link=document.createElement("a");link.href=url;link.download=compressedPdfFilename;
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
