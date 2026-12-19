@@ -120,6 +120,7 @@
 <div class="tool" onclick="openTool('unit-converter')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/unit-converter.svg" alt="" loading="eager"></div><h3>Unit Converter</h3><p>Convert length, weight, temperature and more.</p></div>
 <div class="tool" onclick="openTool('stopwatch')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/stopwatch.svg" alt="" loading="eager"></div><h3>Stopwatch</h3><p>Track time with laps and precision.</p></div>
 <div class="tool" onclick="openTool('age-calculator')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/age-calculator.svg" alt="" loading="eager"></div><h3>Age Calculator</h3><p>Calculate your exact age and next birthday.</p></div>
+<div class="tool" onclick="openTool('color-picker')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/color-picker.svg" alt="" loading="eager"></div><h3>Color Picker</h3><p>Pick colors and copy HEX, RGB or HSL values.</p></div>
 </div>
 
 </div>
@@ -135,11 +136,12 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v2.2</div>
+<div class="app-version-badge">v2.3</div>
 </div>
 
 <details>
-<summary>What's New in v2.2</summary>
+<summary>What's New in v2.3</summary>
+<div class="update-item"><h4>v2.3 — Color Picker</h4><p>Pick any color, explore presets and copy HEX, RGB or HSL values instantly.</p></div>
 <div class="update-item"><h4>v2.2 — Image Resizer</h4><p>Resize multiple images with quick presets or custom dimensions, aspect-ratio lock and individual or ZIP downloads.</p></div>
 <div class="update-item"><h4>v2.1 — Image Compressor</h4><p>Compress multiple JPG, PNG and WebP images, preserve dimensions, compare file sizes and download individually or as ZIP.</p></div>
 <div class="update-item"><h4>v2.0 — PDF to Images</h4><p>Convert selected or all PDF pages into JPG or PNG, choose image quality and download pages individually or together as a ZIP.</p></div>
@@ -577,6 +579,26 @@
 </div>
 </div>
 </div>
+
+<!-- COLOR PICKER PANEL -->
+<div class="panel" id="color-picker">
+<div class="tool-header"><button class="back" type="button" aria-label="Back to home" title="Back" onclick="closePanel()">‹</button><h2>Color Picker</h2></div>
+<div class="tool-content color-picker-content">
+<div class="tool-heading"><h1>🎨 Color Picker</h1><p>Choose a color and get its HEX, RGB and HSL codes.</p></div>
+<div class="color-picker-card">
+<label class="color-picker-label" for="colorPickerInput">Choose your color</label>
+<div class="color-picker-stage"><input id="colorPickerInput" type="color" value="#16A34A" aria-label="Choose a color"><div class="color-picker-preview" id="colorPickerPreview" style="background:#16A34A"></div></div>
+<div class="color-picker-hex-row"><span>HEX</span><strong id="colorPickerHex">#16A34A</strong><button type="button" class="color-copy-button" data-copy="hex">Copy</button></div>
+<div class="color-picker-values">
+<div class="color-value-row"><span>RGB</span><strong id="colorPickerRgb">rgb(22, 163, 74)</strong><button type="button" class="color-copy-button" data-copy="rgb">Copy</button></div>
+<div class="color-value-row"><span>HSL</span><strong id="colorPickerHsl">hsl(140, 76%, 36%)</strong><button type="button" class="color-copy-button" data-copy="hsl">Copy</button></div>
+</div>
+<div class="color-presets-heading"><strong>Quick colors</strong><small>Tap a swatch to select</small></div>
+<div class="color-presets" id="colorPickerPresets">
+<button type="button" style="--swatch:#EF4444" data-color="#EF4444" aria-label="Red"></button><button type="button" style="--swatch:#F97316" data-color="#F97316" aria-label="Orange"></button><button type="button" style="--swatch:#EAB308" data-color="#EAB308" aria-label="Yellow"></button><button type="button" style="--swatch:#22C55E" data-color="#22C55E" aria-label="Green"></button><button type="button" style="--swatch:#06B6D4" data-color="#06B6D4" aria-label="Cyan"></button><button type="button" style="--swatch:#3B82F6" data-color="#3B82F6" aria-label="Blue"></button><button type="button" style="--swatch:#8B5CF6" data-color="#8B5CF6" aria-label="Violet"></button><button type="button" style="--swatch:#EC4899" data-color="#EC4899" aria-label="Pink"></button><button type="button" style="--swatch:#111827" data-color="#111827" aria-label="Dark"></button><button type="button" style="--swatch:#FFFFFF" data-color="#FFFFFF" aria-label="White"></button>
+</div>
+<div class="color-picker-message" id="colorPickerMessage" role="status" aria-live="polite"></div>
+</div></div></div>
 
 <footer>Smart Tools • Free Utility App</footer>
 
