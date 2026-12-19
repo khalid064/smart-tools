@@ -1608,3 +1608,38 @@ async function resizeSelectedImages(){
 }
 function downloadResizedImagesZip(){if(!imageResizeZipBlob)return;const u=URL.createObjectURL(imageResizeZipBlob),a=document.createElement("a");a.href=u;a.download="Resized-Images.zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2500);}
 imageResizeUpdateQuality();
+
+ 
+// COLOR PICKER
+const colorPickerInput=document.getElementById("colorPickerInput");
+const colorPickerValues={};
+function colorPickerConvert(hex){
+ const value=hex.replace("#",""),r=parseInt(value.slice(0,2),16),g=parseInt(value.slice(2,4),16),b=parseInt(value.slice(4,6),16);
+ const rn=r/255,gn=g/255,bn=b/255,max=Math.max(rn,gn,bn),min=Math.min(rn,gn,bn),delta=max-min;
+ let h=0,s=0,l=(max+min)/2;
+ if(delta){s=delta/(1-Math.abs(2*l-1));if(max===rn)h=60*(((gn-bn)/delta)%6);else if(max===gn)h=60*((bn-rn)/delta+2);else h=60*((rn-gn)/delta+4);}
+ if(h<0)h+=360;
+ return {hex:("#"+value).toUpperCase(),rgb:"rgb("+r+", "+g+", "+b+")",hsl:"hsl("+Math.round(h)+", "+Math.round(s*100)+"%, "+Math.round(l*100)+"%)"};
+}
+function updateColorPicker(){
+ if(!colorPickerInput)return;
+ const v=colorPickerConvert(colorPickerInput.value);Object.assign(colorPickerValues,v);
+ document.getElementById("colorPickerPreview").style.background=v.hex;
+ document.getElementById("colorPickerHex").textContent=v.hex;
+ document.getElementById("colorPickerRgb").textContent=v.rgb;
+ document.getElementById("colorPickerHsl").textContent=v.hsl;
+}
+if(colorPickerInput){
+ colorPickerInput.addEventListener("input",updateColorPicker);
+ document.querySelectorAll("#colorPickerPresets [data-color]").forEach(b=>b.addEventListener("click",()=>{colorPickerInput.value=b.dataset.color;updateColorPicker();}));
+ document.querySelectorAll(".color-copy-button").forEach(b=>b.addEventListener("click",async()=>{
+  const msg=document.getElementById("colorPickerMessage");
+  try{
+   const value=colorPickerValues[b.dataset.copy];
+   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
+   else{const field=document.createElement("textarea");field.value=value;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();if(!document.execCommand("copy"))throw new Error("Copy unavailable");field.remove();}
+   msg.textContent="✓ "+b.dataset.copy.toUpperCase()+" code copied";b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1300);
+  }catch(e){msg.textContent="Could not copy automatically. Select the code to copy it.";}
+ }));
+ updateColorPicker();
+}
