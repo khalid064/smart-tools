@@ -2119,3 +2119,63 @@ button.split-upload-button:focus-visible{
 .image-compress-file-link{flex-shrink:0;padding:9px 10px;border-radius:10px;background:var(--card);color:var(--accent);font-size:11px;font-weight:800;text-decoration:none}
 .image-compress-privacy{margin-top:16px;color:var(--muted);font-size:11px;line-height:1.6;text-align:center}
 @media(max-width:380px){.image-compress-upload-card,.image-compress-settings,.image-compress-result{padding:13px}.image-compress-file-row{align-items:flex-start;flex-direction:column}.image-compress-file-link{align-self:flex-end}}
+
+
+/* IMAGE COMPRESSOR — REFINED MOBILE-FIRST DESIGN */
+.image-compressor-content{padding-top:22px;padding-bottom:calc(42px + env(safe-area-inset-bottom))}
+.image-compressor-content .tool-heading{padding:4px 2px 18px;margin-bottom:8px}
+.image-compressor-content .tool-heading h1{font-size:clamp(23px,6vw,29px);letter-spacing:-.7px;line-height:1.2}
+.image-compressor-content .tool-heading p{max-width:390px;font-size:13px;line-height:1.65}
+.image-compress-upload-card,.image-compress-settings,.image-compress-result{
+  margin-top:15px;padding:17px;border:1px solid color-mix(in srgb,var(--border) 78%,var(--accent));
+  border-radius:21px;background:linear-gradient(155deg,var(--card),color-mix(in srgb,var(--bg) 72%,var(--card)));
+  box-shadow:0 8px 26px rgba(15,35,28,.045)
+}
+.image-compress-upload-button{
+  min-height:154px;gap:9px;border:1.5px dashed color-mix(in srgb,var(--accent) 48%,var(--border));
+  border-radius:16px;background:color-mix(in srgb,var(--accent) 4%,var(--bg));
+  transition:border-color .2s,background .2s,transform .2s
+}
+.image-compress-upload-button:active{transform:scale(.985);background:color-mix(in srgb,var(--accent) 9%,var(--bg))}
+.image-compress-upload-icon{width:52px;height:52px;border-radius:17px;font-size:29px;box-shadow:0 7px 20px rgba(22,163,74,.13)}
+.image-compress-upload-button strong{font-size:15px;letter-spacing:.1px}
+.image-compress-upload-button small{max-width:260px;padding:0 8px;text-align:center;line-height:1.5}
+.image-compress-file-meta{font-size:11px;line-height:1.5}
+.image-compress-settings{gap:17px}
+.image-compress-setting{gap:9px}
+.image-compress-setting label{font-size:12px;color:var(--text);font-weight:800}
+.image-compress-setting select{
+  min-height:47px;padding:0 14px;border-radius:13px;border-color:var(--border);
+  background:var(--bg);font-size:13px;font-weight:650;outline:none
+}
+.image-compress-setting select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+.image-compress-setting input[type=range]{height:6px;margin:8px 0 2px;cursor:pointer}
+.image-compress-quality-note{margin:10px 4px 0;font-size:11px;line-height:1.65}
+.image-compress-action,.image-compress-zip{min-height:52px;margin-top:17px;border-radius:15px;font-size:14px;font-weight:800;letter-spacing:.1px;box-shadow:0 8px 18px rgba(22,163,74,.16)}
+.image-compress-action:disabled{box-shadow:none}
+.image-compress-progress{padding:15px;border:1px solid var(--border);border-radius:15px}
+.image-compress-progress small{font-size:11px;line-height:1.5}
+.image-compress-result{padding:16px}
+.image-compress-result-head{align-items:flex-start}
+.image-compress-result-head strong{font-size:14px;line-height:1.4}
+.image-compress-result-head p{font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.image-compress-saved{padding:8px 9px;border-radius:11px;font-size:11px;white-space:nowrap}
+.image-compress-download-list{gap:9px}
+.image-compress-file-row{padding:12px;border-radius:14px;gap:12px}
+.image-compress-file-details strong{font-size:12px;line-height:1.4}
+.image-compress-file-details small{font-size:10px;line-height:1.55}
+.image-compress-file-link{padding:10px 12px;border:1px solid var(--border);border-radius:11px;font-size:11px;white-space:nowrap}
+.image-compress-privacy{max-width:340px;margin:17px auto 0;font-size:10px;line-height:1.7}
+body.dark .image-compress-upload-card,body.dark .image-compress-settings,body.dark .image-compress-result{box-shadow:0 12px 30px rgba(0,0,0,.16)}
+@media(min-width:520px){
+  .image-compressor-content{padding-top:30px}
+  .image-compress-settings{grid-template-columns:1fr 1fr;align-items:center;gap:22px}
+  .image-compress-file-row{align-items:center;flex-direction:row}
+  .image-compress-file-link{align-self:auto}
+}
+@media(max-width:390px){
+  .image-compressor-content{padding-left:14px;padding-right:14px}
+  .image-compress-upload-card,.image-compress-settings,.image-compress-result{padding:13px}
+  .image-compress-result-head{gap:7px}
+  .image-compress-saved{font-size:10px;padding:7px}
+}
