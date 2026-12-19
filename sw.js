@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-tools-v3.5";
+const CACHE_NAME = "smart-tools-v3.6";
 
 const ASSETS = [
   "./",
@@ -6,7 +6,21 @@ const ASSETS = [
   "./manifest.json",
   "./style.css",
   "./script.js",
-  "./assets/tool-icons.webp"
+  "./assets/tool-icons/image-to-pdf.svg",
+  "./assets/tool-icons/merge-pdf.svg",
+  "./assets/tool-icons/split-pdf.svg",
+  "./assets/tool-icons/pdf-to-images.svg",
+  "./assets/tool-icons/compress-pdf.svg",
+  "./assets/tool-icons/rotate-pdf.svg",
+  "./assets/tool-icons/image-compressor.svg",
+  "./assets/tool-icons/image-resizer.svg",
+  "./assets/tool-icons/image-converter.svg",
+  "./assets/tool-icons/qr-scanner.svg",
+  "./assets/tool-icons/qr-generator.svg",
+  "./assets/tool-icons/calculator.svg",
+  "./assets/tool-icons/unit-converter.svg",
+  "./assets/tool-icons/stopwatch.svg",
+  "./assets/tool-icons/age-calculator.svg"
 ];
 
 self.addEventListener("install", event => {
