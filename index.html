@@ -107,7 +107,7 @@
 
 <h2 class="section-title">🖌️ Image Tools</h2>
 <div class="grid">
-<div class="tool" onclick="comingSoon('Image Compressor')"><div class="tool-icon">📉</div><h3>Image Compressor</h3><p>Reduce image file size.</p></div>
+<div class="tool" onclick="openTool('imageCompressor')"><div class="tool-icon">📉</div><h3>Image Compressor</h3><p>Reduce image file size.</p></div>
 <div class="tool" onclick="comingSoon('Image Resizer')"><div class="tool-icon">📐</div><h3>Image Resizer</h3><p>Resize your images.</p></div>
 <div class="tool" onclick="comingSoon('Image Converter')"><div class="tool-icon">🔃</div><h3>Image Converter</h3><p>Convert JPG, PNG and WEBP.</p></div>
 </div>
@@ -135,11 +135,12 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v2.0</div>
+<div class="app-version-badge">v2.1</div>
 </div>
 
 <details>
-<summary>What's New in v2.0</summary>
+<summary>What's New in v2.1</summary>
+<div class="update-item"><h4>v2.1 — Image Compressor</h4><p>Compress multiple JPG, PNG and WebP images, preserve dimensions, compare file sizes and download individually or as ZIP.</p></div>
 <div class="update-item"><h4>v2.0 — PDF to Images</h4><p>Convert selected or all PDF pages into JPG or PNG, choose image quality and download pages individually or together as a ZIP.</p></div>
 <div class="update-item"><h4>v1.9 — PDF Compressor</h4><p>Added Low, Medium and High PDF compression with file size comparison and download.</p></div>
 <div class="update-item">
@@ -330,6 +331,35 @@
   </div>
   <div class="message" id="pdfImagesMessage" role="status" aria-live="polite"></div>
   <p class="pdf-images-privacy">🔒 Your PDF is converted locally in your browser. It is not uploaded to a server.</p>
+</div>
+</div>
+
+<!-- IMAGE COMPRESSOR PANEL -->
+<div class="panel" id="imageCompressor">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>Image Compressor</h2></div>
+<div class="tool-content image-compressor-content">
+  <div class="tool-heading"><h1>📉 Image Compressor</h1><p>Reduce image file size while keeping the original dimensions.</p></div>
+  <div class="image-compress-upload-card">
+    <button type="button" class="image-compress-upload-button" onclick="document.getElementById('imageCompressInput').click()">
+      <span class="image-compress-upload-icon">↑</span><strong>Select images</strong><small>Choose JPG, PNG or WebP · Multiple files supported</small>
+    </button>
+    <input class="native-file-input" type="file" id="imageCompressInput" accept="image/jpeg,image/png,image/webp" multiple>
+    <div class="image-compress-file-meta" id="imageCompressFileMeta">No images selected</div>
+  </div>
+  <div class="image-compress-settings">
+    <div class="image-compress-setting"><label for="imageCompressFormat">Output format</label><select id="imageCompressFormat"><option value="image/webp" selected>WebP · Recommended</option><option value="image/jpeg">JPG</option><option value="image/png">PNG · Lossless</option></select></div>
+    <div class="image-compress-setting"><label for="imageCompressQuality">Image quality <strong id="imageCompressQualityValue">85%</strong></label><input type="range" id="imageCompressQuality" min="60" max="95" step="1" value="85"></div>
+  </div>
+  <p class="image-compress-quality-note" id="imageCompressQualityNote">85% quality · Balanced size and clarity. Original image dimensions are preserved.</p>
+  <button class="btn image-compress-action" id="imageCompressButton" type="button" onclick="compressSelectedImages()" disabled>Compress Images</button>
+  <div class="image-compress-progress" id="imageCompressProgress" hidden><div class="image-compress-progress-track"><span id="imageCompressProgressBar"></span></div><small id="imageCompressProgressText">Preparing images…</small></div>
+  <div class="image-compress-result" id="imageCompressResult" hidden>
+    <div class="image-compress-result-head"><div><strong>✓ Compression complete</strong><p id="imageCompressSummary"></p></div><div class="image-compress-saved" id="imageCompressSaved"></div></div>
+    <button class="btn image-compress-zip" id="imageCompressZipButton" type="button" onclick="downloadCompressedImagesZip()">↓ Download all as ZIP</button>
+    <div class="image-compress-download-list" id="imageCompressDownloadList"></div>
+  </div>
+  <div class="message" id="imageCompressMessage" role="status" aria-live="polite"></div>
+  <p class="image-compress-privacy">🔒 Images are processed locally in your browser. Nothing is uploaded.</p>
 </div>
 </div>
 
