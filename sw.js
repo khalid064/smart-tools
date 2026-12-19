@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-tools-v3.6";
+const CACHE_NAME = "smart-tools-v3.7";
 
 const ASSETS = [
   "./",
@@ -20,7 +20,8 @@ const ASSETS = [
   "./assets/tool-icons/calculator.svg",
   "./assets/tool-icons/unit-converter.svg",
   "./assets/tool-icons/stopwatch.svg",
-  "./assets/tool-icons/age-calculator.svg"
+  "./assets/tool-icons/age-calculator.svg",
+  "./assets/tool-icons/color-picker.svg"
 ];
 
 self.addEventListener("install", event => {
