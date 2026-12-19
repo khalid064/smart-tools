@@ -2294,10 +2294,10 @@ body.dark .image-resize-upload-card,body.dark .image-resize-settings,body.dark .
 
 
 
-/* Topic-specific dashboard icon sizing */
-.tool-icon.tool-icon-art{width:62px;height:62px;min-width:62px;margin:0 0 11px;padding:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;display:grid;place-items:center}
-.tool-icon-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(15,23,42,.10));transition:transform .22s ease}
+/* Glossy topic-matched dashboard icon sizing */
+.tool-icon.tool-icon-art{width:68px;height:68px;min-width:68px;margin:0 0 11px;padding:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;display:grid;place-items:center}
+.tool-icon-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 10px rgba(15,23,42,.18));transition:transform .22s ease}
 .tool:active .tool-icon-art img{transform:scale(.94)}
 body.dark .tool-icon.tool-icon-art{background:transparent}
-@media(max-width:390px){.tool-icon.tool-icon-art{width:56px;height:56px;min-width:56px;margin-bottom:10px}.tool{padding:15px 12px;min-height:130px}}
-@media(min-width:600px){.tool-icon.tool-icon-art{width:66px;height:66px;min-width:66px}}
+@media(max-width:390px){.tool-icon.tool-icon-art{width:60px;height:60px;min-width:60px;margin-bottom:10px}.tool{padding:15px 12px;min-height:130px}}
+@media(min-width:600px){.tool-icon.tool-icon-art{width:72px;height:72px;min-width:72px}}
