@@ -1610,36 +1610,33 @@ function downloadResizedImagesZip(){if(!imageResizeZipBlob)return;const u=URL.cr
 imageResizeUpdateQuality();
 
  
-// COLOR PICKER
-const colorPickerInput=document.getElementById("colorPickerInput");
-const colorPickerValues={};
-function colorPickerConvert(hex){
- const value=hex.replace("#",""),r=parseInt(value.slice(0,2),16),g=parseInt(value.slice(2,4),16),b=parseInt(value.slice(4,6),16);
- const rn=r/255,gn=g/255,bn=b/255,max=Math.max(rn,gn,bn),min=Math.min(rn,gn,bn),delta=max-min;
- let h=0,s=0,l=(max+min)/2;
- if(delta){s=delta/(1-Math.abs(2*l-1));if(max===rn)h=60*(((gn-bn)/delta)%6);else if(max===gn)h=60*((bn-rn)/delta+2);else h=60*((rn-gn)/delta+4);}
- if(h<0)h+=360;
- return {hex:("#"+value).toUpperCase(),rgb:"rgb("+r+", "+g+", "+b+")",hsl:"hsl("+Math.round(h)+", "+Math.round(s*100)+"%, "+Math.round(l*100)+"%)"};
-}
-function updateColorPicker(){
- if(!colorPickerInput)return;
- const v=colorPickerConvert(colorPickerInput.value);Object.assign(colorPickerValues,v);
- document.getElementById("colorPickerPreview").style.background=v.hex;
- document.getElementById("colorPickerHex").textContent=v.hex;
- document.getElementById("colorPickerRgb").textContent=v.rgb;
- document.getElementById("colorPickerHsl").textContent=v.hsl;
-}
-if(colorPickerInput){
- colorPickerInput.addEventListener("input",updateColorPicker);
- document.querySelectorAll("#colorPickerPresets [data-color]").forEach(b=>b.addEventListener("click",()=>{colorPickerInput.value=b.dataset.color;updateColorPicker();}));
- document.querySelectorAll(".color-copy-button").forEach(b=>b.addEventListener("click",async()=>{
-  const msg=document.getElementById("colorPickerMessage");
-  try{
-   const value=colorPickerValues[b.dataset.copy];
-   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
-   else{const field=document.createElement("textarea");field.value=value;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();if(!document.execCommand("copy"))throw new Error("Copy unavailable");field.remove();}
-   msg.textContent="✓ "+b.dataset.copy.toUpperCase()+" code copied";b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1300);
-  }catch(e){msg.textContent="Could not copy automatically. Select the code to copy it.";}
- }));
- updateColorPicker();
-}
+// COLOR STUDIO
+(()=>{
+const $=id=>document.getElementById(id),canvas=$("colorSpectrum");
+if(!canvas)return;
+const ctx=canvas.getContext("2d"),hue=$("colorHue"),hexInput=$("colorHexInput");
+let hsv={h:140,s:.76,v:.64},current="#16A34A",activeHarmony="complementary",dragging=false;
+const storage={get(k){try{return JSON.parse(localStorage.getItem("smartToolsColor_"+k)||"[]")}catch(e){return[]}},set(k,v){try{localStorage.setItem("smartToolsColor_"+k,JSON.stringify(v))}catch(e){}}};
+function hsvToHex({h,s,v}){const c=v*s,x=c*(1-Math.abs((h/60)%2-1)),m=v-c/2;let a=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return "#"+a.map(n=>Math.round((n+m)*255).toString(16).padStart(2,"0")).join("").toUpperCase();}
+function hexToHsv(hex){const n=hex.slice(1),r=parseInt(n.slice(0,2),16)/255,g=parseInt(n.slice(2,4),16)/255,b=parseInt(n.slice(4,6),16)/255,max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min;let h=0;if(delta){if(max===r)h=60*(((g-b)/delta)%6);else if(max===g)h=60*((b-r)/delta+2);else h=60*((r-g)/delta+4);}if(h<0)h+=360;return{h,s:max?delta/max:0,v:max};}
+function rgb(hex){const n=hex.slice(1);return[0,2,4].map(i=>parseInt(n.slice(i,i+2),16));}
+function hsl(hex){const [r,g,b]=rgb(hex).map(n=>n/255),max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));if(max===r)h=60*(((g-b)/d)%6);else if(max===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4);}if(h<0)h+=360;return "hsl("+Math.round(h)+", "+Math.round(s*100)+"%, "+Math.round(l*100)+"%)";}
+function drawSpectrum(){const w=canvas.width,hh=canvas.height;ctx.clearRect(0,0,w,hh);ctx.fillStyle="hsl("+hsv.h+", 100%, 50%)";ctx.fillRect(0,0,w,hh);let g=ctx.createLinearGradient(0,0,w,0);g.addColorStop(0,"#fff");g.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=g;ctx.fillRect(0,0,w,hh);g=ctx.createLinearGradient(0,0,0,hh);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"#000");ctx.fillStyle=g;ctx.fillRect(0,0,w,hh);$("colorSpectrumMarker").style.left=(hsv.s*100)+"%";$("colorSpectrumMarker").style.top=((1-hsv.v)*100)+"%";}
+function contrast(hex,against){const lum=c=>{const v=c/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};const [r,g,b]=rgb(hex).map(lum),L=.2126*r+.7152*g+.0722*b;return ((Math.max(L,against)+.05)/(Math.min(L,against)+.05)).toFixed(2)+":1";}
+function updateColor(addRecent=true){current=hsvToHex(hsv);const [r,g,b]=rgb(current);hexInput.value=current;$("colorPickerHex").textContent=current;$("colorPickerRgb").textContent="rgb("+r+", "+g+", "+b+")";$("colorPickerHsl").textContent=hsl(current);$("colorPickerPreview").style.background=current;$("colorContrastPreview").style.background=current;$("contrastWhite").textContent="On white: "+contrast(current,1);$("contrastBlack").textContent="On black: "+contrast(current,0);drawSpectrum();renderHarmony();if(addRecent)pushRecent(current);}
+function setHex(value){if(!/^#[0-9a-fA-F]{6}$/.test(value))return false;hsv=hexToHsv(value.toUpperCase());hue.value=Math.round(hsv.h);updateColor();return true;}
+function setSpectrumPoint(e){const rect=canvas.getBoundingClientRect();hsv.s=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));hsv.v=1-Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));updateColor();}
+function pushRecent(hex){let a=storage.get("recent").filter(x=>x!==hex);a.unshift(hex);storage.set("recent",a.slice(0,8));renderSwatches("recent");}
+function renderSwatches(type){const id=type==="favorites"?"colorFavorites":"colorRecent",arr=storage.get(type),box=$(id);box.innerHTML="";if(!arr.length){box.innerHTML='<p class="color-empty">'+(type==="favorites"?"No saved colors yet.":"Your recent colors will appear here.")+"</p>";return;}arr.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="color-mini-swatch";b.style.background=c;b.title=c;b.setAttribute("aria-label","Select "+c);b.addEventListener("click",()=>setHex(c));if(type==="favorites"){const x=document.createElement("span");x.textContent="×";x.className="color-remove-favorite";x.addEventListener("click",e=>{e.stopPropagation();storage.set(type,storage.get(type).filter(v=>v!==c));renderSwatches(type);});b.append(x);}box.append(b);});}
+function renderHarmony(){const [r,g,b]=rgb(current);const base=hexToHsv(current),offsets=activeHarmony==="complementary"?[0,180]:activeHarmony==="analogous"?[-30,0,30]:activeHarmony==="triadic"?[0,120,240]:[0,0,0,0,0];const colors=offsets.map((o,i)=>{let v={...base,h:(base.h+o+360)%360};if(activeHarmony==="monochromatic"){v.s=Math.max(.12,base.s);v.v=[.25,.4,.58,.76,1][i];}return hsvToHex(v);});const box=$("colorHarmonyPalette");box.innerHTML="";colors.forEach(c=>{const item=document.createElement("button");item.type="button";item.className="color-palette-chip";item.style.background=c;item.title=c;item.innerHTML='<span>'+c+'</span>';item.addEventListener("click",()=>setHex(c));box.append(item);});}
+canvas.addEventListener("pointerdown",e=>{dragging=true;canvas.setPointerCapture(e.pointerId);setSpectrumPoint(e);});canvas.addEventListener("pointermove",e=>{if(dragging)setSpectrumPoint(e);});canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
+canvas.addEventListener("keydown",e=>{let step=e.shiftKey?.1:.02;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();if(e.key==="ArrowUp")hsv.v=Math.min(1,hsv.v+step);if(e.key==="ArrowDown")hsv.v=Math.max(0,hsv.v-step);if(e.key==="ArrowRight")hsv.s=Math.min(1,hsv.s+step);if(e.key==="ArrowLeft")hsv.s=Math.max(0,hsv.s-step);updateColor();}});
+hue.addEventListener("input",()=>{hsv.h=Number(hue.value);updateColor();});
+hexInput.addEventListener("change",()=>{if(!setHex(hexInput.value.trim())){$("colorPickerMessage").textContent="Enter a valid HEX code, like #16A34A.";hexInput.value=current;}else $("colorPickerMessage").textContent="";});
+$("colorRandom").addEventListener("click",()=>{hsv={h:Math.floor(Math.random()*360),s:.55+Math.random()*.45,v:.65+Math.random()*.35};hue.value=hsv.h;updateColor();});
+$("colorSaveFavorite").addEventListener("click",()=>{let a=storage.get("favorites");if(!a.includes(current)){a.unshift(current);storage.set("favorites",a.slice(0,24));renderSwatches("favorites");$("colorPickerMessage").textContent=current+" saved to favorites.";}else $("colorPickerMessage").textContent="This color is already saved.";});
+$("colorHarmonyTabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeHarmony=b.dataset.harmony;$("colorHarmonyTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderHarmony();}));
+document.querySelectorAll("#color-picker [data-copy]").forEach(b=>b.addEventListener("click",async()=>{const key=b.dataset.copy,value=key==="hex"?current:key==="rgb"?$("colorPickerRgb").textContent:$("colorPickerHsl").textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{const t=document.createElement("textarea");t.value=value;document.body.append(t);t.select();if(!document.execCommand("copy"))throw Error();t.remove();}$("colorPickerMessage").textContent="✓ "+key.toUpperCase()+" copied.";b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1100);}catch(e){$("colorPickerMessage").textContent="Copy unavailable. Select the code manually.";}}));
+$("colorEyeDropper").addEventListener("click",async()=>{const msg=$("colorPickerMessage");if(!window.EyeDropper){msg.textContent="Screen color picker is not supported in this browser. Use the spectrum above.";return;}try{const result=await new EyeDropper().open();setHex(result.sRGBHex);msg.textContent="✓ Screen color picked.";}catch(e){if(e.name!=="AbortError")msg.textContent="Could not pick that screen color."; }});
+hue.value=hsv.h;renderSwatches("favorites");renderSwatches("recent");updateColor(false);
+})();
