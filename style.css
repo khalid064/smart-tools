@@ -2259,3 +2259,35 @@ body.dark .image-resize-upload-card,body.dark .image-resize-settings,body.dark .
 @keyframes successMessagePop{0%{opacity:0;transform:translateY(9px) scale(.97)}65%{opacity:1;transform:translateY(-2px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes successDotPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 40%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
 @media(prefers-reduced-motion:reduce){.tool.coming-soon-tool,.tool.coming-soon-tool::after,.tool.coming-soon-tool .tool-icon,.coming-soon-orbit,.coming-soon-spark,.coming-soon-progress span,.message-success-animated,.message-success-animated::before{animation:none!important}.coming-soon-overlay,.coming-soon-dialog{transition:none!important}}
+
+/* Premium, consistent back navigation buttons */
+.tool-header .back{
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 0 4px;
+  border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));
+  border-radius:15px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 13%,var(--card)),var(--surface));
+  color:var(--accent);
+  font-family:Arial,sans-serif;
+  font-size:34px;
+  font-weight:400;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 10%,transparent),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.tool-header .back:hover{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 20%,var(--card)),var(--surface));
+  border-color:color-mix(in srgb,var(--accent) 52%,var(--border));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 16%,transparent);
+}
+.tool-header .back:active{transform:scale(.91)}
+.tool-header .back:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
+.dark .tool-header .back{box-shadow:0 4px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)}
+@media(prefers-reduced-motion:reduce){.tool-header .back{transition:none}}
