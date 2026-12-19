@@ -2225,3 +2225,37 @@ body.dark .image-compress-upload-card,body.dark .image-compress-settings,body.da
 body.dark .image-resize-upload-card,body.dark .image-resize-settings,body.dark .image-resize-result{box-shadow:0 12px 30px rgba(0,0,0,.16)}
 @media(min-width:520px){.image-resizer-content{padding-top:30px}.image-resize-settings{gap:22px}}
 @media(max-width:390px){.image-resizer-content{padding-left:14px;padding-right:14px}.image-resize-upload-card,.image-resize-settings,.image-resize-result{padding:13px}.image-resize-file-row{align-items:flex-start}}
+
+/* COMING SOON — animated dashboard tiles */
+.tool.coming-soon-tool{position:relative;isolation:isolate;overflow:hidden;border-color:color-mix(in srgb,var(--accent) 32%,var(--border));background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--accent) 5%,var(--card)));animation:comingTileGlow 3.8s ease-in-out infinite}
+.tool.coming-soon-tool::after{content:"COMING SOON";position:absolute;top:10px;right:9px;padding:4px 7px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:999px;background:color-mix(in srgb,var(--accent) 11%,var(--card));color:var(--accent);font-size:8px;font-weight:900;letter-spacing:.55px;animation:comingBadgePulse 2.4s ease-in-out infinite}
+.tool.coming-soon-tool .tool-icon{animation:comingIconFloat 3s ease-in-out infinite;box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 12%,transparent)}
+.tool.coming-soon-tool:active{transform:scale(.97)}
+@keyframes comingTileGlow{0%,100%{box-shadow:0 0 0 rgba(0,0,0,0);border-color:var(--border)}50%{box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 9%,transparent);border-color:color-mix(in srgb,var(--accent) 40%,var(--border))}}
+@keyframes comingBadgePulse{0%,100%{opacity:.78;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+@keyframes comingIconFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-3deg)}}
+/* Coming soon modal */
+.coming-soon-overlay{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:22px;background:rgba(5,15,12,.56);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;transition:opacity .22s ease}
+.coming-soon-overlay.visible{opacity:1}
+.coming-soon-dialog{position:relative;width:min(100%,340px);padding:29px 23px 23px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:27px;background:var(--card);color:var(--text);text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.24);transform:translateY(15px) scale(.96);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.coming-soon-overlay.visible .coming-soon-dialog{transform:translateY(0) scale(1)}
+.coming-soon-close{position:absolute;top:12px;right:13px;width:32px;height:32px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--muted);font-size:21px}
+.coming-soon-orbit{position:relative;width:82px;height:82px;margin:2px auto 17px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:27px;background:color-mix(in srgb,var(--accent) 10%,var(--bg));animation:comingOrbit 4s linear infinite}
+.coming-soon-icon{font-size:34px;filter:drop-shadow(0 5px 9px color-mix(in srgb,var(--accent) 30%,transparent))}
+.coming-soon-spark{position:absolute;top:5px;right:7px;color:var(--accent);font-size:17px;animation:sparkTwinkle 1.5s ease-in-out infinite}
+.coming-soon-eyebrow{color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.7px}
+.coming-soon-dialog h2{margin:8px 0 5px;font-size:25px;letter-spacing:-.8px}
+.coming-soon-name{margin:0 0 15px;color:var(--muted);font-size:13px;font-weight:700}
+.coming-soon-progress{height:6px;margin:0 auto 14px;overflow:hidden;border-radius:20px;background:var(--bg)}
+.coming-soon-progress span{display:block;width:38%;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),#6ee7b7);animation:comingProgress 2.2s ease-in-out infinite}
+.coming-soon-dialog small{display:block;color:var(--muted);font-size:11px;line-height:1.6}
+.coming-soon-ok{width:100%;min-height:46px;margin-top:19px;border:0;border-radius:14px;background:linear-gradient(120deg,#0b9a69,#087b58);color:#fff;font-size:13px;font-weight:850}
+@keyframes comingOrbit{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes sparkTwinkle{0%,100%{opacity:.4;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+@keyframes comingProgress{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+/* Animated success feedback */
+.message-success-animated{position:relative;color:var(--accent)!important;font-weight:800;animation:successMessagePop .55s cubic-bezier(.18,.85,.25,1.25) both}
+.message-success-animated::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 1px 0;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 40%,transparent);animation:successDotPulse 1s ease-out 2}
+@keyframes successMessagePop{0%{opacity:0;transform:translateY(9px) scale(.97)}65%{opacity:1;transform:translateY(-2px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes successDotPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 40%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@media(prefers-reduced-motion:reduce){.tool.coming-soon-tool,.tool.coming-soon-tool::after,.tool.coming-soon-tool .tool-icon,.coming-soon-orbit,.coming-soon-spark,.coming-soon-progress span,.message-success-animated,.message-success-animated::before{animation:none!important}.coming-soon-overlay,.coming-soon-dialog{transition:none!important}}
