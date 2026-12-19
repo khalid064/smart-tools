@@ -2291,3 +2291,25 @@ body.dark .image-resize-upload-card,body.dark .image-resize-settings,body.dark .
 .tool-header .back:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
 .dark .tool-header .back{box-shadow:0 4px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)}
 @media(prefers-reduced-motion:reduce){.tool-header .back{transition:none}}
+
+
+/* Poster-matched dashboard tool artwork */
+.tool-icon.tool-icon-art{
+  width:64px;height:64px;border-radius:17px;margin-bottom:12px;
+  background-image:url("assets/tool-icons.webp");background-repeat:no-repeat;
+  background-size:400% 300%;background-color:transparent;
+  box-shadow:0 5px 14px rgba(30,90,180,.13);overflow:hidden;
+}
+.icon-image-pdf{background-position:0% 0%}
+.icon-pdf-images{background-position:33.333% 0%}
+.icon-pdf-compress{background-position:66.667% 0%}
+.icon-image-compress{background-position:100% 0%}
+.icon-image-resize{background-position:0% 50%}
+.icon-qr-tools{background-position:33.333% 50%}
+.icon-calculator{background-position:66.667% 50%}
+.icon-unit-converter{background-position:100% 50%}
+.icon-color-picker{background-position:0% 100%}
+.icon-notepad{background-position:33.333% 100%}
+.icon-file-tools{background-position:66.667% 100%}
+.icon-more-tools{background-position:100% 100%}
+body.dark .tool-icon.tool-icon-art{box-shadow:0 5px 16px rgba(0,0,0,.28)}
