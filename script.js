@@ -1,17 +1,45 @@
-
+let smartToolsActivePanel=null;
 function toggleTheme(){
   document.body.classList.toggle("dark");
 }
 
 function openTool(id){
+  const target=document.getElementById(id);
+  if(!target)return;
   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+  target.classList.add("active");
+  smartToolsActivePanel=id;
+  if(history.state?.smartToolsPanel!==id){
+    history.pushState({smartToolsPanel:id},"",location.href);
+  }
 }
 
-function closePanel(){
+function closePanel(fromHistory=false){
   stopQRScanner(true);
   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  smartToolsActivePanel=null;
+  if(!fromHistory&&history.state?.smartToolsPanel){
+    history.back();
+  }
 }
+
+function initializeSmartToolsBackNavigation(){
+  if(!history.state?.smartToolsHome){
+    history.replaceState({smartToolsHome:true},"",location.href);
+    history.pushState({smartToolsHomeGuard:true},"",location.href);
+  }
+  window.addEventListener("popstate",()=>{
+    const active=document.querySelector(".panel.active");
+    if(active){
+      closePanel(true);
+      return;
+    }
+    if(!history.state?.smartToolsHomeGuard){
+      history.pushState({smartToolsHomeGuard:true},"",location.href);
+    }
+  });
+}
+initializeSmartToolsBackNavigation();
 
 function comingSoon(name){
   let overlay=document.getElementById("comingSoonOverlay");
