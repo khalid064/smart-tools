@@ -14,7 +14,30 @@ function closePanel(){
 }
 
 function comingSoon(name){
-  alert(name+" is coming soon!");
+  let overlay=document.getElementById("comingSoonOverlay");
+  if(!overlay){
+    overlay=document.createElement("div");
+    overlay.id="comingSoonOverlay";
+    overlay.className="coming-soon-overlay";
+    overlay.innerHTML='<div class="coming-soon-dialog" role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle"><button class="coming-soon-close" type="button" aria-label="Close">×</button><div class="coming-soon-orbit"><span class="coming-soon-spark">✦</span><span class="coming-soon-icon">⚡</span></div><span class="coming-soon-eyebrow">IN THE WORKSHOP</span><h2 id="comingSoonTitle">Coming Soon</h2><p class="coming-soon-name"></p><div class="coming-soon-progress"><span></span></div><small>We are crafting something useful. Stay tuned!</small><button class="coming-soon-ok" type="button">Got it</button></div>';
+    document.body.appendChild(overlay);
+    const close=()=>{overlay.classList.remove("visible");setTimeout(()=>overlay.remove(),220);};
+    overlay.querySelector(".coming-soon-close").addEventListener("click",close);
+    overlay.querySelector(".coming-soon-ok").addEventListener("click",close);
+    overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
+  }
+  overlay.querySelector(".coming-soon-name").textContent=name;
+  requestAnimationFrame(()=>overlay.classList.add("visible"));
+}
+
+function animateSuccessMessage(element,message){
+  if(!element)return;
+  element.textContent=message;
+  element.classList.remove("message-success-animated");
+  void element.offsetWidth;
+  element.classList.add("message-success-animated");
+  if(element._successAnimationTimer)clearTimeout(element._successAnimationTimer);
+  element._successAnimationTimer=setTimeout(()=>element.classList.remove("message-success-animated"),2600);
 }
 
 // MERGE PDF
@@ -103,7 +126,7 @@ async function mergePDFs(){
     const link=document.createElement("a");
     link.href=url;link.download=filename+".pdf";document.body.appendChild(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1500);
-    message.textContent="✓ "+filename+".pdf downloaded successfully.";
+    animateSuccessMessage(message,"✓ "+filename+".pdf downloaded successfully.");
   }catch(error){
     console.error("PDF merge failed:",error);
     message.textContent="Could not merge these PDFs. A file may be damaged, encrypted, or unsupported.";
@@ -181,7 +204,7 @@ async function splitPDF(){
     const link=document.createElement("a");link.href=url;link.download=filename+".pdf";
     document.body.appendChild(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1500);
-    message.textContent="✓ Extracted "+pages.length+" page(s) successfully.";
+    animateSuccessMessage(message,"✓ Extracted "+pages.length+" page(s) successfully.");
   }catch(error){
     console.error("PDF split failed:",error);
     message.textContent="Could not extract pages. This PDF may be encrypted or damaged.";
@@ -330,7 +353,7 @@ async function createPDF(){
 
     pdf.save(filename+".pdf");
 
-    message.textContent="✓ "+filename+".pdf created successfully!";
+    animateSuccessMessage(message,"✓ "+filename+".pdf created successfully!");
 
   }catch(error){
 
@@ -396,7 +419,7 @@ function generateQR(){
       correctLevel: QRCode.CorrectLevel.M
     });
 
-    status.textContent = "QR code generated successfully!";
+    animateSuccessMessage(status,"✓ QR code generated successfully!");
     download.disabled = false;
 
   }catch(error){
@@ -469,7 +492,7 @@ async function startQRScanner(){
         if(!scannerRunning) return;
         document.getElementById("scannerText").textContent = decodedText;
         resultBox.hidden = false;
-        message.textContent = "QR code scanned successfully!";
+        animateSuccessMessage(message,"✓ QR code scanned successfully!");
         await stopQRScanner(true);
       },
       () => {}
@@ -1517,7 +1540,7 @@ async function resizeSelectedImages(){
   }
   if(zip){pt.textContent="Preparing ZIP download…";imageResizeZipBlob=await zip.generateAsync({type:"blob",compression:"STORE"},m=>bar.style.width=(85+Math.round(m.percent*.15))+"%");}
   const list=document.getElementById("imageResizeDownloadList");let total=0;outputs.forEach(o=>{total+=o.blob.size;const row=document.createElement("div");row.className="image-resize-file-row";const details=document.createElement("div");details.className="image-resize-file-details";const title=document.createElement("strong");title.textContent=o.filename;const stats=document.createElement("small");stats.textContent=tw+" × "+th+" px · "+formatMergeFileSize(o.blob.size);details.append(title,stats);const link=document.createElement("a");link.className="image-resize-file-link";link.href=URL.createObjectURL(o.blob);imageResizeUrls.push(link.href);link.download=o.filename;link.textContent="↓ Download";row.append(details,link);list.appendChild(row);});
-  document.getElementById("imageResizeSummary").textContent=outputs.length+" image"+(outputs.length===1?"":"s")+" · "+tw+" × "+th+" px · "+formatMergeFileSize(total);document.getElementById("imageResizeZipButton").hidden=!zip;document.getElementById("imageResizeResult").hidden=false;bar.style.width="100%";pt.textContent="Finished";msg.textContent="✓ All images resized successfully.";
+  document.getElementById("imageResizeSummary").textContent=outputs.length+" image"+(outputs.length===1?"":"s")+" · "+tw+" × "+th+" px · "+formatMergeFileSize(total);document.getElementById("imageResizeZipButton").hidden=!zip;document.getElementById("imageResizeResult").hidden=false;bar.style.width="100%";pt.textContent="Finished";animateSuccessMessage(msg,"✓ All images resized successfully.");
  }catch(e){console.error("Image resize failed:",e);msg.textContent=e.message||"Could not resize these images. Try smaller files or dimensions.";clearResizedImageResults();}
  finally{btn.disabled=!imageResizeFiles.length;btn.textContent="Resize Images";setTimeout(()=>{progress.hidden=true;},1000);canvas.width=1;canvas.height=1;}
 }
