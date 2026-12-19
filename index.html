@@ -108,7 +108,7 @@
 <h2 class="section-title">🖌️ Image Tools</h2>
 <div class="grid">
 <div class="tool" onclick="openTool('imageCompressor')"><div class="tool-icon">📉</div><h3>Image Compressor</h3><p>Reduce image file size.</p></div>
-<div class="tool" onclick="comingSoon('Image Resizer')"><div class="tool-icon">📐</div><h3>Image Resizer</h3><p>Resize your images.</p></div>
+<div class="tool" onclick="openTool('imageResizer')"><div class="tool-icon">📐</div><h3>Image Resizer</h3><p>Resize image dimensions.</p></div>
 <div class="tool" onclick="comingSoon('Image Converter')"><div class="tool-icon">🔃</div><h3>Image Converter</h3><p>Convert JPG, PNG and WEBP.</p></div>
 </div>
 
@@ -135,11 +135,12 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v2.1</div>
+<div class="app-version-badge">v2.2</div>
 </div>
 
 <details>
-<summary>What's New in v2.1</summary>
+<summary>What's New in v2.2</summary>
+<div class="update-item"><h4>v2.2 — Image Resizer</h4><p>Resize multiple images with quick presets or custom dimensions, aspect-ratio lock and individual or ZIP downloads.</p></div>
 <div class="update-item"><h4>v2.1 — Image Compressor</h4><p>Compress multiple JPG, PNG and WebP images, preserve dimensions, compare file sizes and download individually or as ZIP.</p></div>
 <div class="update-item"><h4>v2.0 — PDF to Images</h4><p>Convert selected or all PDF pages into JPG or PNG, choose image quality and download pages individually or together as a ZIP.</p></div>
 <div class="update-item"><h4>v1.9 — PDF Compressor</h4><p>Added Low, Medium and High PDF compression with file size comparison and download.</p></div>
@@ -362,6 +363,31 @@
   <p class="image-compress-privacy">🔒 Images are processed locally in your browser. Nothing is uploaded.</p>
 </div>
 </div>
+
+<!-- IMAGE RESIZER PANEL -->
+<div class="panel" id="imageResizer">
+<div class="tool-header"><button class="back" onclick="closePanel()">←</button><h2>Image Resizer</h2></div>
+<div class="tool-content image-resizer-content">
+<div class="tool-heading"><h1>📐 Image Resizer</h1><p>Change image dimensions precisely while keeping proportions sharp.</p></div>
+<div class="image-resize-upload-card">
+<button type="button" class="image-resize-upload-button" onclick="document.getElementById('imageResizeInput').click()"><span class="image-resize-upload-icon">↗</span><strong>Select images</strong><small>JPG, PNG or WebP · Select multiple images</small></button>
+<input class="native-file-input" type="file" id="imageResizeInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+<div class="image-resize-file-meta" id="imageResizeFileMeta">No images selected</div></div>
+<div class="image-resize-settings">
+<div><label class="image-resize-label">Quick resize</label><div class="image-resize-presets">
+<button type="button" class="image-resize-preset" data-scale="0.25">25%</button><button type="button" class="image-resize-preset" data-scale="0.5">50%</button><button type="button" class="image-resize-preset active" data-scale="0.75">75%</button><button type="button" class="image-resize-preset" data-scale="1">100%</button></div></div>
+<div class="image-resize-dimensions">
+<div class="image-resize-dimension-field"><label class="image-resize-label" for="imageResizeWidth">Width (px)</label><input id="imageResizeWidth" type="number" min="1" max="12000" inputmode="numeric" placeholder="Width"></div>
+<button class="image-resize-lock active" id="imageResizeLock" type="button" aria-pressed="true" title="Keep aspect ratio">🔗</button>
+<div class="image-resize-dimension-field"><label class="image-resize-label" for="imageResizeHeight">Height (px)</label><input id="imageResizeHeight" type="number" min="1" max="12000" inputmode="numeric" placeholder="Height"></div></div>
+<p class="image-resize-hint" id="imageResizeHint">Select an image to load its original dimensions. Aspect ratio is locked.</p>
+<div class="image-resize-format-field"><label class="image-resize-label" for="imageResizeFormat">Output format</label><select id="imageResizeFormat"><option value="image/webp">WebP · Recommended</option><option value="image/jpeg">JPG</option><option value="image/png">PNG · Lossless</option></select></div>
+<div class="image-resize-quality-field"><label class="image-resize-label" for="imageResizeQuality">Quality <strong id="imageResizeQualityValue">92%</strong></label><input type="range" id="imageResizeQuality" min="60" max="100" value="92"><small id="imageResizeQualityNote">Higher quality keeps more fine detail.</small></div></div>
+<button class="btn image-resize-action" id="imageResizeButton" type="button" onclick="resizeSelectedImages()" disabled>Resize Images</button>
+<div class="image-resize-progress" id="imageResizeProgress" hidden><div class="image-resize-progress-track"><span id="imageResizeProgressBar"></span></div><small id="imageResizeProgressText">Preparing images…</small></div>
+<div class="image-resize-result" id="imageResizeResult" hidden><div class="image-resize-result-head"><div><strong>✓ Resized images ready</strong><p id="imageResizeSummary"></p></div></div><button class="btn image-resize-zip" id="imageResizeZipButton" type="button" onclick="downloadResizedImagesZip()">↓ Download all as ZIP</button><div class="image-resize-download-list" id="imageResizeDownloadList"></div></div>
+<div class="message" id="imageResizeMessage" role="status" aria-live="polite"></div><p class="image-resize-privacy">🔒 Images are resized locally on your device. Nothing is uploaded.</p>
+</div></div>
 
 <!-- CALCULATOR PANEL -->
 <div class="panel" id="calculator">
