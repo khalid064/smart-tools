@@ -5,7 +5,8 @@ const ASSETS = [
   "./index.html",
   "./manifest.json",
   "./style.css",
-  "./script.js"
+  "./script.js",
+  "./assets/tool-icons.webp"
 ];
 
 self.addEventListener("install", event => {
