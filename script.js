@@ -1696,3 +1696,6 @@ hue.value=hsv.h;renderSwatches("favorites");renderSwatches("recent");updateColor
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
+// FABLE THEME RESTORE
+(()=>{try{const saved=localStorage.getItem("fable-theme");document.body.classList.toggle("dark",saved!=="light");}catch(e){document.body.classList.add("dark");}})();
