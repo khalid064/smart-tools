@@ -2545,3 +2545,77 @@ footer{padding:24px 18px 100px;color:var(--muted);font-size:10px;text-align:cent
 @media(min-width:700px){.container{padding:7px 24px 35px}.fable-hero{min-height:215px;padding:32px}.hero-art{width:175px;height:175px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tool{min-height:124px;padding:14px}.tool-icon.tool-icon-art{width:46px;height:46px}.tool-icon-art img{width:29px;height:29px}.tool h3{font-size:11.5px}.tool p{font-size:9.5px}}
 @media(max-width:390px){header{padding-left:15px;padding-right:15px}.container{padding-left:15px;padding-right:15px}.fable-hero{min-height:174px;padding:20px 17px}.hero-copy{max-width:86%}.hero-art{right:-24px;opacity:.55}.hero h1{font-size:28px}.grid{gap:7px}.tool{min-height:105px;padding:10px 8px}.tool-icon.tool-icon-art{width:38px;height:38px;margin-bottom:8px}.tool-icon-art img{width:24px;height:24px}.tool h3{font-size:10px}.tool p{font-size:8.5px}.tool-content{padding-left:14px;padding-right:14px}.tool-heading h1{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* FABLE SMART MONEY MANAGER — A TO Z DESIGN SYSTEM */
+:root{
+ --background:#090e1b;--surface:#111a2e;--muted:#8d9ab4;--text:#f4f7ff;
+ --line:rgba(148,163,184,.14);--mint:#52e0b5;--mint-soft:rgba(82,224,181,.11);
+ --violet:#8196ff;--danger:#ff788e;--success:#52e0b5;
+ --card-shadow:0 18px 50px rgba(0,0,0,.16);--card-radius:20px;
+}
+body{background:radial-gradient(circle at 82% 0%,rgba(82,224,181,.08),transparent 28rem),radial-gradient(circle at 0% 35%,rgba(108,140,255,.08),transparent 25rem),var(--background);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+body:not(.dark){--background:#f3f6fb;--surface:#fff;--muted:#71809a;--text:#17233b;--line:rgba(56,75,112,.13);--mint:#0c9b79;--mint-soft:rgba(12,155,121,.09);--violet:#687ee8;--card-shadow:0 12px 35px rgba(29,47,80,.07);background:radial-gradient(circle at 82% 0%,rgba(82,224,181,.10),transparent 28rem),var(--background)}
+header{max-width:1120px;padding:18px 22px 16px}
+.fable-brand{gap:11px;color:var(--text);text-decoration:none}
+.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#72edc5,#38cda4);color:#07151a;box-shadow:0 6px 20px rgba(82,224,181,.15);font-size:24px}
+.brand-word{font-size:18px;font-weight:850;letter-spacing:-.7px}.brand-word small{color:var(--muted);font-size:8px;letter-spacing:1.7px}
+.theme-switch{width:48px;height:29px;border:1px solid var(--line);border-radius:30px;background:var(--surface);box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.switch-thumb{width:21px;height:21px;left:3px;top:3px;background:linear-gradient(145deg,#72edc5,#38cda4)}
+body.dark .switch-thumb{transform:translateX(19px)}
+.container{max-width:1120px;padding:0 22px 38px}
+.fable-hero{min-height:220px;margin:7px 0 17px;padding:30px 32px;border:1px solid rgba(82,224,181,.17);border-radius:24px;background:linear-gradient(145deg,#141f35 0%,#101a2e 58%,#122b34 100%);color:#f4f7ff;box-shadow:0 18px 50px rgba(0,0,0,.16)}
+body:not(.dark) .fable-hero{background:linear-gradient(145deg,#fff 0%,#f1f8f6 58%,#e6f6f0 100%);color:#17233b;border-color:rgba(12,155,121,.15)}
+.hero-kicker{color:var(--mint);font-size:9px;letter-spacing:1.8px;font-weight:850}
+.hero h1{font-size:clamp(31px,6vw,44px);font-weight:850;letter-spacing:-1.7px;line-height:1.04}
+.hero h1 em{color:var(--mint)}
+.hero p{font-size:12px;line-height:1.7;color:#aab6cb;max-width:360px}body:not(.dark) .hero p{color:#71809a}
+.hero-metrics{gap:20px;color:#9ba9c1;font-size:10px}.hero-metrics b{color:var(--mint);font-size:13px}
+.hero-art{width:170px;height:170px;right:7%}.hero-orbit{border-color:rgba(82,224,181,.24);border-radius:42px}.hero-crystal{color:var(--mint);font-size:104px;text-shadow:0 0 38px rgba(82,224,181,.25);animation:fableFloat 5s ease-in-out infinite}
+.dashboard-search{height:54px;border-radius:16px;padding:0 16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.dashboard-search input{font-size:13px;color:var(--text)}.dashboard-search input::placeholder{color:var(--muted)}.dashboard-search kbd{background:rgba(148,163,184,.09);border-color:var(--line);color:var(--muted)}
+.category-rail{gap:8px;margin:0 0 13px;padding:4px 0 10px}
+.category-chip{min-height:37px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:10px;font-weight:750}
+.category-chip.active{background:var(--mint-soft);border-color:rgba(82,224,181,.38);color:var(--mint);box-shadow:inset 0 0 0 1px rgba(82,224,181,.05)}
+.section-title{margin:24px 0 12px;color:var(--text);font-size:14px;font-weight:850;letter-spacing:-.25px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.tool{min-height:132px;padding:14px 13px;border-radius:17px;border:1px solid var(--line);background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 88%,var(--background)));box-shadow:var(--card-shadow);transition:transform .22s,border-color .22s,box-shadow .22s}
+.tool:hover{transform:translateY(-3px);border-color:rgba(82,224,181,.34);box-shadow:0 16px 35px rgba(0,0,0,.18)}
+.tool:active{transform:scale(.985)}
+.tool-icon.tool-icon-art{width:46px;height:46px;margin-bottom:12px;border-radius:14px;background:linear-gradient(145deg,rgba(82,224,181,.13),rgba(108,140,255,.10));border:1px solid rgba(82,224,181,.10)}
+.tool-icon-art img{width:28px;height:28px;filter:drop-shadow(0 3px 7px rgba(82,224,181,.08))}
+.tool h3{font-size:11px;font-weight:800;color:var(--text);line-height:1.35;margin-bottom:5px}
+.tool p{font-size:9px;line-height:1.5;color:var(--muted)}
+.search-empty{color:var(--muted)}.search-empty strong{color:var(--text)}
+/* Shared FABLE app navigation + tool screen shell */
+.bottom-nav{width:min(430px,calc(100% - 28px));padding:7px 9px;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--surface) 91%,transparent);box-shadow:0 18px 48px rgba(0,0,0,.24);backdrop-filter:blur(20px)}
+.bottom-nav-item{min-height:48px;border-radius:13px;color:var(--muted);gap:4px}
+.bottom-nav-item.active{background:var(--mint-soft);color:var(--mint)}
+.bottom-nav-item svg{stroke-width:1.8}
+.panel{background:var(--background);color:var(--text)}
+.tool-header{position:sticky;top:0;z-index:20;min-height:62px;padding:11px max(17px,calc((100vw - 650px)/2));background:color-mix(in srgb,var(--surface) 88%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.tool-header h2{font-size:15px;font-weight:850;color:var(--text);letter-spacing:-.3px}
+.back{width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text)}
+.tool-content{max-width:650px;padding:25px 19px calc(45px + env(safe-area-inset-bottom))}
+.tool-heading{margin:3px 0 20px}.tool-heading h1{font-size:27px;line-height:1.12;font-weight:850;letter-spacing:-.9px;color:var(--text)}.tool-heading p{font-size:12px;line-height:1.7;color:var(--muted)}
+/* Inputs, upload zones and action surfaces */
+.select-box,.compress-upload-card,.compress-quality-card,.merge-upload-card,.split-upload-card,.pdf-images-upload-card,.image-compress-upload-card,.image-resize-upload-card,.calculator,.converter-card,.age-card,.stopwatch-card,.color-studio-card,.qr-box,.color-picker-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--card-shadow);color:var(--text)}
+.select-box,.compress-upload-card,.merge-upload-card,.split-upload-card,.pdf-images-upload-card,.image-compress-upload-card,.image-resize-upload-card{padding:17px}
+.select-button,.compress-upload-button,.merge-upload-button,.split-upload-button,.pdf-images-upload-button,.image-resize-upload-button{min-height:155px;border:1.5px dashed rgba(82,224,181,.38);border-radius:16px;background:rgba(82,224,181,.055);color:var(--text)}
+.select-button strong,.compress-upload-button strong,.merge-upload-button strong,.split-upload-button strong,.pdf-images-upload-button strong,.image-resize-upload-button strong{font-size:13px;font-weight:800}
+.name-box label,.compress-quality-heading strong,.merge-list-heading strong,.converter-label,.age-label,.image-resize-label{font-size:11px;font-weight:800;color:var(--text)}
+.name-box input,.converter-input,.converter-select,.qr-box textarea,.image-resize-dimension-field input,.image-resize-format-field select{min-height:46px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--surface) 82%,var(--background));color:var(--text);padding:11px 13px;font-size:13px}
+.name-box small,.tool-content small{color:var(--muted)}
+.btn,.age-calculate-btn,.compress-action,.merge-action,.split-action,.pdf-images-action,.image-resize-action{min-height:48px;border:0;border-radius:14px;font-weight:850;background:linear-gradient(135deg,#72edc5,#38cda4);color:#07151a;box-shadow:0 8px 22px rgba(82,224,181,.16)}
+/* Financial-app style calculator, converter, color studio */
+.calculator{padding:17px}.calculator-display{min-height:140px;padding:19px 12px}.calculator-value{font-size:clamp(38px,10vw,50px);font-weight:650;letter-spacing:-1.7px;color:var(--text)}
+.calc-key{min-height:60px;border-radius:16px;background:color-mix(in srgb,var(--surface) 82%,var(--background));color:var(--text);border:1px solid var(--line);font-size:20px;font-weight:650;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.calc-operator{background:var(--mint-soft);color:var(--mint);border-color:rgba(82,224,181,.15)}.calc-equals{background:linear-gradient(135deg,#72edc5,#38cda4);color:#07151a}
+.converter-card{padding:18px;gap:14px}.converter-result-card{padding:19px;border:1px solid rgba(82,224,181,.15);border-radius:17px;background:linear-gradient(145deg,rgba(82,224,181,.14),rgba(108,140,255,.08));color:var(--text)}.converter-result-value{font-size:clamp(29px,7vw,38px);font-weight:850;letter-spacing:-1px}
+.color-picker-card{padding:17px!important}.color-spectrum-wrap{border-radius:16px;overflow:hidden}.color-format-item{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 85%,var(--background));border-radius:13px;padding:11px}.color-harmony-tabs button{min-height:38px;border-radius:11px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}.color-harmony-tabs button.active{background:var(--mint-soft);border-color:rgba(82,224,181,.35);color:var(--mint)}
+.age-date-select,.age-picker-trigger{min-height:46px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--text)}
+/* Shared states, accessibility and motion */
+button:focus-visible,.tool:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(82,224,181,.45);outline-offset:3px}
+.tool[hidden],.section-title[hidden],.grid[hidden]{display:none!important}
+@media(min-width:720px){.container{padding:10px 26px 42px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tool{min-height:142px;padding:16px}.tool-icon.tool-icon-art{width:49px;height:49px}.tool-icon-art img{width:30px;height:30px}.tool h3{font-size:12px}.tool p{font-size:10px}.bottom-nav{display:none}}
+@media(max-width:390px){header{padding:15px 15px 12px}.container{padding:0 15px 30px}.fable-hero{min-height:190px;padding:22px 19px}.hero-copy{max-width:86%}.hero-art{right:-28px;opacity:.5}.hero h1{font-size:29px}.grid{gap:8px}.tool{min-height:120px;padding:11px 9px}.tool-icon.tool-icon-art{width:41px;height:41px}.tool-icon-art img{width:25px;height:25px}.tool h3{font-size:10px}.tool p{font-size:8.5px}.tool-content{padding-left:15px;padding-right:15px}.tool-heading h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
