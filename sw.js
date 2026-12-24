@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-tools-v3.8";
+const CACHE_NAME = "smart-tools-v3.9";
 
 const ASSETS = [
   "./",
@@ -6,6 +6,7 @@ const ASSETS = [
   "./manifest.json",
   "./style.css",
   "./script.js",
+  "./motion.js",
   "./assets/tool-icons/image-to-pdf.svg",
   "./assets/tool-icons/merge-pdf.svg",
   "./assets/tool-icons/split-pdf.svg",
