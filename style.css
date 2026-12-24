@@ -2449,3 +2449,18 @@ body.dark .fable-hero{background:radial-gradient(circle at 86% 25%,#55e1ae2b,tra
 @media(min-width:700px){header{padding-top:23px}.container{padding-top:8px}.fable-hero{min-height:220px;padding:34px}.hero-art{right:12%;width:190px;height:190px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tool{min-height:128px;padding:15px}.tool-icon.tool-icon-art{width:48px;height:48px}.tool-icon-art img{width:32px;height:32px}.tool h3{font-size:12px}.tool p{font-size:10px}.bottom-nav{display:none}body{padding-bottom:0}}
 @media(max-width:380px){.container{padding-left:14px;padding-right:14px}.hero-art{right:-20px;opacity:.7}.hero-copy{max-width:85%}.grid{gap:8px}.tool{padding:11px 9px}.tool h3{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.hero-crystal{animation:none}.tool,.category-chip{transition:none}}
+
+
+/* Shared premium tool-surface polish */
+.panel.active{background:var(--bg)}
+.tool-header{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--border);padding:13px max(18px,calc((100vw - 620px)/2))}
+.tool-header h2{font-size:15px;font-weight:850;letter-spacing:-.25px}
+.tool-content{max-width:620px;padding:24px 18px calc(42px + env(safe-area-inset-bottom))}
+.tool-heading{margin-bottom:19px}
+.tool-heading h1{font-size:clamp(23px,5vw,29px);font-weight:850;letter-spacing:-.8px}
+.tool-heading p{font-size:12px;line-height:1.65}
+.select-box,.calculator,.color-studio-card{border-radius:21px;box-shadow:0 10px 28px rgba(12,45,35,.055)}
+body.dark .select-box,body.dark .calculator,body.dark .color-studio-card{box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.btn{background:linear-gradient(120deg,#159f7b,#087c67);box-shadow:0 7px 17px color-mix(in srgb,var(--accent) 20%,transparent);font-size:14px;border-radius:14px}
+.btn:focus-visible,.theme-switch:focus-visible,.category-chip:focus-visible,.bottom-nav-item:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero-crystal{animation:none!important}.tool:hover{transform:none}}
