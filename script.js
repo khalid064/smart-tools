@@ -1,10 +1,13 @@
 let smartToolsActivePanel=null;
 function toggleTheme(){
-  document.body.classList.toggle("dark");
-  const dark=document.body.classList.contains("dark");
-  const button=document.querySelector(".theme-switch");
-  if(button){button.setAttribute("aria-pressed",String(dark));button.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");}
-  try{localStorage.setItem("fable-theme",dark?"dark":"light");}catch(error){}
+ const button=document.querySelector(".theme-switch"),dark=!document.body.classList.contains("dark");
+ const apply=()=>{document.body.classList.toggle("dark",dark);if(button){button.setAttribute("aria-pressed",String(dark));button.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");const icon=button.querySelector(".theme-icon");if(icon)icon.textContent=dark?"☾":"☼";}try{localStorage.setItem("fable-theme",dark?"dark":"light");}catch(error){}};
+ if(!button||window.matchMedia("(prefers-reduced-motion: reduce)").matches){apply();return;}
+ const r=button.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ const ink=document.createElement("div");ink.style.cssText="position:fixed;inset:0;z-index:99999;pointer-events:none;background:"+(dark?"#090e1b":"#f3f6fb")+";clip-path:circle(0px at "+x+"px "+y+"px)";document.body.appendChild(ink);
+ const animation=ink.animate([{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle("+rad+"px at "+x+"px "+y+"px)"}],{duration:720,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
+ button.animate([{transform:"scale(1)"},{transform:"scale(.86) rotate(-12deg)"},{transform:"scale(1)"}],{duration:380,easing:"ease-out"});
+ animation.onfinish=()=>{apply();ink.remove();};
 }
 
 function openTool(id){
@@ -1699,3 +1702,22 @@ hue.value=hsv.h;renderSwatches("favorites");renderSwatches("recent");updateColor
 
 // FABLE THEME RESTORE
 (()=>{try{const saved=localStorage.getItem("fable-theme");document.body.classList.toggle("dark",saved!=="light");}catch(e){document.body.classList.add("dark");}})();
+
+/* FABLE v4 tool controls */
+document.querySelectorAll("[data-calc-mode]").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll("[data-calc-mode]").forEach(el=>el.classList.toggle("active",el===button));
+ document.querySelector(".calculator")?.classList.toggle("scientific",button.dataset.calcMode==="scientific");
+}));
+document.querySelectorAll("[data-utility-mode]").forEach(button=>button.addEventListener("click",()=>openTool(button.dataset.utilityMode==="age"?"age-calculator":"stopwatch")));
+function saveConversion(){
+ const input=document.getElementById("converterInput"),from=document.getElementById("converterFrom"),to=document.getElementById("converterTo"),result=document.getElementById("converterResult"),list=document.getElementById("converterSavedList");
+ if(!input||!from||!to||!list)return;
+ const item=document.createElement("div");
+ item.textContent=input.value+" "+from.options[from.selectedIndex]?.text+" = "+result.textContent+" "+to.options[to.selectedIndex]?.text;
+ list.prepend(item);while(list.children.length>5)list.lastElementChild.remove();
+}
+document.querySelectorAll("[data-unit-category]").forEach(button=>button.addEventListener("click",()=>{
+ const select=document.getElementById("converterCategory");if(select){select.value=button.dataset.unitCategory;updateConverterUnits();}
+ document.querySelectorAll("[data-unit-category]").forEach(el=>el.classList.toggle("active",el===button));
+}));
+try{const saved=localStorage.getItem("fable-theme");if(saved==="dark")document.body.classList.add("dark");const b=document.querySelector(".theme-switch");if(b){const dark=document.body.classList.contains("dark");b.setAttribute("aria-pressed",String(dark));b.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");const icon=b.querySelector(".theme-icon");if(icon)icon.textContent=dark?"☾":"☼";}}catch(error){}
