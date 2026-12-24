@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-tools-v4.1-icons";
+const CACHE_NAME = "fable-v4.2-premium-dashboard";
 
 const ASSETS = [
   "./",
