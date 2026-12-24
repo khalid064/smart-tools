@@ -1,4 +1,4 @@
-const CACHE_NAME = "fable-v4.3-reference-redesign";
+const CACHE_NAME = "fable-v4.4-research-design";
 
 const ASSETS = [
   "./",
