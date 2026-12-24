@@ -1,13 +1,13 @@
 {
-  "name": "FABLE Smart Tools",
-  "short_name": "FABLE",
-  "description": "Your essential tools, simplified and modernized.",
+  "name": "Smart Tools",
+  "short_name": "Smart Tools",
+  "description": "Use Smart. Be Smart.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#0f9f7a",
-  "background_color": "#f3f8f7",
+  "theme_color": "#16a34a",
+  "background_color": "#f4f7f8",
   "icons": [
     {
       "src": "icon-192.png",

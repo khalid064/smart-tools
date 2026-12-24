@@ -1,14 +1,73 @@
-let activePanel=null;
-function openTool(id){const p=document.getElementById(id);if(!p)return;document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById("homeScreen").hidden=true;p.classList.add("active");activePanel=id;window.scrollTo(0,0);}
-function closePanel(){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById("homeScreen").hidden=false;activePanel=null;window.scrollTo(0,0);}
-function toggleTheme(){const dark=!document.body.classList.contains("dark"),btn=document.querySelector(".theme-switch");const finish=()=>{document.body.classList.toggle("dark",dark);btn.querySelector(".theme-icon").textContent=dark?"☾":"☼";btn.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");localStorage.setItem("fable-theme",dark?"dark":"light");};const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(innerWidth,innerHeight);const ink=document.createElement("div");ink.className="theme-ink";ink.style.background=dark?"#090e1b":"#f5f8f6";document.body.append(ink);const a=ink.animate([{clipPath:"circle(0 at "+x+"px "+y+"px)"},{clipPath:"circle("+rad+"px at "+x+"px "+y+"px)"}],{duration:750,easing:"cubic-bezier(.2,.75,.2,1)"});btn.animate([{transform:"scale(1)"},{transform:"scale(.85) rotate(-12deg)"},{transform:"scale(1)"}],{duration:360});a.onfinish=()=>{finish();ink.remove();};}
-function showFavoriteTools(){document.querySelectorAll(".tool-card").forEach(x=>x.hidden=!x.classList.contains("favorite"));document.querySelectorAll(".tool-section").forEach(x=>x.hidden=!x.querySelector(".tool-card.favorite"));document.querySelectorAll(".bottom-nav-item").forEach(x=>x.classList.toggle("active",x.dataset.nav==="favorites"));}
-function showAppSettings(){document.getElementById("appSettings").hidden=false;document.getElementById("appSettings").scrollIntoView({behavior:"smooth"});document.querySelectorAll(".bottom-nav-item").forEach(x=>x.classList.toggle("active",x.dataset.nav==="settings"));}
-document.querySelectorAll(".tool-card").forEach(card=>{let timer;card.addEventListener("contextmenu",e=>{e.preventDefault();card.classList.toggle("favorite");card.querySelector(".tool-arrow").textContent=card.classList.contains("favorite")?"★":"↗";});});
-const search=document.getElementById("toolSearch");let filter="all";function applyFilters(){const q=search.value.trim().toLowerCase();let shown=0;document.querySelectorAll(".tool-card").forEach(card=>{const ok=(filter==="all"||card.dataset.category===filter)&&(!q||card.textContent.toLowerCase().includes(q));card.hidden=!ok;if(ok)shown++;});document.querySelectorAll(".tool-section").forEach(section=>{section.hidden=!Array.from(section.querySelectorAll(".tool-card")).some(card=>!card.hidden);});document.getElementById("searchEmpty").hidden=shown!==0;}
-search.addEventListener("input",applyFilters);document.getElementById("clearToolSearch").addEventListener("click",()=>{search.value="";applyFilters();});document.querySelectorAll(".category-chip").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x===btn));applyFilters();}));document.querySelectorAll("[data-nav]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.dataset.nav==="home"){closePanel();document.querySelectorAll(".tool-card,.tool-section").forEach(x=>x.hidden=false);filter="all";search.value="";document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));}document.querySelectorAll(".bottom-nav-item").forEach(x=>x.classList.toggle("active",x===btn));}));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activePanel)closePanel();if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();search.focus();}});try{if(localStorage.getItem("fable-theme")==="dark"){document.body.classList.add("dark");document.querySelector(".theme-icon").textContent="☾";}}catch(e){}
+let smartToolsActivePanel=null;
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
 
-/* Existing file/image/PDF and utility engines */
+function openTool(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  target.classList.add("active");
+  smartToolsActivePanel=id;
+  if(history.state?.smartToolsPanel!==id){
+    history.pushState({smartToolsPanel:id},"",location.href);
+  }
+}
+
+function closePanel(fromHistory=false){
+  stopQRScanner(true);
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  smartToolsActivePanel=null;
+  if(!fromHistory&&history.state?.smartToolsPanel){
+    history.back();
+  }
+}
+
+function initializeSmartToolsBackNavigation(){
+  if(!history.state?.smartToolsHome){
+    history.replaceState({smartToolsHome:true},"",location.href);
+    history.pushState({smartToolsHomeGuard:true},"",location.href);
+  }
+  window.addEventListener("popstate",()=>{
+    const active=document.querySelector(".panel.active");
+    if(active){
+      closePanel(true);
+      return;
+    }
+    if(!history.state?.smartToolsHomeGuard){
+      history.pushState({smartToolsHomeGuard:true},"",location.href);
+    }
+  });
+}
+initializeSmartToolsBackNavigation();
+
+function comingSoon(name){
+  let overlay=document.getElementById("comingSoonOverlay");
+  if(!overlay){
+    overlay=document.createElement("div");
+    overlay.id="comingSoonOverlay";
+    overlay.className="coming-soon-overlay";
+    overlay.innerHTML='<div class="coming-soon-dialog" role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle"><button class="coming-soon-close" type="button" aria-label="Close">×</button><div class="coming-soon-orbit"><span class="coming-soon-spark">✦</span><span class="coming-soon-icon">⚡</span></div><span class="coming-soon-eyebrow">IN THE WORKSHOP</span><h2 id="comingSoonTitle">Coming Soon</h2><p class="coming-soon-name"></p><div class="coming-soon-progress"><span></span></div><small>We are crafting something useful. Stay tuned!</small><button class="coming-soon-ok" type="button">Got it</button></div>';
+    document.body.appendChild(overlay);
+    const close=()=>{overlay.classList.remove("visible");setTimeout(()=>overlay.remove(),220);};
+    overlay.querySelector(".coming-soon-close").addEventListener("click",close);
+    overlay.querySelector(".coming-soon-ok").addEventListener("click",close);
+    overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
+  }
+  overlay.querySelector(".coming-soon-name").textContent=name;
+  requestAnimationFrame(()=>overlay.classList.add("visible"));
+}
+
+function animateSuccessMessage(element,message){
+  if(!element)return;
+  element.textContent=message;
+  element.classList.remove("message-success-animated");
+  void element.offsetWidth;
+  element.classList.add("message-success-animated");
+  if(element._successAnimationTimer)clearTimeout(element._successAnimationTimer);
+  element._successAnimationTimer=setTimeout(()=>element.classList.remove("message-success-animated"),2600);
+}
+
 // MERGE PDF
 let mergePdfFiles=[];
 const mergePdfInput=document.getElementById("mergePdfInput");
@@ -1581,77 +1640,3 @@ document.querySelectorAll("#color-picker [data-copy]").forEach(b=>b.addEventList
 $("colorEyeDropper").addEventListener("click",async()=>{const msg=$("colorPickerMessage");if(!window.EyeDropper){msg.textContent="Screen color picker is not supported in this browser. Use the spectrum above.";return;}try{const result=await new EyeDropper().open();setHex(result.sRGBHex);msg.textContent="✓ Screen color picked.";}catch(e){if(e.name!=="AbortError")msg.textContent="Could not pick that screen color."; }});
 hue.value=hsv.h;renderSwatches("favorites");renderSwatches("recent");updateColor(false);
 })();
-
-
-// FABLE dashboard interactions
-(()=> {
- const init=()=>{
-  const search=document.getElementById("toolSearch"); if(!search)return;
-  const chips=[...document.querySelectorAll(".category-chip")];
-  const sections=[...document.querySelectorAll(".container > .section-title")].map(title=>({title,grid:title.nextElementSibling}));
-  let active="all";
-  const categoryOf=card=>{
-   const t=card.textContent.toLowerCase();
-   if(/pdf|file/.test(t))return "file";
-   if(/image/.test(t))return "image";
-   if(/calculator|converter/.test(t))return "math";
-   if(/age|stopwatch/.test(t))return "time";
-   if(/qr|color/.test(t))return "utility";
-   return "utility";
-  };
-  const apply=()=>{
-   const q=search.value.trim().toLowerCase();let total=0;
-   sections.forEach(({title,grid})=>{
-    if(!grid||!grid.classList.contains("grid"))return;
-    let count=0;
-    [...grid.querySelectorAll(".tool")].forEach(card=>{
-     const show=(active==="all"||active===categoryOf(card))&&(!q||card.textContent.toLowerCase().includes(q));
-     card.hidden=!show;if(show){count++;total++;}
-    });
-    title.hidden=count===0;grid.hidden=count===0;
-   });
-   const empty=document.getElementById("searchEmpty");if(empty)empty.hidden=total!==0;
-   const clear=document.getElementById("clearToolSearch");if(clear)clear.hidden=!search.value;
-  };
-  search.addEventListener("input",apply);
-  document.getElementById("clearToolSearch")?.addEventListener("click",()=>{search.value="";apply();search.focus();});
-  chips.forEach(chip=>chip.addEventListener("click",()=>{active=chip.dataset.filter||"all";chips.forEach(c=>c.classList.toggle("active",c===chip));apply();}));
-  document.addEventListener("keydown",event=>{
-   if(event.key==="/"&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){event.preventDefault();search.focus();}
-   if(event.key==="Escape"&&document.activeElement===search){search.blur();}
-  });
-  document.querySelectorAll(".bottom-nav-item").forEach(item=>item.addEventListener("click",()=>{
-   document.querySelectorAll(".bottom-nav-item").forEach(n=>n.classList.toggle("active",n===item));
-   if(item.dataset.nav==="search"){search.focus();window.scrollTo({top:0,behavior:"smooth"});}
-   else if(item.dataset.nav==="tools"){document.querySelector(".section-title")?.scrollIntoView({behavior:"smooth",block:"start"});}
-   else{window.scrollTo({top:0,behavior:"smooth"});search.value="";active="all";chips.forEach(c=>c.classList.toggle("active",c.dataset.filter==="all"));apply();}
-  }));
-  try{const saved=localStorage.getItem("fable-theme");if(saved==="light")document.body.classList.remove("dark");else document.body.classList.add("dark");}catch(error){document.body.classList.add("dark");}
-  const dark=document.body.classList.contains("dark"),theme=document.querySelector(".theme-switch");
-  if(theme){theme.setAttribute("aria-pressed",String(dark));theme.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");}
-  apply();
- };
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-})();
-
-// FABLE THEME RESTORE
-(()=>{try{const saved=localStorage.getItem("fable-theme");document.body.classList.toggle("dark",saved!=="light");}catch(e){document.body.classList.add("dark");}})();
-
-/* FABLE v4 tool controls */
-document.querySelectorAll("[data-calc-mode]").forEach(button=>button.addEventListener("click",()=>{
- document.querySelectorAll("[data-calc-mode]").forEach(el=>el.classList.toggle("active",el===button));
- document.querySelector(".calculator")?.classList.toggle("scientific",button.dataset.calcMode==="scientific");
-}));
-document.querySelectorAll("[data-utility-mode]").forEach(button=>button.addEventListener("click",()=>openTool(button.dataset.utilityMode==="age"?"age-calculator":"stopwatch")));
-function saveConversion(){
- const input=document.getElementById("converterInput"),from=document.getElementById("converterFrom"),to=document.getElementById("converterTo"),result=document.getElementById("converterResult"),list=document.getElementById("converterSavedList");
- if(!input||!from||!to||!list)return;
- const item=document.createElement("div");
- item.textContent=input.value+" "+from.options[from.selectedIndex]?.text+" = "+result.textContent+" "+to.options[to.selectedIndex]?.text;
- list.prepend(item);while(list.children.length>5)list.lastElementChild.remove();
-}
-document.querySelectorAll("[data-unit-category]").forEach(button=>button.addEventListener("click",()=>{
- const select=document.getElementById("converterCategory");if(select){select.value=button.dataset.unitCategory;updateConverterUnits();}
- document.querySelectorAll("[data-unit-category]").forEach(el=>el.classList.toggle("active",el===button));
-}));
-try{const saved=localStorage.getItem("fable-theme");if(saved==="dark")document.body.classList.add("dark");const b=document.querySelector(".theme-switch");if(b){const dark=document.body.classList.contains("dark");b.setAttribute("aria-pressed",String(dark));b.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");const icon=b.querySelector(".theme-icon");if(icon)icon.textContent=dark?"☾":"☼";}}catch(error){}
