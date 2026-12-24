@@ -1,4 +1,4 @@
-const CACHE_NAME = "fable-v8-vertical-transparent-cards";
+const CACHE_NAME = "fable-v9-four-column-grid";
 
 const ASSETS = [
   "./",
