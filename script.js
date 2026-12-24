@@ -1,6 +1,10 @@
 let smartToolsActivePanel=null;
 function toggleTheme(){
   document.body.classList.toggle("dark");
+  const dark=document.body.classList.contains("dark");
+  const button=document.querySelector(".theme-switch");
+  if(button){button.setAttribute("aria-pressed",String(dark));button.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");}
+  try{localStorage.setItem("fable-theme",dark?"dark":"light");}catch(error){}
 }
 
 function openTool(id){
@@ -1639,4 +1643,39 @@ $("colorHarmonyTabs").querySelectorAll("button").forEach(b=>b.addEventListener("
 document.querySelectorAll("#color-picker [data-copy]").forEach(b=>b.addEventListener("click",async()=>{const key=b.dataset.copy,value=key==="hex"?current:key==="rgb"?$("colorPickerRgb").textContent:$("colorPickerHsl").textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{const t=document.createElement("textarea");t.value=value;document.body.append(t);t.select();if(!document.execCommand("copy"))throw Error();t.remove();}$("colorPickerMessage").textContent="✓ "+key.toUpperCase()+" copied.";b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1100);}catch(e){$("colorPickerMessage").textContent="Copy unavailable. Select the code manually.";}}));
 $("colorEyeDropper").addEventListener("click",async()=>{const msg=$("colorPickerMessage");if(!window.EyeDropper){msg.textContent="Screen color picker is not supported in this browser. Use the spectrum above.";return;}try{const result=await new EyeDropper().open();setHex(result.sRGBHex);msg.textContent="✓ Screen color picked.";}catch(e){if(e.name!=="AbortError")msg.textContent="Could not pick that screen color."; }});
 hue.value=hsv.h;renderSwatches("favorites");renderSwatches("recent");updateColor(false);
+})();
+
+// FABLE DASHBOARD — search, category filters and compact navigation
+(()=> {
+ const init=()=>{
+  const search=document.getElementById("toolSearch");if(!search)return;
+  const chips=[...document.querySelectorAll(".category-chip")];
+  const sections=[...document.querySelectorAll(".container > .section-title")].map(title=>({title,grid:title.nextElementSibling}));
+  let active="all";
+  const categoryFor=title=>{const t=title.textContent.toLowerCase();return t.includes("file")||t.includes("pdf")?"file":t.includes("image")?"image":"utility";};
+  const apply=()=>{
+   const q=search.value.trim().toLowerCase();let visible=0;
+   sections.forEach(({title,grid})=>{
+    if(!grid||!grid.classList.contains("grid"))return;let count=0;
+    [...grid.querySelectorAll(".tool")].forEach(card=>{const show=(active==="all"||active===categoryFor(title))&&(!q||card.textContent.toLowerCase().includes(q));card.hidden=!show;if(show){visible++;count++;}});
+    title.hidden=count===0;grid.hidden=count===0;
+   });
+   const empty=document.getElementById("searchEmpty");if(empty)empty.hidden=visible!==0;
+   const clear=document.getElementById("clearToolSearch");if(clear)clear.hidden=!search.value;
+  };
+  search.addEventListener("input",apply);
+  document.getElementById("clearToolSearch")?.addEventListener("click",()=>{search.value="";apply();search.focus();});
+  chips.forEach(chip=>chip.addEventListener("click",()=>{active=chip.dataset.filter||"all";chips.forEach(c=>c.classList.toggle("active",c===chip));apply();}));
+  document.querySelectorAll(".bottom-nav-item").forEach(item=>item.addEventListener("click",()=>{
+   document.querySelectorAll(".bottom-nav-item").forEach(n=>n.classList.toggle("active",n===item));
+   if(item.dataset.nav==="search"){search.focus();window.scrollTo({top:0,behavior:"smooth"});}
+   else if(item.dataset.nav==="tools"){document.querySelector(".section-title")?.scrollIntoView({behavior:"smooth",block:"start"});}
+   else{window.scrollTo({top:0,behavior:"smooth"});search.value="";active="all";chips.forEach(c=>c.classList.toggle("active",c.dataset.filter==="all"));apply();}
+  }));
+  try{if(localStorage.getItem("fable-theme")==="dark")document.body.classList.add("dark");}catch(error){}
+  const dark=document.body.classList.contains("dark"),theme=document.querySelector(".theme-switch");
+  if(theme){theme.setAttribute("aria-pressed",String(dark));theme.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");}
+  apply();
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
