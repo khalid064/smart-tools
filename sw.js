@@ -1,4 +1,4 @@
-const CACHE_NAME = "fable-v6-semantic-icons";
+const CACHE_NAME = "fable-v7-minimal-tool-cards";
 
 const ASSETS = [
   "./",
