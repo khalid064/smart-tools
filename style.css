@@ -19,3 +19,55 @@ body.dark{color-scheme:dark;--bg:#090e1b;--surface:#111a2e;--surface2:#18243a;--
 .section-heading h2{margin:0;font-size:18px;letter-spacing:-.4px;}
 body.dark .tool-copy strong{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.09);}
 @media(max-width:480px){.tool-card{min-height:70px;padding:9px;gap:8px}.tool-icon{width:37px;height:37px;flex-basis:37px}.tool-icon img{width:23px;height:23px}.tool-copy strong{font-size:10px;padding:6px 7px}.section-heading h2{font-size:17px}}
+
+
+/* Icon above title: clean, borderless tool tiles */
+.tool-card{
+  min-height:94px;
+  padding:10px 5px;
+  gap:7px;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  border:1px solid transparent;
+  border-radius:14px;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.tool-card:hover,.tool-card:focus-visible{
+  background:transparent!important;
+  border-color:rgba(46,125,82,.12);
+  box-shadow:none!important;
+}
+.tool-icon{
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  border-radius:0;
+  background:transparent!important;
+}
+.tool-icon img{width:34px;height:34px}
+.tool-copy{display:flex;justify-content:center;align-items:center;width:100%;min-width:0}
+.tool-copy strong{
+  min-height:0;
+  max-width:100%;
+  padding:5px 9px;
+  border:1px solid rgba(120,145,135,.045);
+  border-radius:9px;
+  background:rgba(120,145,135,.025);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  text-align:center;
+  font-size:11px;
+  line-height:1.2;
+}
+body.dark .tool-copy strong{
+  background:rgba(255,255,255,.025);
+  border-color:rgba(255,255,255,.035);
+}
+@media(max-width:480px){
+  .tool-card{min-height:88px;padding:8px 3px;gap:6px}
+  .tool-icon{width:40px;height:40px;flex-basis:40px}
+  .tool-icon img{width:32px;height:32px}
+  .tool-copy strong{font-size:10px;padding:5px 7px}
+}
