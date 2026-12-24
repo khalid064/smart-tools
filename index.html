@@ -137,11 +137,11 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v3.0</div>
+<div class="app-version-badge">v4.0</div>
 </div>
 
 <details>
-<summary>What's New in v3.0</summary><div class="update-item"><h4>v3.0 — FABLE Money Manager Design System</h4><p>Complete visual redesign inspired by FABLE Money Manager: midnight navy surfaces, mint accents, refined cards, consistent iconography, redesigned tool workspaces and mobile navigation.</p></div><div class="update-item"><h4>v2.9 — Refined Mobile Design System</h4><p>Unified typography, spacing, tool surfaces, touch targets, navigation icons and accessible focus states based on modern mobile UI patterns.</p></div>
+<summary>What's New in v4.0</summary><div class="update-item"><h4>v4.0 — FABLE Screen Redesign</h4><p>Complete visual redesign inspired by FABLE Money Manager: midnight navy surfaces, mint accents, refined cards, consistent iconography, redesigned tool workspaces and mobile navigation.</p></div><div class="update-item"><h4>v2.9 — Refined Mobile Design System</h4><p>Unified typography, spacing, tool surfaces, touch targets, navigation icons and accessible focus states based on modern mobile UI patterns.</p></div>
 <div class="update-item"><h4>v2.8 — Reference-led Redesign</h4><p>Introduced the dark emerald and navy visual system, refined dashboard layout, expanded category filters, persistent theme preference and a consistent set of custom tool icons.</p></div>
 <div class="update-item"><h4>v2.6 — Refined Motion System</h4><p>Rebuilt motion around real app actions: subtle desktop magnetic buttons and card tilt, tactile theme toggle, Color Harmony tab glide, true processing progress feedback, image-preview skeleton handoff and tool-origin modal transitions. Touch and reduced-motion preferences are respected.</p></div>
 <div class="update-item"><h4>v2.4 — Color Studio</h4><p>New spectrum picker, screen eyedropper, harmony palettes, favorites, recent colors and contrast checker.</p></div>
@@ -400,7 +400,7 @@
 <div class="tool-content calculator-content">
 <div class="tool-heading"><h1>🧮 Calculator</h1><p>A simple, accurate calculator for everyday use.</p></div>
 <div class="calculator" aria-label="Calculator">
-  <div class="calculator-display">
+  <div class="calculator-mode-tabs"><button type="button" class="calc-mode active" data-calc-mode="basic">Basic</button><button type="button" class="calc-mode" data-calc-mode="scientific">Scientific</button><button type="button" class="calc-mode" data-calc-mode="converter" onclick="openTool('unit-converter')">Converter</button></div><div class="calculator-display">
     <div class="calculator-expression" id="calcExpression" aria-live="polite"></div>
     <div class="calculator-value" id="calcDisplay" aria-live="polite">0</div>
   </div>
@@ -437,7 +437,7 @@
 <div class="tool-header"><button class="back" type="button" aria-label="Back to home" title="Back" onclick="closePanel()">‹</button><h2>Unit Converter</h2></div>
 <div class="tool-content converter-content">
   <div class="tool-heading"><h1>📏 Unit Converter</h1><p>Convert everyday measurements quickly and accurately.</p></div>
-  <div class="converter-card">
+  <div class="converter-card"><div class="converter-category-rail"><button type="button" class="converter-category active" data-unit-category="length">Length</button><button type="button" class="converter-category" data-unit-category="weight">Weight</button><button type="button" class="converter-category" data-unit-category="area">Area</button><button type="button" class="converter-category" data-unit-category="temperature">Temperature</button><button type="button" class="converter-category" data-unit-category="speed">Speed</button></div>
     <label class="converter-label" for="converterCategory">Conversion category</label>
     <select class="converter-select" id="converterCategory" onchange="updateConverterUnits()">
       <option value="length">Length</option>
@@ -471,7 +471,7 @@
       <span class="converter-result-label">Converted result</span>
       <div class="converter-result-value" id="converterResult" aria-live="polite">1</div>
       <div class="converter-result-detail" id="converterDetail">1 Meter = 1 Meter</div>
-      <button class="converter-copy" id="copyConverterResult" type="button" onclick="copyConverterResult()">Copy result</button>
+      <div class="converter-actions"><button class="converter-copy" id="copyConverterResult" type="button" onclick="copyConverterResult()">Copy result</button><button class="converter-save" type="button" onclick="saveConversion()">Save conversion</button></div><div class="converter-saved-list" id="converterSavedList"></div>
     </div>
     <p class="converter-footnote">Results are calculated instantly on your device.</p>
     <div class="message" id="converterMessage" role="status" aria-live="polite"></div>
@@ -482,7 +482,7 @@
 <!-- AGE CALCULATOR PANEL -->
 <div class="panel" id="age-calculator">
 <div class="tool-header"><button class="back" type="button" aria-label="Back to home" title="Back" onclick="closePanel()">‹</button><h2>Age Calculator</h2></div>
-<div class="tool-content age-content">
+<div class="tool-content age-content"><div class="utility-mode-tabs"><button class="utility-mode active" type="button" data-utility-mode="age">Age calculator</button><button class="utility-mode" type="button" data-utility-mode="stopwatch">Stopwatch</button></div>
   <div class="tool-heading"><h1>🎂 Age Calculator</h1><p>Find your exact age and see the countdown to your next birthday.</p></div>
   <div class="age-card">
     <div class="age-date-field">
@@ -518,7 +518,7 @@
 <!-- STOPWATCH PANEL -->
 <div class="panel" id="stopwatch">
 <div class="tool-header"><button class="back" type="button" aria-label="Back to home" title="Back" onclick="closePanel()">‹</button><h2>Stopwatch</h2></div>
-<div class="tool-content stopwatch-content">
+<div class="tool-content stopwatch-content"><div class="utility-mode-tabs"><button class="utility-mode" type="button" onclick="openTool('age-calculator')">Age calculator</button><button class="utility-mode active" type="button">Stopwatch</button></div>
   <div class="tool-heading"><h1>⏱️ Stopwatch</h1><p>Track every moment with a clean, precise timer.</p></div>
   <div class="stopwatch-card">
     <div class="stopwatch-status"><span class="stopwatch-status-dot" id="stopwatchStatusDot"></span><span id="stopwatchStatus">Ready</span></div>
