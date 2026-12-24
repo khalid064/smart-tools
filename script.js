@@ -1664,6 +1664,7 @@ hue.value=hsv.h;renderSwatches("favorites");renderSwatches("recent");updateColor
    const clear=document.getElementById("clearToolSearch");if(clear)clear.hidden=!search.value;
   };
   search.addEventListener("input",apply);
+  document.addEventListener("keydown",event=>{if(event.key==="/"&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){event.preventDefault();search.focus();}});
   document.getElementById("clearToolSearch")?.addEventListener("click",()=>{search.value="";apply();search.focus();});
   chips.forEach(chip=>chip.addEventListener("click",()=>{active=chip.dataset.filter||"all";chips.forEach(c=>c.classList.toggle("active",c===chip));apply();}));
   document.querySelectorAll(".bottom-nav-item").forEach(item=>item.addEventListener("click",()=>{
