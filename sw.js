@@ -1,4 +1,4 @@
-const CACHE_NAME = "fable-v9-four-column-grid";
+const CACHE_NAME = "fable-v10-luxury-tool-tiles";
 
 const ASSETS = [
   "./",
