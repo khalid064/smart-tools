@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f9f7a">
 <link rel="manifest" href="manifest.json">
-<title>Smart Tools</title>
+<title>FABLE Smart Tools</title>
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -80,20 +80,18 @@
 <body>
 
 <header>
- <div class="logo">SMART <span>TOOLS</span></div>
- <div class="theme-switch" onclick="toggleTheme()">
-  <span class="sun">☀️</span>
-  <span class="moon">🌙</span>
-  <span class="switch-thumb"></span>
-</div>
+ <a class="logo fable-brand" href="./" aria-label="FABLE Smart Tools home"><span class="brand-mark">✦</span><span class="brand-word">FABLE<small>SMART TOOLS</small></span></a>
+ <button class="theme-switch" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle theme"><span class="theme-icon">☼</span><span class="switch-thumb"></span></button>
 </header>
 
 <div class="container">
 
-<section class="hero">
- <h1>All your tools, one place.</h1>
- <p>Simple, useful and free tools for your everyday files and tasks.</p>
+<section class="hero fable-hero">
+ <div class="hero-copy"><span class="hero-kicker"><i></i> YOUR DIGITAL TOOLKIT</span><h1>All your tools,<br><em>one place.</em></h1><p>Powerful everyday utilities, thoughtfully brought together.</p><div class="hero-metrics"><span><b>16+</b> useful tools</span><span><b>100%</b> browser based</span></div></div>
+ <div class="hero-art" aria-hidden="true"><span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span><span class="hero-crystal">✦</span><span class="hero-spark spark-one">✧</span><span class="hero-spark spark-two">✦</span></div>
 </section>
+<div class="dashboard-search"><span class="search-symbol">⌕</span><input id="toolSearch" type="search" placeholder="Search your tools..." autocomplete="off" aria-label="Search tools"><kbd>/</kbd><button id="clearToolSearch" type="button" aria-label="Clear search" hidden>×</button></div>
+<nav class="category-rail" aria-label="Tool categories"><button class="category-chip active" data-filter="all" type="button">All tools</button><button class="category-chip" data-filter="file" type="button">File & PDF</button><button class="category-chip" data-filter="image" type="button">Image</button><button class="category-chip" data-filter="utility" type="button">Utilities</button></nav>
 
 <h2 class="section-title">📁 File & PDF Tools</h2>
 <div class="grid">
@@ -124,6 +122,9 @@
 </div>
 
 </div>
+
+<div class="search-empty" id="searchEmpty" hidden><span>⌕</span><strong>No tools found</strong><small>Try another keyword or category.</small></div>
+<nav class="bottom-nav" aria-label="Quick navigation"><button class="bottom-nav-item active" type="button" data-nav="home"><span>⌂</span><small>Home</small></button><button class="bottom-nav-item" type="button" data-nav="search"><span>⌕</span><small>Search</small></button><button class="bottom-nav-item" type="button" data-nav="tools"><span>▦</span><small>All tools</small></button></nav>
 
 <!-- APP INFO & VERSION HISTORY -->
 
