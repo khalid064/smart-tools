@@ -1,203 +1,41 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f9f7a">
-<link rel="manifest" href="manifest.json">
-<title>FABLE Smart Tools</title>
-<link rel="stylesheet" href="style.css">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7faf8"><link rel="manifest" href="manifest.json">
+<title>FABLE Smart Tools</title><link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
-<style>
-.app-info {
-  max-width: 900px;
-  margin: 30px auto;
-  padding: 20px;
-}
-
-.app-info-card {
-  padding: 20px;
-  border-radius: 18px;
-  border: 1px solid rgba(128,128,128,0.2);
-  background: rgba(128,128,128,0.06);
-}
-
-.app-version-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.app-version-badge {
-  background: #16a34a;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.app-info details {
-  margin-top: 18px;
-}
-
-.app-info summary {
-  cursor: pointer;
-  font-weight: bold;
-  padding: 10px 0;
-}
-
-.update-item {
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(128,128,128,0.2);
-}
-
-.update-item:last-child {
-  border-bottom: none;
-}
-
-.update-item h4 {
-  margin: 5px 0;
-}
-
-.update-item p {
-  margin: 5px 0;
-  opacity: 0.8;
-  font-size: 14px;
-}
-</style>
-
-</head>
-<body>
-
-<header>
- <a class="logo fable-brand" href="./" aria-label="FABLE Smart Tools home"><span class="brand-mark">✦</span><span class="brand-word">FABLE<small>SMART TOOLS</small></span></a>
- <button class="theme-switch" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle theme"><span class="theme-icon">☼</span><span class="switch-thumb"></span></button>
-</header>
-
-<div class="container">
-
-<section class="hero fable-hero">
- <div class="hero-copy"><span class="hero-kicker"><i></i> YOUR DIGITAL TOOLKIT</span><h1>All your tools,<br><em>one place.</em></h1><p>Powerful everyday utilities, thoughtfully brought together.</p><div class="hero-metrics"><span><b>16+</b> useful tools</span><span><b>100%</b> browser based</span></div></div>
- <div class="hero-art" aria-hidden="true"><span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span><span class="hero-crystal">✦</span><span class="hero-spark spark-one">✧</span><span class="hero-spark spark-two">✦</span></div>
-</section>
-<div class="dashboard-search"><span class="search-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg></span><input id="toolSearch" type="search" placeholder="Search your tools..." autocomplete="off" aria-label="Search tools"><kbd>/</kbd><button id="clearToolSearch" type="button" aria-label="Clear search" hidden>×</button></div>
-<nav class="category-rail" aria-label="Tool categories"><button class="category-chip active" data-filter="all" type="button">All tools</button><button class="category-chip" data-filter="file" type="button">File & PDF</button><button class="category-chip" data-filter="image" type="button">Image</button><button class="category-chip" data-filter="math" type="button">Math</button><button class="category-chip" data-filter="time" type="button">Age & Time</button><button class="category-chip" data-filter="utility" type="button">QR & Color</button></nav>
-
-<h2 class="section-title">📁 File & PDF Tools</h2>
-<div class="grid">
-<div class="tool" onclick="openTool('imagePDF')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/image-to-pdf.svg" alt="" loading="eager"></div><h3>Image to PDF</h3><p>Convert multiple images into one PDF.</p></div>
-<div class="tool" onclick="openTool('mergePDF')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/merge-pdf.svg" alt="" loading="eager"></div><h3>Merge PDF</h3><p>Combine multiple PDF files.</p></div>
-<div class="tool" onclick="openTool('splitPDF')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/split-pdf.svg" alt="" loading="eager"></div><h3>Split PDF</h3><p>Extract selected pages from a PDF.</p></div>
-<div class="tool" onclick="openTool('pdfToImages')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/pdf-to-images.svg" alt="" loading="eager"></div><h3>PDF to Images</h3><p>Convert PDF pages into images.</p></div>
-<div class="tool" onclick="openTool('compressPDF')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/compress-pdf.svg" alt="" loading="eager"></div><h3>Compress PDF</h3><p>Reduce PDF file size.</p></div>
-<div class="tool" class="coming-soon-tool" onclick="comingSoon('Rotate PDF')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/rotate-pdf.svg" alt="" loading="eager"></div><h3>Rotate PDF</h3><p>Rotate PDF pages.</p></div>
-</div>
-
-<h2 class="section-title">🖌️ Image Tools</h2>
-<div class="grid">
-<div class="tool" onclick="openTool('imageCompressor')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/image-compressor.svg" alt="" loading="eager"></div><h3>Image Compressor</h3><p>Reduce image file size.</p></div>
-<div class="tool" onclick="openTool('imageResizer')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/image-resizer.svg" alt="" loading="eager"></div><h3>Image Resizer</h3><p>Resize image dimensions.</p></div>
-<div class="tool" class="coming-soon-tool" onclick="comingSoon('Image Converter')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/image-converter.svg" alt="" loading="eager"></div><h3>Image Converter</h3><p>Convert JPG, PNG and WEBP.</p></div>
-</div>
-
-<h2 class="section-title">⚡ Quick Utilities</h2>
-<div class="grid">
-<div class="tool" onclick="openTool('qr-scanner')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/qr-scanner.svg" alt="" loading="eager"></div><h3>QR code Scanner</h3><p>Scan QR codes with your camera.</p></div>
-<div class="tool" onclick="openTool('qr-generator')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/qr-generator.svg" alt="" loading="eager"></div><h3>QR code Generator</h3><p>Create and download QR codes.</p></div>
-<div class="tool" onclick="openTool('calculator')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/calculator.svg" alt="" loading="eager"></div><h3>Calculator</h3><p>Fast and easy calculations.</p></div>
-<div class="tool" onclick="openTool('unit-converter')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/unit-converter.svg" alt="" loading="eager"></div><h3>Unit Converter</h3><p>Convert length, weight, temperature and more.</p></div>
-<div class="tool" onclick="openTool('stopwatch')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/stopwatch.svg" alt="" loading="eager"></div><h3>Stopwatch</h3><p>Track time with laps and precision.</p></div>
-<div class="tool" onclick="openTool('age-calculator')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/age-calculator.svg" alt="" loading="eager"></div><h3>Age Calculator</h3><p>Calculate your exact age and next birthday.</p></div>
-<div class="tool" onclick="openTool('color-picker')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/color-picker.svg" alt="" loading="eager"></div><h3>Color Picker</h3><p>Pick colors and copy HEX, RGB or HSL values.</p></div>
-</div>
-
-</div>
-
-<div class="search-empty" id="searchEmpty" hidden><span>⌕</span><strong>No tools found</strong><small>Try another keyword or category.</small></div>
-<nav class="bottom-nav" aria-label="Quick navigation"><button class="bottom-nav-item active" type="button" data-nav="home"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><small>Home</small></button><button class="bottom-nav-item" type="button" data-nav="search"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg></span><small>Search</small></button><button class="bottom-nav-item" type="button" data-nav="tools"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><small>All tools</small></button></nav>
-
-<!-- APP INFO & VERSION HISTORY -->
-
-<section class="app-info">
-<div class="app-info-card">
-
-<div class="app-version-row">
-<div>
-<h2 style="margin:0;">✦ FABLE Smart Tools</h2>
-<p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
-</div>
-
-<div class="app-version-badge">v4.0</div>
-</div>
-
-<details>
-<summary>What's New in v4.0</summary><div class="update-item"><h4>v4.0 — FABLE Screen Redesign</h4><p>Complete visual redesign inspired by FABLE Money Manager: midnight navy surfaces, mint accents, refined cards, consistent iconography, redesigned tool workspaces and mobile navigation.</p></div><div class="update-item"><h4>v2.9 — Refined Mobile Design System</h4><p>Unified typography, spacing, tool surfaces, touch targets, navigation icons and accessible focus states based on modern mobile UI patterns.</p></div>
-<div class="update-item"><h4>v2.8 — Reference-led Redesign</h4><p>Introduced the dark emerald and navy visual system, refined dashboard layout, expanded category filters, persistent theme preference and a consistent set of custom tool icons.</p></div>
-<div class="update-item"><h4>v2.6 — Refined Motion System</h4><p>Rebuilt motion around real app actions: subtle desktop magnetic buttons and card tilt, tactile theme toggle, Color Harmony tab glide, true processing progress feedback, image-preview skeleton handoff and tool-origin modal transitions. Touch and reduced-motion preferences are respected.</p></div>
-<div class="update-item"><h4>v2.4 — Color Studio</h4><p>New spectrum picker, screen eyedropper, harmony palettes, favorites, recent colors and contrast checker.</p></div>
-<div class="update-item"><h4>v2.2 — Image Resizer</h4><p>Resize multiple images with quick presets or custom dimensions, aspect-ratio lock and individual or ZIP downloads.</p></div>
-<div class="update-item"><h4>v2.1 — Image Compressor</h4><p>Compress multiple JPG, PNG and WebP images, preserve dimensions, compare file sizes and download individually or as ZIP.</p></div>
-<div class="update-item"><h4>v2.0 — PDF to Images</h4><p>Convert selected or all PDF pages into JPG or PNG, choose image quality and download pages individually or together as a ZIP.</p></div>
-<div class="update-item"><h4>v1.9 — PDF Compressor</h4><p>Added Low, Medium and High PDF compression with file size comparison and download.</p></div>
-<div class="update-item">
-<h4>v1.8 — Icon-First Dashboard</h4>
-<p>Refreshed the home screen with compact icon-and-title tool tiles and a cleaner category grid.</p>
-</div>
-
-<div class="update-item">
-<h4>v1.7 — Premium UI Redesign</h4>
-<p>Introduced a refreshed, responsive interface across the dashboard and all tools, with refined typography, surfaces, controls and dark mode styling.</p>
-</div>
-
-<div class="update-item">
-<h4>v1.6 — Age Calculator</h4>
-<p>Calculate exact age, total days lived and days remaining until your next birthday.</p>
-</div>
-<div class="update-item">
-<h4>v1.5 — Stopwatch</h4>
-<p>Added a precision stopwatch with start, pause, reset and lap tracking.</p>
-</div>
-<div class="update-item">
-<h4>v1.4 — Unit Converter</h4>
-<p>Added instant conversions for length, weight, temperature, area, volume, speed, time and digital storage.</p>
-</div>
-<div class="update-item">
-<h4>v1.3 — Calculator</h4>
-<p>Added a clean, mobile-friendly calculator with basic arithmetic, percentage and editing controls.</p>
-</div>
-
-<div class="update-item">
-<h4>v1.2 — QR Scanner</h4>
-<p>Added camera-based QR Code Scanner and Gallery Image Scan.</p>
-<p>Scan QR codes directly from photos on your device.</p>
-</div>
-
-<div class="update-item">
-<h4>v1.1 — QR Generator</h4>
-<p>Added QR Code Generator to create and download QR codes.</p>
-<p>Improved app functionality.</p>
-</div>
-
-<div class="update-item">
-<h4>v1.0 — Initial Release</h4>
-<p>Smart Tools launched with Image to PDF and utility dashboard.</p>
-</div>
-
-</details>
-
-</div>
-</section>
-
+</head><body class="light">
+<header class="app-header"><a class="brand" href="./" aria-label="FABLE Home"><span class="brand-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5 24.2 15.8 37.5 20 24.2 24.2 20 37.5 15.8 24.2 2.5 20 15.8 15.8Z"/></svg></span><span>FABLE<small>SMART TOOLS</small></span></a>
+<div class="header-actions"><button class="theme-switch" type="button" onclick="toggleTheme()" aria-label="Switch to dark mode"><span class="theme-icon">☼</span></button><button class="header-search" type="button" onclick="document.getElementById('toolSearch').focus()" aria-label="Search tools"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg></button></div></header>
+<main class="home-screen" id="homeScreen">
+<section class="hero"><div class="hero-content"><span class="eyebrow"><i></i> YOUR DIGITAL TOOLKIT</span><h1>All your tools,<br><em>one place.</em></h1><p>Everyday utilities, beautifully brought together.</p><div class="hero-foot"><span><b>16</b> tools</span><span class="hero-dot"></span><span>Fast · Private · Simple</span></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-core"><span>✦</span></div><i class="art-spark s1">✧</i><i class="art-spark s2">✦</i><i class="art-spark s3">·</i></div></section>
+<div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input id="toolSearch" type="search" placeholder="Search tools..." autocomplete="off" aria-label="Search tools"><kbd>/</kbd><button id="clearToolSearch" type="button" hidden>×</button></div>
+<nav class="category-rail" aria-label="Tool categories"><button class="category-chip active" data-filter="all" type="button">All</button><button class="category-chip" data-filter="file" type="button">File &amp; PDF</button><button class="category-chip" data-filter="image" type="button">Image</button><button class="category-chip" data-filter="utility" type="button">Utilities</button><button class="category-chip" data-filter="math" type="button">Calculators</button><button class="category-chip" data-filter="time" type="button">Age &amp; Time</button></nav>
+<section class="tool-section" data-section="file"><div class="section-heading"><div><span>01 / DOCUMENTS</span><h2>File &amp; PDF</h2></div><small>5 TOOLS</small></div><div class="tool-grid">
+<button class="tool-card" type="button" data-category="file" data-tool-name="image to pdf" onclick="openTool('imagePDF')"><span class="tool-icon"><img src="assets/tool-icons/image-to-pdf.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Image to PDF</strong><small>Turn images into a PDF</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="file" data-tool-name="merge pdf" onclick="openTool('mergePDF')"><span class="tool-icon"><img src="assets/tool-icons/merge-pdf.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Merge PDF</strong><small>Combine PDF documents</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="file" data-tool-name="split pdf" onclick="openTool('splitPDF')"><span class="tool-icon"><img src="assets/tool-icons/split-pdf.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Split PDF</strong><small>Extract selected pages</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="file" data-tool-name="pdf to images" onclick="openTool('pdfToImages')"><span class="tool-icon"><img src="assets/tool-icons/pdf-to-images.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>PDF to Images</strong><small>Export pages as images</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="file" data-tool-name="compress pdf" onclick="openTool('compressPDF')"><span class="tool-icon"><img src="assets/tool-icons/compress-pdf.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Compress PDF</strong><small>Reduce document size</small></span><span class="tool-arrow">↗</span></button>
+</div></section>
+<section class="tool-section" data-section="image"><div class="section-heading"><div><span>02 / VISUALS</span><h2>Image Tools</h2></div><small>3 TOOLS</small></div><div class="tool-grid">
+<button class="tool-card" type="button" data-category="image" data-tool-name="image compressor" onclick="openTool('imageCompressor')"><span class="tool-icon"><img src="assets/tool-icons/image-compressor.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Image Compressor</strong><small>Make images lighter</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="image" data-tool-name="image resizer" onclick="openTool('imageResizer')"><span class="tool-icon"><img src="assets/tool-icons/image-resizer.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Image Resizer</strong><small>Resize with precision</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="image" data-tool-name="image converter" onclick="comingSoon('Image Converter')"><span class="tool-icon"><img src="assets/tool-icons/image-converter.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Image Converter</strong><small>Convert image formats</small></span><span class="tool-arrow">↗</span></button>
+</div></section>
+<section class="tool-section" data-section="utility"><div class="section-heading"><div><span>03 / EVERYDAY</span><h2>Utilities</h2></div><small>3 TOOLS</small></div><div class="tool-grid">
+<button class="tool-card" type="button" data-category="utility" data-tool-name="qr generator" onclick="openTool('qr-generator')"><span class="tool-icon"><img src="assets/tool-icons/qr-generator.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>QR Generator</strong><small>Create a QR code</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="utility" data-tool-name="qr scanner" onclick="openTool('qr-scanner')"><span class="tool-icon"><img src="assets/tool-icons/qr-scanner.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>QR Scanner</strong><small>Scan with your camera</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="utility" data-tool-name="color studio" onclick="openTool('color-picker')"><span class="tool-icon"><img src="assets/tool-icons/color-picker.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Color Studio</strong><small>Explore beautiful colors</small></span><span class="tool-arrow">↗</span></button>
+</div></section>
+<section class="tool-section" data-section="math"><div class="section-heading"><div><span>04 / NUMBERS</span><h2>Calculators</h2></div><small>2 TOOLS</small></div><div class="tool-grid">
+<button class="tool-card" type="button" data-category="math" data-tool-name="calculator" onclick="openTool('calculator')"><span class="tool-icon"><img src="assets/tool-icons/calculator.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Calculator</strong><small>Basic &amp; scientific maths</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="math" data-tool-name="unit converter" onclick="openTool('unit-converter')"><span class="tool-icon"><img src="assets/tool-icons/unit-converter.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Unit Converter</strong><small>Convert everyday units</small></span><span class="tool-arrow">↗</span></button>
+</div></section>
+<section class="tool-section" data-section="time"><div class="section-heading"><div><span>05 / TIME</span><h2>Age &amp; Time</h2></div><small>2 TOOLS</small></div><div class="tool-grid">
+<button class="tool-card" type="button" data-category="time" data-tool-name="age calculator" onclick="openTool('age-calculator')"><span class="tool-icon"><img src="assets/tool-icons/age-calculator.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Age Calculator</strong><small>Your age, clearly calculated</small></span><span class="tool-arrow">↗</span></button><button class="tool-card" type="button" data-category="time" data-tool-name="stopwatch" onclick="openTool('stopwatch')"><span class="tool-icon"><img src="assets/tool-icons/stopwatch.svg" alt="" loading="lazy"></span><span class="tool-copy"><strong>Stopwatch</strong><small>Track time and laps</small></span><span class="tool-arrow">↗</span></button>
+</div></section>
+<div class="search-empty" id="searchEmpty" hidden><strong>No tools found</strong><small>Try another search or category.</small></div>
+<footer class="home-footer"><span>✦ FABLE SMART TOOLS</span><small>Use Smart. Be Smart.</small></footer>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation"><button class="bottom-nav-item active" data-nav="home" type="button"><span>⌂</span><small>Home</small></button><button class="bottom-nav-item" data-nav="search" type="button" onclick="document.getElementById('toolSearch').focus()"><span>⌕</span><small>Search</small></button><button class="bottom-nav-item" data-nav="favorites" type="button" onclick="showFavoriteTools()"><span>☆</span><small>Favorites</small></button><button class="bottom-nav-item" data-nav="tools" type="button" onclick="document.querySelector('.tool-section').scrollIntoView({behavior:'smooth'})"><span>▦</span><small>Tools</small></button><button class="bottom-nav-item" data-nav="settings" type="button" onclick="showAppSettings()"><span>⚙</span><small>Settings</small></button></nav>
+<section class="app-info" id="appSettings" hidden><div class="app-info-card"><h2>FABLE Smart Tools</h2><p>Use Smart. Be Smart.</p><details><summary>Version history</summary><p>v5.0 — Complete FABLE redesign.</p></details></div></section>
 <!-- Image to PDF panel -->
 
 <div class="panel" id="imagePDF">
@@ -624,3 +462,5 @@ if ("serviceWorker" in navigator) {
 <script src="motion.js"></script>
 </body>
 </html>
+
+<script src="script.js"></script><script src="motion.js"></script></body></html>
