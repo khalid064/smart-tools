@@ -2488,3 +2488,90 @@ body.dark .container .grid .tool-icon-art::before{border-color:rgba(255,255,255,
 @media(prefers-reduced-motion:reduce){
   .container .grid .tool,.container .grid .tool-icon-art::before,.container .grid .tool-icon-art img{transition:none}
 }
+
+
+/* REAL-WATER SURFACE FINISH — translucent depth, caustics and moving reflections */
+.container .grid .tool-icon-art::before{
+  border:1px solid rgba(255,255,255,.82);
+  background:
+    radial-gradient(ellipse 36% 18% at 27% 17%,rgba(255,255,255,.98) 0%,rgba(255,255,255,.55) 38%,transparent 100%),
+    radial-gradient(ellipse 55% 30% at 74% 78%,rgba(255,255,255,.38) 0%,transparent 76%),
+    radial-gradient(ellipse 24% 14% at 58% 39%,rgba(255,255,255,.36) 0%,transparent 100%),
+    radial-gradient(ellipse 80% 60% at 48% 110%,rgba(17,95,160,.20),transparent 72%),
+    linear-gradient(148deg,rgba(255,255,255,.68),rgba(139,211,245,.58) 38%,rgba(94,160,231,.72) 72%,rgba(205,228,255,.68));
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.96),
+    inset 2px 0 5px rgba(255,255,255,.48),
+    inset -3px -8px 12px rgba(30,91,157,.18),
+    0 9px 19px rgba(55,123,183,.16),
+    0 2px 4px rgba(255,255,255,.72);
+  backdrop-filter:blur(1px) saturate(1.25);
+  -webkit-backdrop-filter:blur(1px) saturate(1.25);
+  animation:waterSurfaceDrift 8s ease-in-out infinite;
+}
+.container .grid .tool-icon-art::after{
+  width:42px;
+  height:15px;
+  top:6px;
+  left:13px;
+  border-radius:50%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.84) 36%,rgba(255,255,255,.28) 72%,transparent);
+  filter:blur(3px);
+  opacity:.9;
+  transform:rotate(-28deg);
+  animation:waterReflection 6s ease-in-out infinite;
+}
+.container .grid .tool:nth-child(4n+1) .tool-icon-art::before{
+  background:
+    radial-gradient(ellipse 36% 18% at 27% 17%,#fffffffa,transparent 100%),
+    radial-gradient(ellipse 55% 30% at 74% 78%,#ffffff66,transparent 76%),
+    radial-gradient(ellipse 80% 60% at 48% 110%,#316ac533,transparent 72%),
+    linear-gradient(148deg,#f0fbffb8,#a9dcf5c9 38%,#82b4eddb 72%,#e1eaffc9);
+}
+.container .grid .tool:nth-child(4n+2) .tool-icon-art::before{
+  background:
+    radial-gradient(ellipse 36% 18% at 27% 17%,#fffffffa,transparent 100%),
+    radial-gradient(ellipse 55% 30% at 74% 78%,#ffffff66,transparent 76%),
+    radial-gradient(ellipse 80% 60% at 48% 110%,#168c7b33,transparent 72%),
+    linear-gradient(148deg,#f0fffbba,#a4eadcc9 38%,#70cbbbdc 72%,#e0fff5c9);
+}
+.container .grid .tool:nth-child(4n+3) .tool-icon-art::before{
+  background:
+    radial-gradient(ellipse 36% 18% at 27% 17%,#fffffffa,transparent 100%),
+    radial-gradient(ellipse 55% 30% at 74% 78%,#ffffff66,transparent 76%),
+    radial-gradient(ellipse 80% 60% at 48% 110%,#2169b633,transparent 72%),
+    linear-gradient(148deg,#f0fbffba,#a4def6c9 38%,#78bcebdc 72%,#e0f1ffc9);
+}
+.container .grid .tool:nth-child(4n) .tool-icon-art::before{
+  background:
+    radial-gradient(ellipse 36% 18% at 27% 17%,#fffffffa,transparent 100%),
+    radial-gradient(ellipse 55% 30% at 74% 78%,#ffffff66,transparent 76%),
+    radial-gradient(ellipse 80% 60% at 48% 110%,#a34e8b33,transparent 72%),
+    linear-gradient(148deg,#fff5faba,#f5c5dfc9 38%,#c7a9f0dc 72%,#fff0f9c9);
+}
+.container .grid .tool h3{
+  border-color:rgba(255,255,255,.94);
+  background:
+    linear-gradient(165deg,rgba(255,255,255,.72),rgba(255,255,255,.24) 46%,rgba(221,242,255,.32)),
+    rgba(255,255,255,.22);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255,255,255,.98),
+    inset 0 -1px 2px rgba(255,255,255,.48),
+    0 5px 13px rgba(38,94,135,.10);
+}
+body.dark .container .grid .tool h3{
+  background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(170,220,255,.07) 55%,rgba(255,255,255,.10));
+  border-color:rgba(255,255,255,.34);
+}
+body.dark .container .grid .tool-icon-art::before{filter:saturate(.9) brightness(.82)}
+@keyframes waterSurfaceDrift{
+  0%,100%{border-radius:38% 62% 54% 46% / 48% 42% 58% 52%;background-position:0 0,0 0,0 0,0 0,0 0}
+  50%{border-radius:46% 54% 43% 57% / 55% 48% 52% 45%;background-position:2px -2px,-2px 2px,1px 1px,0 0,0 0}
+}
+@keyframes waterReflection{
+  0%,100%{transform:translateX(0) rotate(-28deg);opacity:.72}
+  50%{transform:translateX(7px) rotate(-22deg);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .container .grid .tool-icon-art::before,.container .grid .tool-icon-art::after{animation:none!important}
+}
