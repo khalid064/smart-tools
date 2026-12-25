@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-tools-v4.7-dark-glass";
+const CACHE_NAME = "smart-tools-v4.8-midnight-glass";
 
 
 const ASSETS = [
