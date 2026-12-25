@@ -3011,3 +3011,30 @@ body.dark .tool-header{
     transition-duration:.01ms!important;
   }
 }
+
+
+/* ICON LIQUID BACKPLATE — enforce a perfectly circular silhouette */
+.container .grid .tool .tool-icon.tool-icon-art{
+  width:46px!important;
+  height:46px!important;
+  min-width:46px;
+  min-height:46px;
+  flex:0 0 46px!important;
+  aspect-ratio:1/1;
+  border-radius:50%!important;
+  overflow:visible;
+}
+.container .grid .tool .tool-icon-art::before{
+  inset:0!important;
+  width:100%;
+  height:100%;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%);
+  transform:none!important;
+}
+@media(max-width:380px){
+  .container .grid .tool .tool-icon.tool-icon-art{
+    width:41px!important;height:41px!important;min-width:41px;min-height:41px;
+    flex-basis:41px!important;
+  }
+}
