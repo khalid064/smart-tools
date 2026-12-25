@@ -2934,3 +2934,80 @@ body.dark .container .grid .tool .tool-icon-art img{filter:drop-shadow(0 1px 2px
   .container .grid .tool .tool-icon.tool-icon-art{width:41px;height:41px;flex-basis:41px}
   .container .grid .tool .tool-icon-art img{width:28px;height:28px}
 }
+
+
+/* PERFORMANCE PASS — native smooth scrolling and lightweight compositing */
+html{
+  scroll-behavior:auto!important;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  transition:color .18s ease,background-color .18s ease;
+  overscroll-behavior-y:auto;
+}
+header{
+  background:rgba(248,251,249,.97);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+body.dark header{
+  background:rgba(12,21,18,.97);
+}
+/* Keep the glass look through translucent layers, not expensive live blur. */
+.container .grid .tool::before,
+.container .grid .tool .tool-icon-art::before,
+.container .grid .tool h3{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.container .grid .tool::before{
+  transition:none!important;
+}
+.container .grid .tool::after{
+  transition:opacity .14s ease!important;
+}
+.container .grid .tool{
+  transition:transform .14s cubic-bezier(.2,.75,.25,1)!important;
+  backface-visibility:hidden;
+}
+.container .grid .tool .tool-icon-art img{
+  transition:transform .14s cubic-bezier(.2,.75,.25,1)!important;
+}
+/* Decorative idle loops were continuously repainting cards during scroll. */
+.container .grid .tool-icon-art::before,
+.container .grid .tool-icon-art::after{
+  animation:none!important;
+}
+.container .grid .tool.coming-soon-tool,
+.container .grid .tool.coming-soon-tool::after,
+.container .grid .tool.coming-soon-tool .tool-icon{
+  animation:none!important;
+}
+.container .grid .tool.coming-soon-tool{
+  box-shadow:0 3px 10px rgba(20,45,32,.035);
+}
+.panel.active{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+.tool-header{
+  background:rgba(255,255,255,.97);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+body.dark .tool-header{
+  background:rgba(20,33,28,.97);
+}
+@media(hover:hover) and (pointer:fine){
+  .container .grid .tool:hover{
+    transition:transform .14s ease!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html,body,*{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
