@@ -2904,3 +2904,33 @@ body.dark .container .grid .tool h3{
 @media(prefers-reduced-motion:reduce){
   .container .grid .tool,.container .grid .tool::before,.container .grid .tool::after,.container .grid .tool .tool-icon-art img{transition:none!important}
 }
+
+
+/* REFERENCE ICON FINISH — warm circular glass medallions */
+.container .grid .tool .tool-icon.tool-icon-art{
+  width:46px;height:46px;flex:0 0 46px;border-radius:50%;
+}
+.container .grid .tool .tool-icon-art::before{
+  inset:0;border-radius:50%;
+  border:1px solid rgba(255,255,255,.82);
+  background:
+    radial-gradient(circle at 31% 22%,rgba(255,255,255,.96),rgba(255,255,255,.36) 34%,transparent 65%),
+    linear-gradient(145deg,rgba(226,226,218,.88) 0%,rgba(239,225,216,.78) 54%,rgba(246,205,192,.80) 100%);
+  box-shadow:inset 0 1.5px 2px rgba(255,255,255,.96),inset 0 -2px 4px rgba(185,137,119,.14),0 3px 8px rgba(66,79,83,.13),0 0 0 1px rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(12px) saturate(1.35);
+  backdrop-filter:blur(12px) saturate(1.35);
+}
+.container .grid .tool .tool-icon-art img{
+  width:31px;height:31px;object-fit:contain;
+  filter:drop-shadow(0 1px 1px rgba(30,42,48,.08));
+}
+body.dark .container .grid .tool .tool-icon-art::before{
+  border-color:rgba(255,255,255,.38);
+  background:radial-gradient(circle at 31% 22%,rgba(255,255,255,.42),rgba(255,255,255,.12) 36%,transparent 67%),linear-gradient(145deg,rgba(167,169,163,.38),rgba(139,111,105,.32) 58%,rgba(169,105,96,.34));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.42),inset 0 -2px 4px rgba(0,0,0,.16),0 3px 8px rgba(0,0,0,.20);
+}
+body.dark .container .grid .tool .tool-icon-art img{filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+@media(max-width:380px){
+  .container .grid .tool .tool-icon.tool-icon-art{width:41px;height:41px;flex-basis:41px}
+  .container .grid .tool .tool-icon-art img{width:28px;height:28px}
+}
