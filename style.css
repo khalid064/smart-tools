@@ -3038,3 +3038,71 @@ body.dark .tool-header{
     flex-basis:41px!important;
   }
 }
+
+/* DARK THEME GLASS REFINEMENT v4.7 — stronger material separation + readable labels */
+body.dark .container .grid .tool{
+  --tile-accent:#dcecff;
+  --tile-label:rgba(91,157,238,.24);
+  --tile-icon:rgba(103,169,245,.22);
+}
+body.dark .container .grid .tool::before{
+  border-color:rgba(214,232,250,.20);
+  background:
+    radial-gradient(115% 78% at 12% 0%,rgba(225,241,255,.16),transparent 62%),
+    linear-gradient(145deg,rgba(111,139,164,.18),rgba(38,54,69,.26) 54%,rgba(20,31,43,.36));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.23),
+    inset 0 -1px 0 rgba(4,12,22,.20),
+    0 5px 14px rgba(0,0,0,.18);
+}
+body.dark .container .grid .tool::after{
+  background:
+    linear-gradient(125deg,rgba(255,255,255,.22),transparent 36%,rgba(255,255,255,.045) 72%,transparent),
+    radial-gradient(ellipse 55% 20% at 50% 0%,rgba(255,255,255,.15),transparent 100%);
+  opacity:.62;
+}
+body.dark .container .grid .tool .tool-icon-art::before{
+  border-color:rgba(235,246,255,.38);
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,255,255,.34),rgba(255,255,255,.10) 38%,transparent 68%),
+    linear-gradient(145deg,var(--tile-icon),rgba(255,255,255,.055));
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.36),
+    inset 0 -2px 4px rgba(0,0,0,.22),
+    0 3px 9px rgba(0,0,0,.22);
+}
+body.dark .container .grid .tool .tool-icon-art img{
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.34)) brightness(1.04);
+}
+body.dark .container .grid .tool h3{
+  color:#f7fbff;
+  border-color:rgba(220,237,255,.25);
+  background:var(--tile-label);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -1px 0 rgba(0,0,0,.12),
+    0 2px 6px rgba(0,0,0,.20);
+  text-shadow:0 1px 2px rgba(0,0,0,.38);
+}
+body.dark .container .grid .tool:nth-child(4n+1){
+  --tile-label:rgba(65,139,235,.34);
+  --tile-icon:rgba(74,145,238,.24);
+}
+body.dark .container .grid .tool:nth-child(4n+2){
+  --tile-label:rgba(23,166,130,.32);
+  --tile-icon:rgba(38,174,143,.23);
+}
+body.dark .container .grid .tool:nth-child(4n+3){
+  --tile-label:rgba(205,132,43,.34);
+  --tile-icon:rgba(210,145,65,.24);
+}
+body.dark .container .grid .tool:nth-child(4n){
+  --tile-label:rgba(181,91,174,.34);
+  --tile-icon:rgba(188,102,181,.24);
+}
+@media(hover:hover) and (pointer:fine){
+  body.dark .container .grid .tool:hover::before{
+    border-color:rgba(240,248,255,.34);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 9px 19px rgba(0,0,0,.25);
+  }
+}
