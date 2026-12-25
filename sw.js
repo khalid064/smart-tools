@@ -1,4 +1,5 @@
-const CACHE_NAME = "smart-tools-v4.2-glass-labels";
+const CACHE_NAME = "smart-tools-v4.3-reference-icons";
+
 
 const ASSETS = [
   "./",
