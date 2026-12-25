@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-tools-v4.4-reference-match";
+const CACHE_NAME = "smart-tools-v4.5-smooth-performance";
 
 
 const ASSETS = [
