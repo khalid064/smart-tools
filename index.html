@@ -8,6 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <title>Smart Tools</title>
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -110,6 +111,7 @@
 <div class="tool" onclick="openTool('imageCompressor')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/image-compressor.svg" alt="" loading="eager"></div><h3>Image Compressor</h3><p>Reduce image file size.</p></div>
 <div class="tool" onclick="openTool('imageResizer')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/image-resizer.svg" alt="" loading="eager"></div><h3>Image Resizer</h3><p>Resize image dimensions.</p></div>
 <div class="tool" class="coming-soon-tool" onclick="comingSoon('Image Converter')"><div class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/tool-icons/image-converter.svg" alt="" loading="eager"></div><h3>Image Converter</h3><p>Convert JPG, PNG and WEBP.</p></div>
+<div class="tool" onclick="openTool('imageTextEditor')"><div class="tool-icon tool-icon-art image-text-tool-icon" aria-hidden="true"><span>文</span></div><h3>Image Text Editor</h3><p>Detect, remove, replace and add text.</p></div>
 </div>
 
 <h2 class="section-title">⚡ Quick Utilities</h2>
@@ -136,11 +138,12 @@
 <p style="margin:6px 0;opacity:0.7;">Use Smart. Be Smart.</p>
 </div>
 
-<div class="app-version-badge">v2.4</div>
+<div class="app-version-badge">v2.5</div>
 </div>
 
 <details>
-<summary>What's New in v2.4</summary>
+<summary>What's New in v2.5</summary>
+<div class="update-item"><h4>v2.5 — Image Text Editor</h4><p>Detect English and Bangla text, clear selected text areas, replace text and add editable text overlays.</p></div>
 <div class="update-item"><h4>v2.4 — Color Studio</h4><p>New spectrum picker, screen eyedropper, harmony palettes, favorites, recent colors and contrast checker.</p></div>
 <div class="update-item"><h4>v2.2 — Image Resizer</h4><p>Resize multiple images with quick presets or custom dimensions, aspect-ratio lock and individual or ZIP downloads.</p></div>
 <div class="update-item"><h4>v2.1 — Image Compressor</h4><p>Compress multiple JPG, PNG and WebP images, preserve dimensions, compare file sizes and download individually or as ZIP.</p></div>
@@ -605,6 +608,48 @@
 <div class="color-contrast-card"><div><strong>Contrast checker</strong><small>Readability preview</small></div><div class="contrast-preview" id="colorContrastPreview">Aa Sample text</div><div class="contrast-values"><span id="contrastWhite">On white: —</span><span id="contrastBlack">On black: —</span></div></div>
 <div class="color-picker-message" id="colorPickerMessage" role="status" aria-live="polite"></div>
 </div></div></div>
+
+<!-- IMAGE TEXT EDITOR PANEL -->
+<div class="panel" id="imageTextEditor">
+<div class="tool-header"><button class="back" type="button" aria-label="Back to home" title="Back" onclick="closePanel()">‹</button><h2>Image Text Editor</h2></div>
+<div class="tool-content image-text-content">
+  <div class="tool-heading"><h1>Image Text Editor</h1><p>Detect, remove, replace and add Bangla or English text.</p></div>
+  <div class="image-text-upload-card">
+    <button type="button" class="image-text-upload-button" onclick="document.getElementById('imageTextInput').click()"><span>＋</span><strong>Select an image</strong><small>JPG, PNG or WebP · Processed on this device</small></button>
+    <input class="native-file-input" type="file" id="imageTextInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+    <div class="image-text-file-meta" id="imageTextFileMeta">No image selected</div>
+  </div>
+  <div class="image-text-actions">
+    <button type="button" class="btn" id="imageTextDetect" disabled>Detect text · বাংলা + English</button>
+    <button type="button" class="image-text-secondary" id="imageTextUndo" disabled>↶ Undo</button>
+    <button type="button" class="image-text-secondary" id="imageTextReset" disabled>Reset</button>
+  </div>
+  <div class="image-text-progress" id="imageTextProgress" hidden><div class="image-text-progress-track"><span id="imageTextProgressBar"></span></div><small id="imageTextProgressText">Preparing OCR…</small></div>
+  <div class="image-text-workspace" id="imageTextWorkspace" hidden>
+    <div class="image-text-canvas-wrap"><canvas id="imageTextCanvas" aria-label="Image editing canvas"></canvas></div>
+    <p class="image-text-hint">Tap a detected text area to select it. Drag added text to reposition it.</p>
+    <div class="image-text-section-head"><strong>Detected text</strong><small id="imageTextDetectedCount">0 items</small></div>
+    <div class="image-text-detected-list" id="imageTextDetectedList"><p class="image-text-empty">Run text detection to find text in this image.</p></div>
+    <div class="image-text-editor-card">
+      <label for="imageTextValue">Text to add or replace</label>
+      <textarea id="imageTextValue" rows="3" placeholder="বাংলা অথবা English লিখুন…"></textarea>
+      <div class="image-text-controls">
+        <div><label for="imageTextFont">Font</label><select id="imageTextFont"><option value="Arial, sans-serif">Arial</option><option value="Noto Sans Bengali, sans-serif">Noto Sans Bengali</option><option value="sans-serif">Sans serif</option><option value="serif">Serif</option></select></div>
+        <div><label for="imageTextSize">Size</label><input id="imageTextSize" type="number" min="8" max="240" value="32"></div>
+        <div><label for="imageTextColor">Color</label><input id="imageTextColor" type="color" value="#17202a"></div>
+      </div>
+      <div class="image-text-actions">
+        <button type="button" class="btn" id="imageTextAdd" disabled>Add text</button>
+        <button type="button" class="image-text-secondary" id="imageTextReplace" disabled>Replace selected text</button>
+        <button type="button" class="image-text-secondary image-text-remove" id="imageTextRemove" disabled>Remove selected text</button>
+      </div>
+    </div>
+    <div class="image-text-export-row"><label for="imageTextFormat">Export format</label><select id="imageTextFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select><button type="button" class="btn" id="imageTextDownload">↓ Download image</button></div>
+    <p class="image-text-note">Note: automatic text clearing works best on plain backgrounds. Complex backgrounds may need manual touch-up; this editor does not use AI inpainting.</p>
+  </div>
+  <div class="message image-text-message" id="imageTextMessage" role="status" aria-live="polite"></div>
+</div>
+</div>
 
 <footer>Smart Tools • Free Utility App</footer>
 
